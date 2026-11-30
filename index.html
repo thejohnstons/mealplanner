@@ -1209,7 +1209,7 @@ function buildGroceryList(dates){
 }
 
 /* ---------- RENDER ---------- */
-function render(){ renderMain(); scheduleOurListSync(); }
+function render(){ renderMain(); }
 function renderMain(){
   const app = document.getElementById('app');
   if(window.DATA && auth.status==='signedIn') DATA.watchWindow(state.weekStart, isoDate(addDays(new Date(state.weekStart+'T00:00:00'),6)), state.shopFrom, state.shopTo);
@@ -2191,6 +2191,22 @@ async function syncOurList(){
     const chip = [...document.querySelectorAll('.chip')].find(c => c.textContent.includes('Our List')); if(chip) chip.textContent = '🛒 ' + state.olStatus;
   }catch(e){ state.olStatus = 'Couldn’t reach Our List just now'; }
 }
+// The button: adds (or updates) everything still needed on this list in Our List's Groceries.
+// Nothing is removed from Our List, and items already ticked there stay ticked.
+async function addToGroceries(){
+  if(isDemo()){ const n = buildGroceryList(shopDates()).filter(i => !i.pantry && !groceryChecks[checkKey(i)]).length; state.info = `In the real app, ${n} item${n===1?'':'s'} would go to Our List’s groceries.`; render(); return; }
+  const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const list = buildGroceryList(shopDates()).filter(i => !i.pantry && !groceryChecks[checkKey(i)]);
+  if(!list.length){ showError('Nothing to add: everything’s ticked or in the pantry.'); return; }
+  try{
+    const existing = new Map((await DATA.listMealShopItems()).map(e => [e.id, e])), by = (auth.email||'').split('@')[0];
+    await Promise.all(list.map(i => { const id = 'mp-'+slug(i.name), ex = existing.get(id), qty = i.amount ? String(i.amount).trim() : '';
+      if(ex && !ex.done && ex.text===i.name && (ex.qty||'')===qty) return null;
+      const a = (OL_AISLE.find(([n,re]) => re.test(i.aisle||'')) || ['Other'])[0];
+      return DATA.setShopItem({id, text:i.name, qty, list:'groceries', aisle:a, need:'now', done:false, at:Date.now(), by, from:'Meal planner'}); }));
+    state.info = `Added ${list.length} item${list.length===1?'':'s'} to the shopping list 🛒`; render();
+  }catch(e){ showError('Couldn’t reach the shopping list. Check you’re online and signed in.'); }
+}
 async function sendToOurList(){
   const dates = shopDates ? shopDates() : weekDates();
   const list = buildGroceryList(dates).filter(i => !i.pantry && !groceryChecks[checkKey(i)]);
@@ -2228,7 +2244,7 @@ function renderGrocery(){
     <div class="sheet-head">
       <div><div class="label">${fmtShort(new Date(state.shopFrom+'T00:00:00'))} – ${fmtShort(new Date(state.shopTo+'T00:00:00'))}</div><h2>${heading}</h2></div>
       <label class="chip"><input type="checkbox" id="combine-toggle" ${settings.combine?'checked':''} onchange="setSetting('combine',this.checked)"> Combine similar items</label>
-      <span class="chip" title="This list goes to Our List automatically">🛒 ${esc(state.olStatus || 'Syncs to Our List automatically')}</span>
+      <button class="btn small primary" onclick="addToGroceries()">🛒 Add to groceries</button>
     </div>
     <div class="aisle extras">
       <div class="label">Added by you</div>
