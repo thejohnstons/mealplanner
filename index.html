@@ -467,6 +467,12 @@
   .style-pick b{display:block;font-family:var(--serif);font-size:19px}
   [data-style="green"] .style-pick button{border-radius:0}
   .scanbox{background:var(--card,#fff);border:1px dashed var(--line,#ddd);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.trytag{background:#FDE7C8!important;color:#7A4A12!important}
+.trytag-sm{display:inline-block;background:#FDE7C8;color:#7A4A12;border-radius:6px;font-size:11px;font-weight:700;padding:1px 6px;vertical-align:1px}
+.trybox{display:flex;gap:10px;align-items:flex-start;background:#FFF6EA;border-radius:14px;padding:12px 14px;cursor:pointer}
+.trybox input{margin-top:4px;width:18px;height:18px}
+.trybanner{display:flex;flex-direction:column;gap:4px;background:#FFF6EA;border-radius:14px;padding:12px 14px;margin:0 0 14px}
 </style>
 
 </head>
@@ -611,8 +617,8 @@ function onAuth(a){
   if(auth.status!=='signedIn'){ recipes=[]; plan={}; groceryChecks={}; freezer=[]; loaded={recipes:false,plan:false}; }
   render();
 }
-function onRecipes(list){ recipes=list; loaded.recipes=true; liveRender(); }
-function onPlan(map){ plan=map; loaded.plan=true; liveRender(); scheduleGuestSync(); }
+function onRecipes(list){ recipes=list; loaded.recipes=true; liveRender(); setTimeout(autoTickTried, 500); }
+function onPlan(map){ plan=map; loaded.plan=true; liveRender(); scheduleGuestSync(); setTimeout(autoTickTried, 500); }
 function onChecks(map){ groceryChecks=map; liveRender(); }
 function onFreezer(list){ freezer=list; liveRender(); }
 function onExtras(list){ extras=list; liveRender(); }
@@ -805,7 +811,7 @@ function consumeWebImport(){
       servings: y ? +y[0] : 4,
       ingredients: ings.length ? ings : [{name:'',qty:null,unit:''}], steps: steps.length ? steps : ['']};
   }
-  state.parsedDraft = {id:'r'+Date.now(), categories:['Dinner'], photo:null, cupSize:guessCupSize(draft.sourceUrl, JSON.stringify(d)), ...draft};
+  state.parsedDraft = {id:'r'+Date.now(), categories:['Dinner'], photo:null, tryMe:true, cupSize:guessCupSize(draft.sourceUrl, JSON.stringify(d)), ...draft};
   state.pendingPhoto = null; state.tab='recipes'; state.editingRecipe='new-manual';
   if(!state.info) state.info = 'Recipe brought in from the website. Check the details, pick the categories, then save.';
 }
@@ -1368,10 +1374,40 @@ function serveControls(key,e){ const rec = (!e.type || e.type==='recipe') && e.r
   <button onclick="changeServ('${key}',1)" class="icon-btn" style="width:22px;height:22px;font-size:12px" aria-label="More serves">+</button>
   ${rec ? `<span class="mults mini" role="group" aria-label="Quick scale">${[[2,'2×'],[3,'3×'],[4,'4×']].map(([m,l])=>{ const n=Math.max(1,Math.round(rec.servings*m)); return `<button class="optchip ${e.servings===n?'on':''}" aria-pressed="${e.servings===n}" onclick="setServ('${key}',${n})">${l}</button>`; }).join('')}</span>` : ''}`; }
 function setServ(key, n){ const e = plan[key]; if(!e || n===e.servings) return; putPlan(key, {...e, servings:Math.max(1,n)}); }
+/* ---------- Want to try ----------
+   Recipes tagged "Want to try" show at the top of the meal picker and in a banner on the planner.
+   The day after a planned day has passed, the recipe is ticked off automatically. */
+function toggleTry(id){
+  const r = recipes.find(x=>x.id===id); if(!r) return;
+  putRecipe(r.tryMe ? {...r, tryMe:false, triedOn:isoDate(new Date())} : {...r, tryMe:true});
+  state.info = r.tryMe ? `Ticked off “${r.title}”. Hope it was a hit! 🎉` : `“${r.title}” added to your want-to-try list 🆕`;
+  render();
+}
+function tryBanner(dates){
+  const wants = recipes.filter(r=>r.tryMe); if(!wants.length) return '';
+  const planned = new Set(Object.values(plan).filter(e=>e && e.recipeId && dates.includes(e.date)).map(e=>e.recipeId));
+  const left = wants.filter(r=>!planned.has(r.id)), inWeek = wants.filter(r=>planned.has(r.id));
+  return `<div class="trybanner"><b>🆕 Want to try (${wants.length})</b>
+    ${inWeek.length ? `<span>This week: ${inWeek.map(r=>esc(r.title)).join(', ')} 🎉</span>` : ''}
+    ${left.length ? `<span>${inWeek.length ? 'Still to try' : 'Not planned yet'}: ${left.slice(0,4).map(r=>`<button class="textlink" onclick="openRecipe('${r.id}')">${esc(r.title)}</button>`).join(', ')}${left.length>4?` and ${left.length-4} more`:''}</span>` : ''}
+    <span class="sub" style="font-size:12.5px">They’re at the top when you tap + Add.</span></div>`;
+}
+let tryChecked = false;
+function autoTickTried(){
+  if(tryChecked || !loaded.recipes || !loaded.plan) return;
+  tryChecked = true;
+  const today = isoDate(new Date()), done = [];
+  recipes.filter(r=>r.tryMe).forEach(r=>{
+    const ate = Object.values(plan).filter(e=>e && e.recipeId===r.id && (!e.type || e.type==='recipe') && e.date && e.date < today).map(e=>e.date).sort().pop();
+    if(ate){ putRecipe({...r, tryMe:false, triedOn:ate}); done.push(r.title); }
+  });
+  if(done.length){ state.info = `Ticked off from want to try: ${done.join(', ')} 🎉 (tap “🆕 Want to try” on a recipe to put it back)`; render(); }
+}
+
 function renderEntry(key,e){
   const kind = e.type || 'recipe';
   const r = e.recipeId ? recipes.find(rc=>rc.id===e.recipeId) : null;
-  const title = r ? `<button onclick="openRecipe('${r.id}')" class="meal-title">${esc(entryName(e))}</button>` : `<div class="entry-text">${esc(entryName(e))}</div>`;
+  const title = r ? `<button onclick="openRecipe('${r.id}')" class="meal-title">${r.tryMe && kind==='recipe' ? '<span class="trytag-sm">🆕 New</span> ' : ''}${esc(entryName(e))}</button>` : `<div class="entry-text">${esc(entryName(e))}</div>`;
   const remove = `<button onclick="clearSlot('${key}')" class="remove">Remove</button>`;
   const gn = guestNotesFor(e.date || key.split('__')[0], e);
   if(kind==='recipe') return `<div class="meal-item">${title}${gn}<div class="meal-row">${serveControls(key,e)}${remove}</div></div>`;
@@ -1406,6 +1442,7 @@ function renderPlanner(){
       <button onclick="copyLastWeek()" class="btn small">Copy last week</button>
     </div>
   </div>
+  ${tryBanner(dates)}
   <div class="days">
   ${dates.map((dateISO,i)=>{
     const d=new Date(dateISO+'T00:00:00'); const isToday = dateISO===today;
@@ -1509,8 +1546,11 @@ function pickerRecipeList(){
   const fzUses = r => { const hits = []; (r.ingredients||[]).forEach(ing=>fzMatch(ing.name).forEach(f=>{ if(!hits.includes(f.name)) hits.push(f.name); })); return hits; };
   const row = r => { const fz = fzUses(r); return `<button class="prow" onclick="pickRecipe('${r.id}')"><span class="pt">${esc(r.title)}${hint(r)}${fz.length?`<span class="gnote">🧊 uses ${esc(fz.join(', '))} from the freezer</span>`:''}</span><span class="pm">${esc(r.time||'')}</span></button>`; };
   const fzList = freezer.some(f=>isIng(f) && +f.serves>0) ? list.filter(r=>fzUses(r).length).sort((a,b)=>{ const age = r => Math.min(...fzUses(r).map(n=>{ const f=freezer.find(x=>isIng(x)&&x.name===n); return f&&f.frozenOn?new Date(f.frozenOn).getTime():9e15; })); return age(a)-age(b); }) : [];
-  const main = list.filter(r=>(r.categories||[]).includes(p.meal)), rest = list.filter(r=>!(r.categories||[]).includes(p.meal));
-  return (fzList.length && !p.q ? `<div class="pgroup">🧊 Use what’s in the freezer</div>${fzList.slice(0,6).map(row).join('')}` : '') + (main.length?`<div class="pgroup">${p.meal} recipes</div>${main.map(row).join('')}`:'') +
+  const tryList = list.filter(r=>r.tryMe).sort((a,b)=>((b.categories||[]).includes(p.meal)) - ((a.categories||[]).includes(p.meal)));
+  const notTry = list.filter(r=>!r.tryMe);
+  const main = notTry.filter(r=>(r.categories||[]).includes(p.meal)), rest = notTry.filter(r=>!(r.categories||[]).includes(p.meal));
+  return (tryList.length ? `<div class="pgroup">🆕 New ones you want to try</div>${tryList.map(row).join('')}` : '') +
+         (fzList.length && !p.q ? `<div class="pgroup">🧊 Use what’s in the freezer</div>${fzList.slice(0,6).map(row).join('')}` : '') + (main.length?`<div class="pgroup">${p.meal} recipes</div>${main.map(row).join('')}`:'') +
          (rest.length?`<div class="pgroup">${main.length?'Everything else':'All recipes'}</div>${rest.map(row).join('')}`:'');
 }
 function leftoverCandidates(){
@@ -1582,7 +1622,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(document.getE
 /* ---- Recipes ---- */
 function parseTimeMinutes(t){ const m=(t||'').match(/(\d+)/); return m?+m[1]:9999; }
 function filteredSortedRecipes(){
-  let list = state.recipeFilter==='All' ? recipes.slice() : recipes.filter(r=>(r.categories||[]).includes(state.recipeFilter));
+  let list = state.recipeFilter==='All' ? recipes.slice() : state.recipeFilter==='Try' ? recipes.filter(r=>r.tryMe) : recipes.filter(r=>(r.categories||[]).includes(state.recipeFilter));
   if(state.recipeSearch) list = list.filter(r=>recipeMatches(r, state.recipeSearch));
   if(state.recipeSort==='alpha') list.sort((a,b)=>a.title.localeCompare(b.title));
   else if(state.recipeSort==='planned_old') list.sort((a,b)=>(a.lastPlanned||'0000-00-00').localeCompare(b.lastPlanned||'0000-00-00'));
@@ -1607,6 +1647,7 @@ function renderRecipes(){
   </div>
   <div class="filters">
     ${['All',...CATEGORIES].map(c=>`<button onclick="state.recipeFilter='${c}';render()" class="filter ${state.recipeFilter===c?'active':''}">${c}</button>`).join('')}
+    <button onclick="state.recipeFilter='Try';render()" class="filter ${state.recipeFilter==='Try'?'active':''}">🆕 To try${recipes.filter(r=>r.tryMe).length?` (${recipes.filter(r=>r.tryMe).length})`:''}</button>
     <select id="recipe-sort" onchange="state.recipeSort=this.value;render()" class="field" aria-label="Sort recipes">
       <option value="alpha" ${state.recipeSort==='alpha'?'selected':''}>A–Z</option>
       <option value="planned_old" ${state.recipeSort==='planned_old'?'selected':''}>Not made in a while</option>
@@ -1623,7 +1664,7 @@ function renderRecipeCards(){
   ${list.map(r=>`
     <button class="rcard" onclick="state.editingRecipe='${r.id}';render();window.scrollTo(0,0)">
       <div class="photo">${photoBox(r)}</div>
-      <div class="tags">${(r.categories||[]).map(c=>`<span class="label">${c}</span>`).join('')}</div>
+      <div class="tags">${r.tryMe?'<span class="label trytag">🆕 To try</span>':''}${(r.categories||[]).map(c=>`<span class="label">${c}</span>`).join('')}</div>
       <h3>${esc(r.title)}</h3>
       ${r.author?`<div class="meta">By ${esc(r.author)}</div>`:''}
       <div class="meta">${esc(r.time)} · serves ${r.servings} · ${r.lastPlanned?`last planned ${fmtPlanned(r.lastPlanned)}`:'not planned yet'}</div>
@@ -1713,7 +1754,7 @@ function doParse(){
     const total = mins('total') || (mins('prep') + mins('cook'));
     if(total) parsed.time = total >= 60 ? `${Math.floor(total/60)} hr${total%60 ? ' ' + total%60 + ' min' : ''}` : `${total} min`;
   }
-  state.parsedDraft = {id:'r'+Date.now(), title:parsed.title, author:parsed.author, sourceUrl:parsed.sourceUrl, time:parsed.time||'', servings:parsed.servings||4, cupSize:guessCupSize(parsed.sourceUrl, text), categories:['Dinner'], ingredients:parsed.ingredients, steps:parsed.steps, photo:null};
+  state.parsedDraft = {id:'r'+Date.now(), title:parsed.title, author:parsed.author, sourceUrl:parsed.sourceUrl, time:parsed.time||'', servings:parsed.servings||4, cupSize:guessCupSize(parsed.sourceUrl, text), categories:['Dinner'], tryMe:true, ingredients:parsed.ingredients, steps:parsed.steps, photo:null};
   state.editingRecipe='new-manual'; render();
 }
 function editRecipe(id){
@@ -1768,6 +1809,7 @@ function renderManualForm(){
       <div class="chips">
         ${CATEGORIES.map(c=>`<label class="chip"><input type="checkbox" id="f_cat_${c}" class="f_cat_box" value="${c}" ${(d.categories||[]).includes(c)?'checked':''}> ${c}</label>`).join('')}
       </div>
+    <label class="trybox"><input type="checkbox" id="f_try" ${d.tryMe?'checked':''}> <span><b>🆕 Want to try</b><span class="sub" style="display:block;font-size:13px">We haven’t made this one yet. It’ll be suggested when you plan, and ticks itself off after the day you cook it.</span></span></label>
     </div>
     <div>
       <div class="label" style="margin-bottom:8px">Ingredients</div>
@@ -1944,7 +1986,8 @@ async function saveManual(id){
     write(()=>DATA.setPhoto(photo, data, id), ()=>{});
   } else if(photo==='__pending__') photo = oldPhoto;
   const cupSize = (document.getElementById('f_cups')||{}).value || 'au';
-  const rec = {id, title, author, sourceUrl, time, servings, cupSize, categories: categories.length?categories:['Dinner'], lastPlanned: existing?existing.lastPlanned:null, ingredients, steps, photo};
+  const tryEl = document.getElementById('f_try'), tryMe = tryEl ? tryEl.checked : !!(existing && existing.tryMe);
+  const rec = {id, title, author, sourceUrl, time, servings, cupSize, categories: categories.length?categories:['Dinner'], lastPlanned: existing?existing.lastPlanned:null, ingredients, steps, photo, tryMe, ...(existing && existing.triedOn ? {triedOn:existing.triedOn} : {})};
   state.pendingPhoto=null; state.editingRecipe=id; state.parsedDraft=null;
   putRecipe(rec);
   if(oldPhoto && oldPhoto!==photo) dropAsset(oldPhoto);
@@ -1965,13 +2008,14 @@ function renderRecipeDetail(id){
   ${r.photo&&photoSrc(r.photo)?`<div class="hero"><img src="${photoSrc(r.photo)}" alt="${esc(r.title)}" onerror="this.parentElement.remove()"></div>`:''}
   <div class="detail-head">
     <div>
-      <div class="tags" style="margin-bottom:6px">${(r.categories||[]).map(c=>`<span class="label">${c}</span>`).join('')}</div>
+      <div class="tags" style="margin-bottom:6px">${r.tryMe?'<span class="label trytag">🆕 To try</span>':''}${(r.categories||[]).map(c=>`<span class="label">${c}</span>`).join('')}</div>
       <h2>${esc(r.title)}</h2>
       ${sourceLine(r)?`<div class="source">${sourceLine(r)}</div>`:''}
       <div class="meta">${esc(r.time)} · ${r.lastPlanned?`last planned ${fmtPlanned(r.lastPlanned)}`:'not planned yet'}${inFreezer?` · ${inFreezer} serve${inFreezer===1?'':'s'} in the freezer`:''}</div>
     </div>
     <div class="actions">
       <button onclick="editRecipe('${r.id}')" class="btn small">Edit</button>
+      <button onclick="toggleTry('${r.id}')" class="btn small">${r.tryMe ? '✓ We’ve made it' : '🆕 Want to try'}</button>
       ${confirming
         ? `<span class="sub">Delete this recipe?</span><button onclick="deleteRecipe('${r.id}')" class="danger" style="font-weight:700">Yes, delete</button><button onclick="state.confirmDelete=null;render()">Cancel</button>`
         : `<button onclick="state.confirmDelete='${r.id}';render()" class="danger">Delete</button>`}
