@@ -250,6 +250,9 @@
   .conv-note{font-size:13px;background:var(--attic-soft);border-radius:8px;padding:10px 12px;margin:-12px 0 22px;max-width:760px}
   .fz-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
   .fz-inline input{width:70px}
+  .fz-inline input[type=date]{width:auto}
+  .rpanel{background:var(--card,#fff);border:1.5px solid var(--line,#ddd);border-radius:14px;padding:12px 14px;margin:10px 0}
+  .rshop{display:grid;gap:2px;max-height:340px;overflow:auto}
 
   /* Freezer */
   .fz-list{max-width:760px}
@@ -2016,6 +2019,8 @@ function renderRecipeDetail(id){
     <div class="actions">
       <button onclick="editRecipe('${r.id}')" class="btn small">Edit</button>
       <button onclick="toggleTry('${r.id}')" class="btn small">${r.tryMe ? '✓ We’ve made it' : '🆕 Want to try'}</button>
+      <button onclick="openRecipePanel('plan','${r.id}')" class="btn small ${state.rPanel==='plan'&&state.rPanelId===r.id?'primary':''}" aria-expanded="${state.rPanel==='plan'&&state.rPanelId===r.id}">📅 Add to meal plan</button>
+      <button onclick="openRecipePanel('shop','${r.id}')" class="btn small ${state.rPanel==='shop'&&state.rPanelId===r.id?'primary':''}" aria-expanded="${state.rPanel==='shop'&&state.rPanelId===r.id}">🛒 Add to shopping list</button>
       ${confirming
         ? `<span class="sub">Delete this recipe?</span><button onclick="deleteRecipe('${r.id}')" class="danger" style="font-weight:700">Yes, delete</button><button onclick="state.confirmDelete=null;render()">Cancel</button>`
         : `<button onclick="state.confirmDelete='${r.id}';render()" class="danger">Delete</button>`}
@@ -2031,6 +2036,8 @@ function renderRecipeDetail(id){
       ? `<span class="fz-inline"><label for="fz-serves">Serves to freeze</label><input id="fz-serves" class="field" type="number" min="1" value="${serv}"><button class="btn small primary" onclick="addRecipeToFreezer('${r.id}')">Add to freezer</button><button class="textlink" onclick="state.fzFor=null;render()">Cancel</button></span>`
       : `<button class="btn small" onclick="state.fzFor='${r.id}';render()">🧊 Add to freezer</button>`}
   <span class="mults" role="group" aria-label="Quick scale">${[[0.5,'½'],[1,'1×'],[2,'2×'],[3,'3×'],[4,'4×']].map(([m,l])=>{ const n=Math.max(1,Math.round(r.servings*m)); return `<button class="optchip ${serv===n?'on':''}" aria-pressed="${serv===n}" onclick="setViewServ('${r.id}',${n})">${l}</button>`; }).join('')}</span></div>
+  ${state.rPanelId===r.id && state.rPanel==='plan' ? planPanel(r, serv) : ''}
+  ${state.rPanelId===r.id && state.rPanel==='shop' ? shopPanel(r, serv, showIng) : ''}
   ${metric?`<div class="conv-note">
     <span class="seg" role="group" aria-label="Cup size" style="margin-right:8px"><button class="${sys==='au'?'on':''}" onclick="setCupSize('${r.id}','au')">Australian cups</button><button class="${sys==='us'?'on':''}" onclick="setCupSize('${r.id}','us')">US cups</button></span>
     ${sys==='us'?'US recipe: cups are 240 mL, and a US tablespoon is 15 mL (use 3 teaspoons; an Australian tablespoon is 20 mL).':'Australian cups are 250 mL.'} Weights marked ≈ are approximate, as they depend on how the cup is filled.</div>`:''}
@@ -2046,6 +2053,63 @@ function renderRecipeDetail(id){
       <ol class="steps">${(r.steps||[]).map(s=>`<li><span>${esc(metric?convertStepText(s):s)}</span></li>`).join('')}</ol>
     </div>
   </div>`;
+}
+/* ---------- From a recipe: add it to the meal plan, or its ingredients to the shopping list ---------- */
+function openRecipePanel(kind, id){
+  if(state.rPanel===kind && state.rPanelId===id){ state.rPanel=null; render(); return; }
+  state.rPanel=kind; state.rPanelId=id;
+  if(kind==='plan'){ // start on the next day from today with no dinner planned
+    let d=new Date(), k=0; while(k<21 && slotEntries(isoDate(d),'Dinner').length){ d=addDays(d,1); k++; }
+    state.rPlan={date:isoDate(d), meal:'Dinner'};
+  } else state.rShop=null;   // fresh ticks each time
+  render();
+}
+function planPanel(r, serv){
+  const p=state.rPlan||{date:isoDate(new Date()), meal:'Dinner'}, today=new Date();
+  const days=[...Array(7)].map((_,i)=>{ const d=addDays(today,i), iso=isoDate(d), taken=slotEntries(iso,p.meal).map(([,e])=>entryName(e)).filter(Boolean);
+    return `<button type="button" class="optchip ${p.date===iso?'on':''}" aria-pressed="${p.date===iso}" onclick="state.rPlan={...state.rPlan,date:'${iso}'};render()" style="display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.25;padding:6px 10px">
+      <b>${i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric'})}</b><span class="sub" style="font-size:11.5px">${taken.length?esc(taken[0]).slice(0,18)+(taken.length>1?' +'+(taken.length-1):''):'free'}</span></button>`; }).join('');
+  const taken=slotEntries(p.date,p.meal).map(([,e])=>entryName(e)).filter(Boolean);
+  return `<div class="rpanel" role="region" aria-label="Add to meal plan">
+    <div class="label">Which day?</div><div class="mults" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px">${days}</div>
+    <div class="fz-inline"><label for="rp-date">Or pick a date</label><input id="rp-date" type="date" class="field" value="${p.date}" onchange="state.rPlan={...state.rPlan,date:this.value};render()">
+      <label for="rp-meal">Meal</label><select id="rp-meal" class="field" onchange="state.rPlan={...state.rPlan,meal:this.value};render()">${MEALS.map(m=>`<option ${m===p.meal?'selected':''}>${m}</option>`).join('')}</select>
+      <button class="btn small primary" onclick="addRecipeToPlan('${r.id}',${serv})">Add for ${serv} serve${serv===1?'':'s'}</button>
+      <button class="textlink" onclick="state.rPanel=null;render()">Cancel</button></div>
+    ${taken.length?`<p class="sub" style="margin:8px 0 0;font-size:13px">${esc(p.meal)} that day already has ${esc(taken.join(', '))}. This adds it alongside.</p>`:''}
+  </div>`;
+}
+function addRecipeToPlan(id, serv){
+  const r=recipes.find(x=>x.id===id), p=state.rPlan; if(!r||!p||!p.date) return;
+  addEntry(p.date, p.meal, {recipeId:id, servings:serv});
+  if(!r.lastPlanned || p.date>r.lastPlanned) putRecipe({...r, lastPlanned:p.date});
+  state.rPanel=null; state.info=`${r.title} added to ${p.meal.toLowerCase()} on ${fmtDay(p.date)} 📅`; render();
+}
+// Probably already in the cupboard: salt, oil, spices… or tiny amounts (teaspoons, pinches)
+const likelyHave = i => PANTRY_RE.test(normName(i.name||'')) || WATER_RE.test(String(i.name||'').toLowerCase().trim()) || (i.qty!=null && i.qty!=='' && SPOONS.includes(i.unit));
+function shopPanel(r, serv, showIng){
+  const ings=(r.ingredients||[]).map((i,n)=>({i, n})).filter(x=>x.i.name);
+  if(!state.rShop) state.rShop=Object.fromEntries(ings.map(x=>[x.n, !likelyHave(x.i)]));
+  const picked=ings.filter(x=>state.rShop[x.n]).length;
+  return `<div class="rpanel" role="region" aria-label="Add ingredients to the shopping list">
+    <div class="label">Tick what you need (for ${serv} serve${serv===1?'':'s'})</div>
+    <div class="rshop">${ings.map(x=>{ const s=showIng(x.i); return `<label class="gitem" style="grid-template-columns:auto 1fr"><input type="checkbox" ${state.rShop[x.n]?'checked':''} onchange="state.rShop[${x.n}]=this.checked;render()"><span class="txt">${s.amt?`<b class="num">${esc(s.amt)}</b> `:''}${esc(s.name)}${likelyHave(x.i)?' <span class="sub" style="font-size:12px">· probably in the pantry</span>':''}</span></label>`; }).join('')}</div>
+    <div class="fz-inline" style="margin-top:10px"><button class="btn small primary" onclick="addRecipeToShop('${r.id}',${serv})" ${picked?'':'disabled'}>🛒 Add ${picked} to the shopping list</button><button class="textlink" onclick="state.rPanel=null;render()">Cancel</button></div>
+    <p class="sub" style="margin:6px 0 0;font-size:12.5px">They go on Our List’s groceries straight away, separate from the weekly meal-plan list.</p>
+  </div>`;
+}
+async function addRecipeToShop(id, serv){
+  const r=recipes.find(x=>x.id===id); if(!r) return;
+  const factor=serv/r.servings, picks=(r.ingredients||[]).filter((i,n)=>i.name && state.rShop && state.rShop[n]);
+  if(!picks.length) return;
+  if(isDemo()){ state.rPanel=null; state.info=`In the real app, ${picks.length} item${picks.length===1?'':'s'} would go to Our List’s groceries.`; render(); return; }
+  const by=(auth.email||'').split('@')[0];
+  try{
+    await Promise.all(picks.map(i=>{ const s=scaleIngredient(i,factor), qty=amountText(s), a=(OL_AISLE.find(([n,re])=>re.test(guessAisle(i.name)||''))||['Other'])[0];
+      // a different id and source from the weekly sync, so that sync never removes these
+      return DATA.setShopItem({id:'mpr-'+slug(r.id+'-'+i.name), text:i.name, qty:qty?String(qty).trim():'', list:'groceries', aisle:a, need:'now', done:false, at:Date.now(), by, from:'Recipe: '+r.title}); }));
+    state.rPanel=null; state.info=`Added ${picks.length} item${picks.length===1?'':'s'} from ${r.title} to the shopping list 🛒`; render();
+  }catch(e){ showError('Couldn’t reach the shopping list. Check you’re online and signed in.'); }
 }
 function setViewServ(id,n){ state.viewServ={id, n:Math.max(1,n)}; render(); }
 function customServ(id, cur){ const v = prompt('How many serves?', cur); const n = parseInt(v,10); if(n>0) setViewServ(id, n); }
