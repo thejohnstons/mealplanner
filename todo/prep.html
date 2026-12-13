@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9DECB">
+<title>Be ready · Someday</title>
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  :root{--sand:#E9DECB;--cream:#F8F1E6;--card:#FFFCF6;--ink:#5A3B2E;--muted:#8A6A58;--line:#E6D6C3;--tomato:#D9563A;--peach:#F6B7AB;--sage:#E3EEDC;--sageink:#5E8A4E;
+    --script:"Dancing Script","Snell Roundhand",cursive;--round:Quicksand,"Arial Rounded MT Bold",sans-serif;--sans:Nunito,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+  :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--ink)}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+  .back{font-size:13.5px;font-weight:700;text-decoration:none}
+  .logo{font-family:var(--script);font-weight:700;font-size:46px;line-height:1.1;color:var(--tomato);margin:14px 0 4px;display:table;transform:rotate(-3deg);
+    text-shadow:3px 0 0 var(--peach),-3px 0 0 var(--peach),0 3px 0 var(--peach),0 -3px 0 var(--peach)}
+  .lede{color:var(--muted);margin:6px 0 18px}
+  .btn{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:13px 22px;font-family:var(--round);font-weight:700;font-size:16px;min-height:48px}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .cta{position:sticky;bottom:12px;display:flex;justify-content:center;margin:22px 0}
+  .stage{background:var(--card);border-radius:22px;padding:16px 18px;margin:14px 0;box-shadow:0 3px 0 var(--line)}
+  .stage h2{font-family:var(--round);font-size:18px;margin:0 0 4px}
+  .stage p.s{margin:0 0 8px;color:var(--muted);font-size:14px}
+  .t{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+  .t:first-of-type{border-top:0}
+  .t .e{font-size:20px;line-height:1.3;flex:none;width:26px;text-align:center}
+  .t b{display:block;font-weight:700}
+  .t small{color:var(--muted);font-size:13px}
+  .msg{background:var(--sage);color:var(--ink);border-radius:18px;padding:14px 16px;font-weight:700;margin:14px 0}
+  .gate{text-align:center;margin-top:12vh}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p>Loading…</p></main>
+<script src="../firebase-config.js"></script>
+<script type="module">
+import * as F from '../family.js';
+const {esc} = F;
+
+/* One-time page: adds the "Be ready" tasks (cyber safety + emergency kit) to your private Someday list.
+   Built 9 Dec 2026 (Stage 1 dates moved on 12 Dec so they don't start overdue). A marker stops it ever adding them twice. */
+const MARKER_BASE = 'prep-tasks-1-';
+const CAT = {id:'ready', name:'Be ready', doodle:'heart', colour:'#E3EEDC', order:5};
+const L = 'https://thejohnstons.github.io/list/?list=';
+const shop = (list, items) => L + list + '&add=' + encodeURIComponent(items.join(','));
+
+const STAGES = [
+ ['Stage 1 · This week: protect our identities 🔐', 'Short jobs, mostly 5–30 minutes. The most likely real-world harm from breaches is scams and identity fraud.', [
+  {e:'🗣️', text:'Agree on a family code word with Nathan', priority:'soon', time:'5min', due:'2026-12-14',
+   notes:'Scammers can now fake voices and videos with AI. Pick a word only family knows (not a pet name or anything on socials).\nRule: any call, text or video asking for money or urgent help, ask for the code word. No word, hang up and call them back on the number you already have.\nTeach the kids a simple version when they\'re older.'},
+  {e:'📲', text:'Download Alert SA and set up watch zones', priority:'soon', time:'5min', due:'2026-12-14',
+   notes:'Fire Danger Season in the Mount Lofty Ranges usually runs 1 Dec to 30 Apr.\nAlert SA gives live CFS, MFS and SES warnings. You can set up to 10 watch zones: home, the kids\' ELC/school, church, family\'s homes.\nAlso subscribe to CFS warnings on the CFS website. Radio backup: ABC 891 AM.\nCFS info hotline: 1800 362 361. Emergency: 000.',
+   links:[{url:'https://www.cfs.sa.gov.au/warnings-restrictions/warnings/stay-informed/', label:'CFS: stay informed'}]},
+  {e:'🔐', text:'Turn on 2-step sign-in: email first, then myGov and banks', priority:'soon', time:'30min', due:'2026-12-15',
+   notes:'Email is the master key (password resets go there), so do it first.\nOrder: 1) Gmail/iCloud email  2) myGov (use the myGov app or a passkey)  3) each bank  4) Facebook/Instagram  5) Apple ID / Google account.\nPrefer an authenticator app or passkey over SMS codes where offered.\nDo Nathan\'s too, or sit together and do both.'},
+  {e:'🛡️', text:'Check which breaches we\'re in and consider a free credit ban', priority:'soon', time:'30min', due:'2026-12-15',
+   notes:'Recent: Australia Post (8 Dec 2026, up to 5 million customers: names, addresses, contact details). Woolworths was reported on 4 Dec to have had ~14 million customer records accessed. Check your inbox for official notices.\n1) Check your emails at Have I Been Pwned (free).\n2) If your date of birth, licence or passport number was exposed, place a credit ban. It\'s free, lasts 21 days (can be extended), and asking one agency (Equifax, Experian or illion) can cover all three.\n3) If your Medicare number was exposed, you can get a new card free via Services Australia.\n4) Never click links in breach emails. Go to the official app or website yourself.\nWorried something\'s been misused? IDCARE (free): 1800 595 160.',
+   links:[{url:'https://haveibeenpwned.com', label:'Have I Been Pwned'},{url:'https://idcare.org/fact-sheets/credit-bans-australia', label:'IDCARE: credit bans'}]},
+  {e:'📱', text:'Ask our phone provider for a port-out PIN on both phones', priority:'soon', time:'30min', due:'2026-12-16',
+   notes:'Stops a scammer moving your number to their SIM, which would let them receive your bank codes.\nCall or chat with your provider and ask for "extra verification" or a "port-out PIN / account PIN" on both numbers. Write the PIN in your password manager, not on paper in your wallet.'},
+  {e:'🔑', text:'Set up a password manager and change reused passwords', priority:'soon', time:'afternoon', due:'2026-12-17',
+   notes:'Options: Apple Passwords (free, built into iPhone/Mac), Bitwarden (free), 1Password (paid, great for sharing with Nathan).\nStart with the most important: email, banks, myGov, Apple/Google account, PayPal, Woolworths/Coles/Australia Post accounts.\nEvery password unique. Let the manager create them. Don\'t try to do every account in one sitting: chip away at 5 a day.'},
+  {e:'📨', text:'Send the family (sisters etc) a summary of what to do', priority:'soon', time:'30min', due:'2026-12-18',
+   notes:'Ready-to-send message (edit to suit):\n\n"Hey! With all the data breaches lately (Australia Post, Woolies etc) I did some reading on what\'s actually worth doing. Short version, no panic needed 😊\n1. Turn on 2-step sign-in for your email first, then myGov and banks.\n2. Use a password manager so every password is different (Apple Passwords is free on iPhone).\n3. Never click links in "your data was breached" emails or texts: scammers copy them. Go to the app or website yourself.\n4. If your date of birth or ID was in a breach, a credit ban is free (Equifax, Experian or illion can do all three). IDCARE is free too: 1800 595 160.\n5. Let\'s have a family code word for any call or message asking for money, since voices can be faked now. Happy to tell you ours in person!\n6. Download the Alert SA app for bushfire warnings, and keep a basic emergency kit with water, food, meds, a torch, radio, power bank, copies of documents and a bit of cash for when EFTPOS or power is down.\nLove you!"\n\nTip: share the code word face to face or on a call, not in the group chat.'}
+ ]],
+ ['Stage 2 · Over summer: a kit we can live from for 3 days 🏠', 'Spread over a few shops and pay days so it doesn\'t hit the budget all at once. Each shopping task has a link that adds the items to Our List.', [
+  {e:'🛒', text:'Shopping, part 1: water and easy protein for the kit', priority:'sometime', time:'5min', due:'2026-12-14',
+   notes:'Tap the link to add these to Groceries in Our List (they\'re marked "kit").\nWater: a common guide is about 3 L per person per day. 4 of us × 3 days ≈ 36 L, plus some for the dog, so ~40 L.\nStore it somewhere cool and dark, off the floor of the garage if it gets hot.',
+   links:[{url:shop('groceries',['Bottled water ~20L (kit)','Bottled water ~20L more (kit)','Tinned tuna x4 (kit)','Baked beans x4 (kit)','Long-life milk x2 (kit)','Crackers x2 (kit)']), label:'Add part 1 to Our List'}]},
+  {e:'💵', text:'Emergency cash, part 1: $100 into the kit envelope', priority:'sometime', time:'5min', due:'2026-12-17',
+   notes:'Pay day. Withdraw $100 in small notes ($5, $10, $20) so you can pay exact amounts when EFTPOS or ATMs are down.\nGoal: about $300 over three pay days. There\'s no official amount; some councils suggest a week\'s worth.\nKeep it in a waterproof wallet with the kit, somewhere sensible but not obvious. It isn\'t spending money: don\'t dip into it for takeaway 😉\nTalk with Nathan about which budget line it comes from (it\'s a one-off of $300, not ongoing).'},
+  {e:'🔥', text:'Write our CFS Bushfire Survival Plan together', priority:'soon', time:'1hr', due:'2026-12-20',
+   notes:'Do this with Nathan. The CFS template walks you through it.\nDecide: what we\'ll do on each Fire Danger Rating (on Catastrophic days, leaving early is safest), where we\'d go, when we\'d leave, who grabs what (kids, dog, kit, meds).\nFind your nearest Bushfire Safer Place on the CFS map.\nThe plan decides what the kit needs, so do it before packing the grab bag.',
+   links:[{url:'https://www.cfs.sa.gov.au/plan-prepare/bushfire-ready', label:'CFS: Bushfire Ready'}]},
+  {e:'💵', text:'Emergency cash, part 2: another $100 into the envelope', priority:'sometime', time:'5min', due:'2026-12-31',
+   notes:'Pay day (and New Year\'s Eve, so maybe grab it on the way past an ATM earlier). Small notes again. Running total: $200.'},
+  {e:'🛒', text:'Shopping, part 2: long-life food for the kit', priority:'sometime', time:'5min', due:'2027-01-04',
+   notes:'Tap the link to add these to Groceries (marked "kit").\nPick things the family will actually eat, so you can rotate them into normal meals before they expire and replace them.\nRemember a manual can opener: tins are useless without one if the power is out.',
+   links:[{url:shop('groceries',['Tinned soup x4 (kit)','Tinned fruit x4 (kit)','Tinned vegetables x4 (kit)','Muesli bars x2 packs (kit)','Peanut butter (kit)','Dried fruit (kit)','Manual can opener (kit)']), label:'Add part 2 to Our List'}]},
+  {e:'🛒', text:'Shopping, part 3: kids, dog, hygiene and spare meds', priority:'sometime', time:'5min', due:'2027-01-11',
+   notes:'Tap the link to add these to Groceries (marked "kit").\nMeds: ask the pharmacist how to keep a few days\' spare of any regular medicines, plus kids\' pain relief. Write a list of medicines and doses for the kit.\nIf there are nappies in the house, keep a spare pack in the kit and swap sizes as they grow.',
+   links:[{url:shop('groceries',['Nappies spare pack (kit)','Baby wipes (kit)','Kids snack pouches (kit)','Dog food spare bag (kit)','Hand sanitiser (kit)','Rubbish bags (kit)','Toilet paper (kit)'] ), label:'Add part 3 to Our List'}]},
+  {e:'💵', text:'Emergency cash, part 3: last $100 into the envelope', priority:'sometime', time:'5min', due:'2027-01-14',
+   notes:'Pay day. Small notes. Running total: $300 🎉 That\'s the goal. Only top it up again if you ever use it.'},
+  {e:'🔨', text:'Shopping, part 4: torch, radio, power bank and first aid (Bunnings)', priority:'sometime', time:'5min', due:'2027-01-18',
+   notes:'Tap the link to add these to the Bunnings & DIY list.\nA battery or wind-up radio lets you hear ABC 891 AM emergency broadcasts if phones and power are down.\nCheck what you already have first: you might only need batteries and a power bank.',
+   links:[{url:shop('bunnings',['LED torch x2 (kit)','Spare AA batteries (kit)','Spare AAA batteries (kit)','Battery or wind-up radio (kit)','Power bank (kit)','First aid kit (kit)','Waterproof document wallet (kit)','Large lidded tub for the kit']), label:'Add part 4 to Our List'}]},
+  {e:'📄', text:'Copy our important documents for the kit', priority:'sometime', time:'1hr', due:'2027-01-25',
+   notes:'Copies (not originals) of: licences, passports, Medicare cards, birth certificates, marriage certificate, home and car insurance policies, home loan details, wills, the kids\' immunisation records, medicine list, emergency contacts.\nPut paper copies in the waterproof document wallet in the grab bag.\nKeep digital copies somewhere secure (e.g. a protected folder in iCloud/Google Drive with 2-step sign-in on). Avoid an unlocked USB in the bag: if it\'s lost, it\'s an identity-theft kit.\nPhotograph each room and valuables for insurance while you\'re at it.'},
+  {e:'💵', text:'Check the cash envelope is complete ($300)', priority:'oneday', time:'5min', due:'2027-01-28',
+   notes:'Pay day. Quick check the envelope has ~$300 in small notes and is in the kit. If you dipped into it, top up today.'},
+  {e:'🎒', text:'Pack the grab-and-go bag', priority:'sometime', time:'afternoon', due:'2027-01-31',
+   notes:'One bag you can grab in under 5 minutes if you need to leave (e.g. bushfire).\nIn it: the document wallet, cash envelope, medicine list and spare meds, phone chargers and power bank, torch, radio, first aid kit, a change of clothes for each of us, a hat each, nappies/wipes, a few snacks and water bottles, dog lead and bowl, a small comfort toy for each child, a printed copy of the bushfire plan and contact numbers.\nLeave a sticky note on top: "Add: phones, wallets, glasses, meds from the fridge".\nKeep it near the door you\'d leave by.'},
+  {e:'🏠', text:'Set up the stay-at-home kit', priority:'sometime', time:'1hr', due:'2027-01-31',
+   notes:'For when we\'re stuck at home without power, water or shops for a few days (heatwave, storm, a big outage).\nIn the lidded tub: the water, tinned and long-life food, can opener, torch, spare batteries, radio, hand sanitiser, rubbish bags, toilet paper, dog food.\nWrite the date on the tub. Tell Nathan where it lives.'}
+ ]],
+ ['Stage 3 · Keep it going 🔁', 'Small repeat reminders so it all stays useful.', [
+  {e:'🛡️', text:'Do one thing to get ready for an emergency', priority:'sometime', time:'30min', due:'2026-12-19', repeat:'weekly',
+   notes:'Pick one, about 15–30 minutes:\n• Put this week’s shopping-list emergency item in the emergency tub\n• Check use-by dates in the tub and swap anything close\n• Charge the power bank and test the torch\n• Save emergency numbers in both phones (000, SES 132 500, SA Power Networks 13 13 66)\n• Check the Alert SA app and CFS warnings are on\n• Photograph important documents to a secure folder\n• Fill a water bottle per person for the go-bag\n• Talk the kids through what we do if we have to leave\n• Walk through the bushfire plan with Nathan\n• Top up the first aid kit'},
+  {e:'🔍', text:'Check our free credit reports', priority:'oneday', time:'30min', due:'2027-03-11', repeat:'quarterly',
+   notes:'You can get a free credit report every 3 months from each agency (Equifax, Experian, illion). Look for any enquiries or accounts you don\'t recognise.\nAnything odd: contact IDCARE (free) on 1800 595 160.'},
+  {e:'🔁', text:'Check the emergency kits: rotate food, water and batteries', priority:'oneday', time:'1hr', due:'2027-07-31', repeat:'6monthly',
+   notes:'Use up anything close to its date in normal meals and replace it. Swap nappy sizes and kids\' clothes as they grow. Test the torch and radio, recharge the power bank, check the cash is still there and the medicines haven\'t expired.'},
+  {e:'🔥', text:'Review our bushfire plan before fire season', priority:'oneday', time:'30min', due:'2027-11-01', repeat:'yearly',
+   notes:'Re-read the plan with Nathan, update for the kids\' ages and any changes (new school, new car). Check Alert SA watch zones, clean gutters, check the grab bag. The Mount Lofty Ranges season usually starts 1 December.'}
+ ]]
+];
+
+const TASKS = STAGES.flatMap(s=>s[2]);
+const S = {status:'loading', user:null, added:false, busy:false, msg:''};
+const $ = id => document.getElementById(id);
+const marker = () => MARKER_BASE + String(S.user.email).toLowerCase().replace(/[^a-z0-9]/g,'-');
+const dateText = d => new Date(d+'T00:00:00').toLocaleDateString('en-AU',{weekday:'short', day:'numeric', month:'short'});
+const timeText = {'5min':'5 min','30min':'½ hr','1hr':'1 hr','afternoon':'an afternoon','day':'a day','weekend':'a weekend'};
+const repText = {weekly:'every week',quarterly:'every 3 months','6monthly':'every 6 months',yearly:'every year'};
+const todoHref = '../todo/' + (F.DEMO ? '?demo' : '');
+
+function render(){
+  const app = $('app');
+  if(S.status==='noConfig'){ app.innerHTML = '<div class="gate"><p class="logo">be ready</p><p>The Firebase settings file wasn’t found. This page needs to sit in the todo folder of the dashboard site.</p></div>'; return; }
+  if(S.status==='signedOut'){ app.innerHTML = '<div class="gate"><p class="logo">be ready</p><p>Sign in with your family Google account to add these tasks to your Someday list.</p><button class="btn" id="signin">Sign in with Google</button><p><a href="?demo">Or look around a demo</a></p></div>';
+    $('signin').onclick = ()=>F.signIn().catch(e=>{ alert('Sign-in didn’t work ('+e.code+').'); }); return; }
+  if(S.status==='loading'){ app.innerHTML = '<p>Loading…</p>'; return; }
+  const stages = STAGES.map(([h,sub,list])=>`<section class="stage"><h2>${esc(h)}</h2><p class="s">${esc(sub)}</p>${list.map(t=>`<div class="t"><span class="e" aria-hidden="true">${t.e}</span><span><b>${esc(t.text)}</b><small>${dateText(t.due)} · ⏱ ${timeText[t.time]}${t.repeat?' · 🔁 '+repText[t.repeat]:''}${t.links?' · 🔗 link':''} · 📝 notes</small></span></div>`).join('')}</section>`).join('');
+  const cta = S.added
+    ? `<div class="msg">✅ They’re in your Someday list under “Be ready”, with notes, links and dates. <a href="${todoHref}">Open my Someday list →</a></div>`
+    : `<div class="cta"><button class="btn" id="add" ${S.busy?'disabled':''}>${S.busy?'Adding…':`Add these ${TASKS.length} tasks to my Someday list`}</button></div>`;
+  app.innerHTML = `<a class="back" href="${todoHref}">← Someday list</a>
+    <p class="logo">be ready</p>
+    <p class="lede">Cyber safety and an emergency kit, broken into small steps. Prepared, not fearful 🙏 They’ll be private to you, under a new “Be ready” category.</p>
+    ${S.msg?`<div class="msg">${esc(S.msg)}</div>`:''}
+    ${S.added?cta:''}${stages}${S.added?'':cta}`;
+  const b = $('add'); if(b) b.onclick = add;
+}
+
+async function add(){
+  S.busy = true; render();
+  const now = Date.now();
+  const items = TASKS.map((t,i)=>({id:'ready'+String(i+1).padStart(2,'0'), text:t.e+' '+t.text, priority:t.priority, category:CAT.id, time:t.time,
+    due:t.due, repeat:t.repeat||'', notes:t.notes, links:t.links||[], photos:[], added:now+i, done:0}));
+  try{
+    const existing = await F.getOne('~todo_categories', CAT.id);
+    const writes = [['~todo_items', items]];
+    if(!existing) writes.unshift(['~todo_categories', [CAT]]);
+    await F.seedOnce(marker(), writes);
+    S.added = true; S.msg = '';
+  }catch(e){ S.msg = e && e.code==='permission-denied' ? 'The database said no. Check you’re signed in with your family Google account.' : 'Something went wrong adding them. Try again in a moment.'; }
+  S.busy = false; render();
+}
+
+F.watchUser(async (u, why)=>{
+  if(why==='noConfig'){ S.status='noConfig'; render(); return; }
+  S.user = u;
+  if(!u){ S.status='signedOut'; render(); return; }
+  F.setOwner(u.email);
+  try{ S.added = !!(await F.getOne('meta', marker())); }catch(e){}
+  S.status='ready'; render();
+});
+</script>
+</body>
+</html>

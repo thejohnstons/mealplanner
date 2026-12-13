@@ -1,0 +1,1655 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.style=localStorage.getItem("johnston-style")||"default"}catch(e){document.documentElement.dataset.style="default"}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1EADF">
+<meta name="apple-mobile-web-app-title" content="Garden">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Johnston Garden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&family=Karla:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --linen:#F1EADF; --cream:#FAF5EA; --ink:#4A3431; --cocoa:#5E4440; --muted:#7E5F54; --line:#E7DCC8;
+    --sage:#AFB380; --sage2:#D9DCB8; --blush:#EBC6CC; --peach:#F6CBAE; --mustard:#E8B04B; --apricot:#E5944F; --oat:#EFE6D6;
+    --display:Italiana, "Cormorant Garamond", Georgia, serif;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --script:"Pinyon Script", "Snell Roundhand", cursive;
+    --sans:Jost, "Helvetica Neue", Arial, sans-serif;
+    color-scheme:light;
+  }
+  :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--linen);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--ink)}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+  input,select,textarea{font:inherit;color:var(--ink)}
+  :focus-visible{outline:3px solid var(--cocoa);outline-offset:3px;border-radius:6px}
+  @media (pointer:coarse){input,select,textarea{font-size:16px}}
+  .hidden{display:none!important}
+
+  .wrap{max-width:1140px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(14px,3vw,32px) 64px;display:flex;flex-direction:column;gap:22px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .back{font-size:13px;text-decoration:none}
+  .brand .name{margin:0;font-family:var(--display);font-size:clamp(28px,4vw,34px);line-height:1.1}
+  nav.main{display:flex;gap:2px;flex-wrap:wrap;font-family:var(--serif);font-size:18px;font-weight:500}
+  nav.main a{padding:8px 13px;border-radius:999px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  nav.main a[aria-current="page"]{background:var(--cocoa);color:#F3EBD3}
+  @media (max-width:700px){nav.main{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}nav.main a{white-space:nowrap}}
+
+  .ptitle{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .ptitle .s{margin:0;font-family:var(--script);font-size:26px;color:#8B5E4E;line-height:1.2}
+  .ptitle h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,56px);line-height:1}
+  .h2{margin:0;font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+  .script{font-family:var(--script);color:#8B5E4E}
+  .card{background:var(--cream);border-radius:22px;padding:24px 26px}
+  .dark{background:var(--cocoa);color:#F3EBD3;border-radius:22px;padding:24px 26px}
+  .dark .h2{color:var(--blush)}
+  .row{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+  .row > *{min-width:0}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .chip{display:inline-flex;align-items:center;background:var(--sage2);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:600;white-space:nowrap}
+  .chip.front{background:var(--blush)}
+  .chip.dk{background:var(--cocoa);color:#F3EBD3}
+  .pill{display:inline-flex;align-items:center;background:var(--oat);border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--cocoa);color:#F3EBD3;font-weight:500;text-decoration:none}
+  .btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--cocoa)}
+  .btn.blush{background:var(--blush);color:var(--ink)}
+  .btn.small{min-height:36px;padding:0 14px;font-size:14px}
+  .link{text-decoration:underline;text-underline-offset:3px;font-weight:500;min-height:36px;display:inline-flex;align-items:center}
+  .danger{color:#9B3B2E}
+  .field{width:100%;min-height:44px;border-radius:12px;border:1.5px solid #CDBEAE;background:#FFFDF8;padding:8px 12px}
+  textarea.field{min-height:90px;resize:vertical}
+  label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .notice{background:var(--peach);border-radius:14px;padding:12px 16px;font-size:14.5px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .notice.err{background:#F2C9C4}
+
+  /* Home */
+  .hero{position:relative;flex:1.3 1 520px;border-radius:22px;overflow:hidden;min-height:400px;display:flex;align-items:center;justify-content:center;padding:30px}
+  .hero > svg.bg{position:absolute;inset:0;width:100%;height:100%}
+  .oval{position:relative;background:var(--cream);border-radius:50%;width:360px;max-width:100%;aspect-ratio:5/6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;box-shadow:0 0 0 10px var(--cream),0 0 0 11.5px var(--cocoa)}
+  .oval h2{margin:2px 0 0;font-family:var(--display);font-weight:400;font-size:46px;line-height:1}
+  .oval p{margin:10px 0 0;font-family:var(--serif);font-size:19px;line-height:1.35}
+  .checklist .it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+  .tick{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--cocoa);display:grid;place-items:center;font-size:13px;color:var(--cream);margin-top:1px}
+  .tick.on{background:var(--cocoa)}
+  .done-text{text-decoration:line-through;color:var(--muted)}
+  .often{font-size:12px;font-weight:500;background:var(--peach);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .jobs .j{display:grid;grid-template-columns:62px minmax(0,1fr) 28px;gap:10px;padding:7px 0;font-size:14.5px;line-height:1.4;align-items:start}
+  .jobs .k{font-family:var(--script);font-size:23px;line-height:1;color:var(--peach)}
+  .jobs .tick{border-color:#EBC6CC}
+  .jobs .tick.on{background:#EBC6CC;color:var(--cocoa)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .tile{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:160px;padding:20px;border-radius:22px;color:var(--ink);text-decoration:none}
+  .tile .n{font-family:var(--script);font-size:24px;line-height:1;color:#6E4C42}
+  .tile strong{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05}
+  @media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:130px;padding:14px}.tile strong{font-size:22px}.tile .d{display:none}.hero{min-height:340px;padding:18px}.oval{width:290px}}
+
+  /* Map */
+  .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .area{border-radius:22px;padding:18px 20px 22px}
+  .area.front{background:#F6E3E6}.area.side{background:#ECEDD9}.area.back{background:#E9E4F0}
+  .area h2{margin:0 0 12px;font-family:var(--script);font-weight:400;font-size:30px;color:#8B5E4E}
+  .toks{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .tok{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;font-size:15px;border:1.5px solid var(--cocoa);text-align:center;line-height:1.1}
+  .tok small{font-weight:400;font-size:11.5px;color:var(--muted);max-width:140px}
+  .k-bed{border-radius:42% 58% 55% 45%/50% 45% 55% 50%;min-width:220px;min-height:130px;padding:16px;background:var(--blush)}
+  .k-pot{border-radius:50%;width:70px;height:70px;background:var(--peach)}
+  .k-trough{border-radius:8px;width:100px;height:48px;background:var(--sage2)}
+  .k-patch{border-radius:50%;width:130px;height:80px;background:var(--cream)}
+  .k-planned{border:2px dashed #9A8A78;background:transparent;border-radius:16px;width:160px;height:96px}
+  .tok[aria-current="true"]{outline:3px solid var(--cocoa);outline-offset:3px}
+  .spotlist .r{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;text-align:left;width:100%}
+
+  /* Plants */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .filters a{padding:7px 14px;border-radius:999px;text-decoration:none;font-size:14px;background:var(--cream);min-height:36px;display:inline-flex;align-items:center}
+  .filters a[aria-current="true"]{background:var(--cocoa);color:#F3EBD3}
+  .search{flex:1 1 220px;max-width:320px;border-radius:999px;border:1.5px solid var(--cocoa);background:var(--cream);min-height:44px;padding:0 16px}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+  .pcard{background:var(--cream);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+  .pcard .ph{height:110px;display:grid;place-items:center;overflow:hidden}
+  .pcard .ph img{width:100%;height:100%;object-fit:cover}
+  .pcard .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex-grow:1}
+  .pcard h3{margin:0;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.15}
+  .pcard .v{font-family:var(--script);font-size:18px;line-height:1.15;color:#8B5E4E}
+  .pcard .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
+  .wish{background:var(--cream);border:1.5px dashed #C9A9A0;border-radius:16px;padding:12px 16px;flex:1 1 200px;text-decoration:none;color:var(--ink)}
+  .wish strong{display:block;font-family:var(--serif);font-weight:600;font-size:19px}
+
+  /* Plant page */
+  .photo-main{background:var(--blush);border-radius:22px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;position:relative}
+  .photo-main img{width:100%;height:100%;object-fit:cover}
+  .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .thumbs button,.thumbs label{aspect-ratio:1;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:var(--oat);font-size:13px;text-align:center;cursor:pointer}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .thumbs label{border:1.5px dashed var(--cocoa);background:transparent}
+  .facts .r{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .facts .r:last-child{border-bottom:0}
+  .facts .r b{font-weight:600}
+  .year .r{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:8px 0;font-size:14.5px;line-height:1.4}
+  .year .r span:first-child{font-family:var(--script);font-size:23px;line-height:1;color:var(--peach)}
+
+  /* Seeds */
+  .group{border-radius:22px;padding:22px 24px}
+  .packets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+  .packet{background:var(--cream);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+  .packet h3{margin:0;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.15}
+
+  /* Bloom */
+  .cal{min-width:820px;display:grid;grid-template-columns:190px repeat(12,minmax(0,1fr));gap:4px;align-items:center}
+  .cal .m{font-size:13px;text-align:center;padding-bottom:6px;border-bottom:3px solid transparent}
+  .cal .m.now{font-weight:700;border-bottom-color:var(--cocoa)}
+  .cal .gh{font-family:var(--script);font-size:22px;color:#8B5E4E;padding-top:14px;grid-column:1/-1}
+  .cal .nm{font-size:14.5px;font-weight:500;padding-right:8px;text-decoration:none}
+  .cal .c{height:20px;border-radius:6px;background:#F4EEE3}
+  .cal .c.now{background:var(--oat)}
+  .cal .c.g{background:#E89496}.cal .c.g.now{background:var(--cocoa)}
+  .cal .c.s{background:#CFD3A2}.cal .c.s.now{background:#8E9460}
+  .cal .c.w{background:repeating-linear-gradient(45deg,#E3C9B3 0 3px,transparent 3px 6px);border:1px dashed #B79B87}
+  .cal .cnt{height:28px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:600;background:#E2E5C6}
+  .cal .cnt.low{background:#F6E3D3}.cal .cnt.zero{background:#F2C9C4;border:1.5px solid #C0605A}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:22px;height:12px;border-radius:4px;display:inline-block}
+
+  /* Diary */
+  .entry{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px}
+  .entry .dot{display:flex;flex-direction:column;align-items:center}
+  .entry .dot span:first-child{width:14px;height:14px;border-radius:50%;background:var(--cocoa);margin-top:22px}
+  .entry .dot span:last-child{flex-grow:1;width:1.5px;background:#CDBEAE;margin-top:4px}
+  .entry .card{padding:18px 20px;margin-bottom:14px}
+  .ephotos{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .ephotos img{width:96px;height:78px;object-fit:cover;border-radius:12px}
+  .spotpick{display:flex;gap:6px;flex-wrap:wrap}
+  .spotpick label{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #EBC6CC;border-radius:8px;padding:4px 10px;font-weight:600;font-size:13px;cursor:pointer;min-height:34px}
+  .spotpick input{accent-color:#EBC6CC}
+  .dark .field{background:var(--cream);border-color:transparent}
+
+  .gate{max-width:460px;margin:12vh auto;text-align:center}
+  .modal-bg{position:fixed;inset:0;background:rgba(60,40,35,.35);z-index:30}
+  .modal{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;background:var(--cream);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+
+  /* ===== Classic green (Nathan's style): an editorial garden journal ===== */
+  :root[data-style="green"]{
+    --linen:#F7F5F1; --cream:#F7F5F1; --ink:#1F2420; --cocoa:#3E4A36; --muted:#6B6F66; --line:#CFC9BC;
+    --sage:#4F5E43; --sage2:#E2E6D9; --blush:#ECE7DD; --peach:#E2E6D9; --mustard:#D9D4C7; --apricot:#C9CFBF; --oat:#ECE7DD;
+    --display:"Cormorant Garamond", Georgia, serif; --script:"Cormorant Garamond", Georgia, serif; --sans:Karla, "Helvetica Neue", Arial, sans-serif;
+  }
+  [data-style="green"] body{font-size:15px}
+  [data-style="green"] .script,[data-style="green"] .ptitle .s,[data-style="green"] .area h2,[data-style="green"] .pcard .v,[data-style="green"] .tile .n,[data-style="green"] .jobs .k,[data-style="green"] .year .r span:first-child{font-style:italic;color:#6B6F66}
+  [data-style="green"] .jobs .k,[data-style="green"] .year .r span:first-child{color:#C9CFBF;font-size:19px}
+  [data-style="green"] .ptitle h1{font-weight:400;letter-spacing:-.015em}
+  [data-style="green"] .h2{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.16em}
+  [data-style="green"] .card{border-radius:0;background:transparent;border-top:1px solid var(--ink);padding:14px 0 6px}
+  [data-style="green"] .dark{border-radius:0}
+  [data-style="green"] .dark .h2{color:#C9CFBF}
+  [data-style="green"] .btn{border-radius:0;background:var(--sage)}
+  [data-style="green"] .btn.line{background:transparent}
+  [data-style="green"] .btn.blush{background:#ECE7DD;color:var(--ink)}
+  [data-style="green"] .chip,[data-style="green"] .pill,[data-style="green"] .often{border-radius:0}
+  [data-style="green"] .chip.dk{background:var(--sage)}
+  [data-style="green"] .field,[data-style="green"] .search,[data-style="green"] .notice{border-radius:0}
+  [data-style="green"] nav.main{font-family:var(--sans);font-size:14px;font-weight:500;gap:22px}
+  [data-style="green"] nav.main a{padding:4px 0;border-radius:0;border-bottom:2px solid transparent;min-height:0}
+  [data-style="green"] nav.main a[aria-current="page"]{background:none;color:var(--ink);border-bottom-color:var(--sage)}
+  [data-style="green"] .filters a{border-radius:0;background:transparent;border-bottom:2px solid transparent;padding:4px 2px}
+  [data-style="green"] .filters a[aria-current="true"]{background:none;color:var(--ink);border-bottom-color:var(--sage)}
+  [data-style="green"] .pcard,[data-style="green"] .packet,[data-style="green"] .group,[data-style="green"] .area,[data-style="green"] .photo-main,[data-style="green"] .thumbs button,[data-style="green"] .thumbs label,[data-style="green"] .wish,[data-style="green"] .modal{border-radius:0}
+  [data-style="green"] .pcard{background:#ECE7DD}
+  [data-style="green"] .area.front{background:#ECE7DD}[data-style="green"] .area.side{background:#E2E6D9}
+  [data-style="green"] .k-bed{background:#C9CFBF}[data-style="green"] .k-pot{background:#F7F5F1}[data-style="green"] .k-trough{background:#D9D4C7}
+  [data-style="green"] .entry .card{border-top:1px solid var(--line)}
+  [data-style="green"] .cal .c.g{background:#9AA88A}[data-style="green"] .cal .c.g.now{background:#3E4A36}
+  [data-style="green"] .cal .c.s{background:#D9D4C7}[data-style="green"] .cal .c.s.now{background:#8E8A7C}
+  [data-style="green"] .tick{border-radius:0}
+  [data-style="green"] .gate h1{font-weight:400}
+  .g-mast{border-bottom:1px solid var(--ink);padding-bottom:6px}
+  .g-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .g-top a{color:var(--muted);text-decoration:none}
+  .g-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:22px 0 18px}
+  .g-row .t{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(50px,8vw,76px);line-height:.95;letter-spacing:-.015em}
+  .g-dek{margin:0;max-width:340px;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.35;color:var(--muted)}
+  .g-label{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--ink);padding-top:10px;margin:0 0 14px;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .g-label span{color:var(--sage)}
+  .g-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+  @media (max-width:800px){.g-two{grid-template-columns:1fr;gap:30px}}
+  .g-month{background:var(--cocoa);color:#F7F5F1;padding:26px 28px}
+  .g-month .m{margin:0;font-family:var(--serif);font-weight:300;font-size:54px;line-height:1}
+  .g-month .b{margin:6px 0 16px;font-family:var(--serif);font-style:italic;font-size:19px;color:#C9CFBF}
+  .g-job{display:grid;grid-template-columns:70px minmax(0,1fr) 28px;gap:12px;padding:9px 0;border-top:1px solid rgba(247,245,241,.25);font-size:14.5px;align-items:start}
+  .g-job .k{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C9CFBF;padding-top:2px}
+  .g-job .tick{border-color:#C9CFBF}.g-job .tick.on{background:#C9CFBF;color:var(--cocoa)}
+  .g-idx a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .g-idx a:hover .t{color:var(--sage)}
+  .g-idx .n{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--sage)}
+  .g-idx .t{font-family:var(--serif);font-size:clamp(26px,3.4vw,32px);line-height:1}
+  .g-idx .d{font-size:13.5px;color:var(--muted)}
+  @media (max-width:600px){.g-idx a{grid-template-columns:40px minmax(0,1fr)}.g-idx .d{grid-column:2}}
+  .yr{display:inline-block;font-size:11.5px;opacity:.85;margin-left:4px;white-space:nowrap}
+  .style-pick button[aria-pressed="true"]{text-decoration:none;font-weight:700;cursor:default}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="leaves" width="70" height="70" patternUnits="userSpaceOnUse"><rect width="70" height="70" fill="#FAF5EA"/><g fill="#AFB380"><path d="M10 40c4-14 14-20 24-20-3 12-12 20-24 20z"/><path d="M44 66c2-13 11-20 22-21-2 11-10 19-22 21z"/><path d="M40 10c10 2 16 10 16 20-10-2-16-9-16-20z"/><path d="M6 6c9 1 14 8 14 16-9-1-14-7-14-16z"/></g><g stroke="#8E9460" stroke-width="1.2" fill="none"><path d="M10 40c8-6 16-12 24-20M44 66c7-7 14-14 22-21M40 10c6 6 12 13 16 20M6 6c5 5 10 10 14 16"/></g></pattern>
+    <symbol id="magnolia" viewBox="0 0 60 70"><path d="M30 68c0-12 1-22 4-32" stroke="#8E9460" stroke-width="2" fill="none"/><path d="M33 44c6-4 12-4 16 0-5 4-11 4-16 0z" fill="#AFB380" stroke="#6E7344" stroke-width="1"/><g fill="#EBC6CC" stroke="#5E4440" stroke-width="1.3" stroke-linejoin="round"><path d="M30 36c-10-2-18-10-18-20 9 1 16 7 18 20z"/><path d="M34 36c10-2 18-10 18-20-9 1-16 7-18 20z"/><path d="M32 36c-6-8-6-20 0-30 6 10 6 22 0 30z"/></g><path d="M26 34c2 2 10 2 12 0" stroke="#5E4440" stroke-width="1.3" fill="#F6CBAE"/></symbol>
+    <symbol id="bloom" viewBox="0 0 40 40"><g stroke="#5E4440" stroke-width="1.2"><circle cx="20" cy="10" r="7"/><circle cx="30" cy="17" r="7"/><circle cx="26" cy="29" r="7"/><circle cx="14" cy="29" r="7"/><circle cx="10" cy="17" r="7"/></g><circle cx="20" cy="20" r="5" fill="#E8B04B" stroke="#5E4440" stroke-width="1.2"/></symbol>
+  </defs>
+</svg>
+<div id="app" class="wrap"><p class="muted">Loading the garden…</p></div>
+
+<script src="../firebase-config.js"></script>
+<script type="module">
+/* =====================================================================
+   Johnston Garden
+   Data lives in Firestore under households/johnston/garden_*:
+   spots, plants, seeds, diary, tasks, photos, plus garden_meta (ticks).
+   ===================================================================== */
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut }
+  from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, memoryLocalCache,
+  collection, doc, setDoc, deleteDoc, getDoc, onSnapshot, writeBatch }
+  from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+import { SEASON } from './season.js';
+/* ---------------- Helpers ---------------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MON = MONTHS.map(m=>m.slice(0,3));
+const pad = n => String(n).padStart(2,'0');
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const monthKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+function mondayOf(d){ const x=new Date(d); const day=(x.getDay()+6)%7; x.setDate(x.getDate()-day); return isoDate(x); }
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const andList = l => l.length<2 ? l.join('') : l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+const span = (a,b) => { const on=[]; for(let i=1;i<=12;i++) on.push(!a||!b ? false : a<=b ? (i>=a&&i<=b) : (i>=a||i<=b)); return on; };
+function bloomText(a,b){ if(!a||!b) return ''; return a===b ? MONTHS[a-1] : `${MON[a-1]}–${MON[b-1]}`; }
+function dateText(s){
+  if(!s) return '';
+  const [y,m,d] = String(s).split('-').map(Number);
+  if(!d) return `${MONTHS[m-1]} ${y}`;
+  return new Date(y,m-1,d).toLocaleDateString('en-AU',{weekday:'short', day:'numeric', month:'long', year:'numeric'});
+}
+
+/* ---------------- Month guide (Adelaide Hills) ---------------- */
+// A general guide written for the Adelaide Hills; frosts and heatwaves can shift things a few weeks.
+const WATER_TIP = m => ([12,1,2].includes(m) ? 'Summer: pots can need water every day in a heatwave.' : [6,7,8].includes(m) ? 'Winter: only water when the soil is dry.' : 'Check pots with your finger; they dry out faster than beds.');
+
+/* ---------------- Starting data (written once, then edited by you) ---------------- */
+const DEFAULTS = {
+  spots: [
+    {id:'FB', code:'FB', name:'Front cutting beds', area:'front', kind:'bed', note:'Full sun', order:1},
+    {id:'P1', code:'P1', name:'Big pot', area:'side', kind:'pot', note:'', order:2},
+    {id:'P2', code:'P2', name:'Big pot', area:'side', kind:'pot', note:'', order:3},
+    {id:'P3', code:'P3', name:'Slightly smaller pot', area:'side', kind:'pot', note:'', order:4},
+    {id:'P4', code:'P4', name:'Pot', area:'side', kind:'pot', note:'Perennials going in', order:5},
+    {id:'P5', code:'P5', name:'Pot', area:'side', kind:'pot', note:'Perennials going in', order:6},
+    {id:'T1', code:'T1', name:'Concrete trough', area:'side', kind:'trough', note:'', order:7},
+    {id:'T2', code:'T2', name:'Concrete trough', area:'side', kind:'trough', note:'', order:8},
+    {id:'T3', code:'T3', name:'Concrete trough', area:'side', kind:'trough', note:'', order:9},
+    {id:'CL', code:'CL', name:'Calla lily patch', area:'side', kind:'patch', note:'', order:10},
+    {id:'KP', code:'KP', name:'Kids’ play area', area:'side', kind:'planned', note:'Coming soon', order:11},
+    {id:'VG', code:'VG', name:'Veggie patch', area:'side', kind:'planned', note:'Coming later', order:12}
+  ],
+  plants: [
+    {name:'Roses', variety:'incl. a pink peony-like rose', spot:'FB', type:'Perennial', status:'Growing', from:10, to:4, colour:'#E89AAE', picking:'Pick when the buds are just starting to open', vase:'About 5 to 7 days'},
+    {name:'Peonies', variety:'2 plants', spot:'FB', type:'Perennial', status:'Establishing', from:11, to:11, colour:'#F2B8C6', picking:'Pick at the soft “marshmallow” bud stage', vase:'About a week', notes:'First flowers expected in about 2 years.'},
+    {name:'Chrysanthemums', variety:'pom-pom', spot:'FB', type:'Perennial', status:'Growing', from:3, to:5, colour:'#E8B04B', planted:'October 2026', sun:'Full sun', water:'Regular; more on hot days', picking:'Cut when flowers are almost fully open, as they don’t open further in the vase', vase:'Long lasting, often 1 to 2 weeks',
+      care:{spring:'Pinch out the growing tips for bushier plants with more flowers', summer:'Stop pinching by midsummer; water and feed regularly', autumn:'Flowering time: cut often for the house', winter:'Cut back to near the ground once flowering finishes'}},
+    {name:'Carnations', variety:'raised from seed', spot:'FB', type:'Perennial', status:'Growing', from:10, to:3, colour:'#E5944F', picking:'Pick when the flowers are half to fully open', vase:'Up to 2 weeks'},
+    {name:'Hydrangeas', variety:'', spot:'FB', type:'Perennial', status:'Growing', from:11, to:2, colour:'#A9B8D6', picking:'Pick mature heads that feel slightly papery', vase:'About a week'},
+    {name:'Echinacea', variety:'one raised from seed', spot:'FB', type:'Perennial', status:'Growing', from:12, to:3, colour:'#D98AA0', picking:'Pick when the petals are fully open', vase:'About a week'},
+    {name:'Lisianthus', variety:'6 seedlings', spot:'FB', type:'Annual', status:'Seedlings', from:12, to:3, colour:'#C9B3DD', planted:'November 2026', picking:'Pick when one or two flowers on the stem are open', vase:'Up to 2 weeks'},
+    {name:'Statice', variety:'Forever Happy', spot:'FB', type:'Check type', status:'Growing', from:11, to:3, colour:'#B7A3D6', picking:'Pick when most of the flowers are open', vase:'Long lasting, and it dries well'},
+    {name:'Cosmos', variety:'', spot:'FB', type:'Annual', status:'Seedlings', from:11, to:4, colour:'#F2B8C6', planted:'November 2026', picking:'Pick when the buds are just opening', vase:'About 4 to 6 days'},
+    {name:'Billy buttons', variety:'in one of the troughs', spot:'T1', type:'Perennial', status:'Growing', from:10, to:1, colour:'#E8B04B', picking:'Pick when the balls are fully coloured', vase:'Long lasting, and they dry well', notes:'Check which trough they’re in and move them to the right spot.'},
+    {name:'Calla lilies', variety:'', spot:'CL', type:'Bulb', status:'Growing', from:10, to:1, colour:'#F6E9D7', picking:'Pick when the flower has fully opened', vase:'1 to 2 weeks'},
+    {name:'Ranunculus', variety:'replant April to May', spot:'FB', type:'Corm', status:'Finished for now', from:9, to:11, colour:'#F6CBAE', picking:'Pick at the soft “marshmallow” bud stage', vase:'About 7 to 10 days'},
+    {name:'Anemone', variety:'replant April to May', spot:'FB', type:'Corm', status:'Finished for now', from:7, to:10, colour:'#A9B8D6', picking:'Pick when the petals have just opened', vase:'About a week'},
+    {name:'Stock', variety:'replant April to May', spot:'FB', type:'Annual', status:'Finished for now', from:7, to:10, colour:'#D9C3E6', picking:'Pick when a third to half of the flowers are open', vase:'About a week, beautifully scented'},
+    {name:'Hellebores', variety:'winter flowers for June', spot:'', type:'Perennial', status:'Wish list', from:6, to:9, colour:'#C9D2B0', wish:true},
+    {name:'Alstroemeria', variety:'long vase life', spot:'', type:'Perennial', status:'Wish list', from:10, to:3, colour:'#F6CBAE', wish:true},
+    {name:'Scabiosa Pink Mist', variety:'for a pot', spot:'', type:'Perennial', status:'Wish list', from:10, to:4, colour:'#EBC6CC', wish:true},
+    {name:'Lemon or lime tree', variety:'still deciding', spot:'', type:'Tree', status:'Wish list', from:0, to:0, colour:'#E8E0A0', wish:true}
+  ],
+  seeds: [
+    {name:'Zinnia', variety:'Benary’s Giant · 4 packs', group:'now', method:'direct', from:12, to:4},
+    {name:'Strawflower', variety:'Silvery Rose', group:'now', method:'direct', note:'Needs light to sprout, so barely cover', from:12, to:4},
+    {name:'Dahlia', variety:'Sunny Reggae', group:'now', method:'trays', note:'Plus the seeds you were given', from:12, to:4},
+    {name:'Chives', variety:'', group:'now', method:'direct', from:10, to:12},
+    {name:'Gypsophila', variety:'Snowflake', group:'either', method:'direct', from:10, to:1},
+    {name:'Feverfew', variety:'Golden Ball', group:'either', method:'direct', note:'Needs light to sprout, so barely cover', from:11, to:2},
+    {name:'Scabiosa', variety:'Fama blue and white', group:'either', method:'trays', from:11, to:3},
+    {name:'Annual scabiosa', variety:'Snowmaiden, Summer Fruits, Salmon Rose', group:'autumn', method:'direct', from:10, to:1},
+    {name:'Ranunculus', variety:'corms', group:'aprmay', method:'plant', note:'Soak the corms for a few hours first', from:9, to:11},
+    {name:'Anemone', variety:'corms', group:'aprmay', method:'plant', note:'Soak the corms for a few hours first', from:7, to:10},
+    {name:'Stock', variety:'buy as seedlings', group:'aprmay', method:'plant', from:7, to:10}
+  ],
+  diary: [
+    {date:'2026-11', spots:['P4','P5'], text:'Pulling out the hyacinths (they didn’t flower) so perennials can go in.'},
+    {date:'2026-11', spots:['FB'], text:'Planted the six lisianthus seedlings and cosmos where the ranunculus, anemones and stock finished.'},
+    {date:'2026-11', spots:[], text:'Gave the hollyhocks away.'},
+    {date:'2026-10', spots:['FB'], text:'Planted pom-pom chrysanthemums.'},
+    {date:'2026-05', spots:[], text:'Started the cutting garden!'}
+  ],
+  tasks: [
+    {job:'Water the pots and troughs deeply', where:'P1–P5, T1–T3', often:'3× a week', order:1},
+    {job:'Water the front cutting beds', where:'FB', often:'2× a week', order:2},
+    {job:'Pick flowers and deadhead', where:'FB, roses', often:'Every few days', order:3},
+    {job:'Check for aphids and snails', where:'New growth, seedlings', often:'Weekly', order:4},
+    {job:'Pull weeds while they’re small', where:'FB', often:'Weekly', order:5},
+    {job:'Liquid feed the pots', where:'P1–P5, T1–T3', often:'Fortnightly', order:6}
+  ]
+};
+const GROUPS = [['now','Sow now','late spring, soil is warm','#E7E8CF'],['either','Now or autumn','either works','#F3DDE0'],['autumn','Autumn','for spring flowers','#F8E2D3'],['aprmay','Plant in April to May','bulbs, corms and seedlings','#EFE6D6'],['later','Later','saved for another time','#EDE6DA']];
+const METHOD = {direct:['Direct sow','#D9DCB8'], trays:['Start in trays','#F6CBAE'], plant:['Plant straight in','#D9DCB8']};
+const STATUS_BG = {'Growing':'#D9DCB8','Sown':'#F3E4B5','Seedlings':'#F6CBAE','Establishing':'#EBC6CC','Finished for now':'#E6DED0','Wish list':'#EFE6D6','Flowering':'#F2C9D2'};
+const TYPES = ['Perennial','Annual','Bulb','Corm','Shrub','Climber / vine','Hedge','Lawn','Tree','Herb','Check type'];
+const STATUSES = ['Sown','Seedlings','Growing','Establishing','Flowering','Finished for now'];
+const KINDS = [['bed','Garden bed'],['pot','Pot'],['trough','Trough'],['patch','Patch'],['planned','Planned (later)']];
+
+/* ---------------- State ---------------- */
+const S = { status:'loading', user:null, demo:false, error:'', info:'',
+  spots:[], plants:[], seeds:[], diary:[], tasks:[], yearly:[], plan:[], meta:{}, photos:{},
+  loaded:{}, ui:{} };
+
+/* ---------------- Data backend ---------------- */
+let db = null, auth = null, unsubs = [];
+const base = () => ['households', window.HOUSEHOLD_ID || 'johnston'];
+const COLS = {spots:'garden_spots', plants:'garden_plants', seeds:'garden_seeds', diary:'garden_diary', tasks:'garden_tasks', yearly:'garden_yearly', plan:'garden_plan'};
+function colRef(k){ return collection(db, ...base(), COLS[k] || k); }
+function docRef(k, id){ return doc(db, ...base(), COLS[k] || k, id); }
+
+async function put(kind, item){
+  if(S.demo){ const list=S[kind]; const i=list.findIndex(x=>x.id===item.id); if(i>=0) list[i]=item; else list.push(item); render(); return; }
+  const {id, ...rest} = item;
+  try{ await setDoc(docRef(kind,id), rest); }catch(e){ fail(e); }
+}
+async function remove(kind, id){
+  if(S.demo){ S[kind]=S[kind].filter(x=>x.id!==id); render(); return; }
+  try{ await deleteDoc(docRef(kind,id)); }catch(e){ fail(e); }
+}
+async function putMeta(id, data){
+  if(S.demo){ S.meta[id]=data; render(); return; }
+  try{ await setDoc(doc(db, ...base(), 'garden_meta', id), data); }catch(e){ fail(e); }
+}
+async function putPhoto(data){
+  const id = uid('ph');
+  if(S.demo){ S.photos[id]=data; return id; }
+  await setDoc(doc(db, ...base(), 'garden_photos', id), {data, at:Date.now()});
+  S.photos[id]=data; return id;
+}
+async function dropPhoto(id){ if(S.demo){ delete S.photos[id]; return; } try{ await deleteDoc(doc(db, ...base(), 'garden_photos', id)); }catch(e){} }
+async function getPhoto(id){
+  if(!id || S.photos[id]!==undefined || S.demo) return;
+  S.photos[id] = null;
+  try{ const d = await getDoc(doc(db, ...base(), 'garden_photos', id)); S.photos[id] = d.exists() ? d.data().data : ''; liveRender(); }catch(e){}
+}
+function photoSrc(id){ if(!id) return ''; if(S.photos[id]===undefined) getPhoto(id); return S.photos[id] || ''; }
+function fail(e){ S.error = e && e.code==='permission-denied' ? "Couldn't save: this account doesn't have access, or the database rules need updating (see the setup guide)." : "Couldn't save that change. Check the internet connection and try again."; render(); }
+
+function withIds(prefix, list){ return list.map((x,i)=>({id: x.id || `${prefix}${String(i+1).padStart(2,'0')}`, ...x})); }
+let updateTried = false;
+function maybeUpdate(){
+  if(updateTried || S.demo || !Object.keys(COLS).every(k=>S.loaded[k])) return;
+  updateTried = true; applyUpdate().then(()=>applyUpdateB()).then(()=>applyUpdateC()).then(()=>applyUpdateD()).then(()=>applyUpdateE()).then(()=>applyUpdateF()).then(()=>applyUpdateG()).then(()=>applyUpdateH()).then(()=>applyUpdateI()).then(()=>applyUpdateJ()).then(()=>applyUpdateK()).catch(()=>{}); importFromHash();
+}
+async function seedDefaults(){
+  // Writes the starting data the first time only. A marker stops it ever running again.
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', 'seeded'));
+  if(mark.exists()) return;
+  const b = writeBatch(db);
+  withIds('s',DEFAULTS.spots).forEach(({id,...r})=>b.set(docRef('spots',id), r));
+  withIds('pl',DEFAULTS.plants).forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  withIds('sd',DEFAULTS.seeds).forEach(({id,...r})=>b.set(docRef('seeds',id), r));
+  withIds('d',DEFAULTS.diary).forEach(({id,...r})=>b.set(docRef('diary',id), r));
+  withIds('t',DEFAULTS.tasks).forEach(({id,...r})=>b.set(docRef('tasks',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', 'seeded'), {at:Date.now()});
+  await b.commit();
+}
+function listen(){
+  unsubs.forEach(u=>u()); unsubs=[];
+  Object.keys(COLS).forEach(k=>{
+    unsubs.push(onSnapshot(colRef(k), snap=>{ S[k]=snap.docs.map(d=>({...d.data(), id:d.id})); S.loaded[k]=true; maybeUpdate(); liveRender(); }, err=>{ if(err.code==='permission-denied'){ S.status='denied'; render(); } }));
+  });
+  unsubs.push(onSnapshot(collection(db, ...base(), 'garden_meta'), snap=>{ snap.docs.forEach(d=>{ S.meta[d.id]=d.data(); }); liveRender(); }, ()=>{}));
+}
+
+/* ---------------- November 2026 update ----------------
+   Adds what Thea shared in our garden chats, once only, without touching anything
+   already edited in the app: new spots, the pots sown on 5 November, and the rest
+   of the garden (climbers, hedges, lawn, back roses). */
+const UPDATE_ID = 'update-2026-11';
+const UPDATE = {
+  spots: [
+    {id:'MB', code:'MB', name:'Bed by the meter box', area:'front', kind:'bed', note:'Next to the hedges, in front of the meter box', order:1.5},
+    {id:'BG', code:'BG', name:'Back garden', area:'back', kind:'bed', note:'', order:20},
+    {id:'DK', code:'DK', name:'Deck', area:'back', kind:'patch', note:'', order:21}
+  ],
+  plants: [
+    {id:'u01', name:'Gypsophila', variety:'Snowflake (perennial)', spot:'MB', type:'Perennial', status:'Sown', from:11, to:2, colour:'#F4F1EA', planted:'November 2026 (direct-sown)', sun:'Full sun', picking:'Pick when about half the tiny flowers are open', vase:'About a week, and it dries well'},
+    {id:'u02', name:'Scabiosa', variety:'Fama', spot:'P3', type:'Perennial', status:'Sown', from:11, to:3, colour:'#A9B8D6', planted:'5 November 2026 (direct-sown)', sun:'Full sun', picking:'Pick when the flowers are just opening', vase:'About a week'},
+    {id:'u03', name:'Scabiosa', variety:'Fama', spot:'P4', type:'Perennial', status:'Sown', from:11, to:3, colour:'#F2F0F6', planted:'5 November 2026 (direct-sown)', sun:'Full sun', picking:'Pick when the flowers are just opening', vase:'About a week'},
+    {id:'u04', name:'Feverfew', variety:'Golden Ball', spot:'P1', type:'Perennial', status:'Sown', from:11, to:2, colour:'#F2D45C', planted:'5 November 2026 (direct-sown)', sun:'Full sun to part shade', picking:'Pick when most of the flowers are open', vase:'About a week', notes:'Big pot (the other big pot has the Sunny Reggae dahlia).'},
+    {id:'u05', name:'Chives', variety:'', spot:'P5', type:'Herb', status:'Sown', from:10, to:12, colour:'#C9A9DD', planted:'5 November 2026 (direct-sown)', sun:'Full sun to part shade', water:'Keep moist'},
+    {id:'u06', name:'Star jasmine', variety:'Trachelospermum jasminoides', spot:'', type:'Climber / vine', status:'Growing', from:10, to:12, colour:'#FFFFFF', sun:'Sun or part shade', water:'Regularly until established, then fairly drought hardy',
+      care:{spring:'Flowers start: beautifully scented', summer:'Trim lightly after flowering to keep it tidy', autumn:'Tie in any new long shoots', winter:'Little to do'}},
+    {id:'u07', name:'Creeping fig', variety:'Ficus pumila', spot:'', type:'Climber / vine', status:'Growing', from:0, to:0, colour:'#8FAF7A', sun:'Sun or shade', water:'Moderate',
+      care:{spring:'Trim back hard if it’s getting too thick or woody', summer:'Trim again to keep the small, flat leaves', autumn:'Keep it off gutters and windows', winter:'Little to do'}},
+    {id:'u08', name:'TifTuf grass', variety:'Hybrid Bermuda lawn', spot:'BG', type:'Lawn', status:'Growing', from:0, to:0, colour:'#8DB46A', sun:'Full sun', water:'Drought tolerant once established; water deeply rather than often',
+      care:{spring:'Fertilise as it greens up; start regular mowing', summer:'Mow often; water deeply in dry spells', autumn:'A last feed early in autumn', winter:'Goes dormant and browner in the cold; mow rarely'}},
+    {id:'u09', name:'White roses', variety:'out the back (name to find)', spot:'BG', type:'Shrub', status:'Growing', from:10, to:4, colour:'#FFFFFF', picking:'Pick when the buds are just starting to open', vase:'About 5 to 7 days',
+      care:{spring:'Feed as new growth starts; watch for aphids', summer:'Deadhead and water deeply', autumn:'A light feed early in autumn', winter:'Prune in July'}},
+    {id:'u10', name:'Ornamental grapevine', variety:'on the deck posts', spot:'DK', type:'Climber / vine', status:'Growing', from:0, to:0, colour:'#9E3B4E', sun:'Full sun',
+      care:{spring:'New leaves: tie in the shoots you want to keep', summer:'Trim wayward growth', autumn:'Enjoy the leaf colour', winter:'Prune back to the main framework while it’s bare'}},
+    {id:'u11', name:'Box hedges', variety:'Buxus', spot:'', type:'Hedge', status:'Growing', from:0, to:0, colour:'#6E8F55', water:'Water in long dry spells',
+      care:{spring:'First trim once new growth has firmed up', summer:'Second trim late in summer; water in dry spells', autumn:'Little to do', winter:'Little to do'}}
+  ],
+  sownSeeds: [['Scabiosa','2026-11-05'],['Feverfew','2026-11-05'],['Chives','2026-11-05']],
+  spotNotes: {P4:'', P5:''},
+  diary: [{id:'d-u01', date:'2026-11-05', spots:['P1','P3','P4','P5'], text:'Sowed the side garden pots: Fama scabiosa (P3 and P4), feverfew (big pot) and chives (P5). Direct-sowing everything this year.'}]
+};
+/* ---------------- Second November 2026 update ----------------
+   The pot plan from the 5 November garden chat, plus the pots out the back and by the front door. */
+const UPDATE_B = {
+  id:'update-2026-11b',
+  spots: [
+    {id:'FD', code:'FD', name:'Front door pot', area:'front', kind:'pot', note:'Shady spot by the front door', order:1.8},
+    {id:'BP', code:'BP', name:'Pots out the back', area:'back', kind:'pot', note:'Herb pots and a little creeper. One spot here, where two pots sit, gets barely any sun.', order:22}
+  ],
+  plants: [
+    {id:'v01', name:'Dahlia', variety:'Sunny Reggae', spot:'P2', type:'Tuber', status:'Wish list', from:12, to:4, colour:'#F2A33A', sun:'Full sun (the sunniest pot)', picking:'Pick when the flowers are almost fully open', vase:'About 5 days', notes:'Planned for this big pot (5 November plan). Change the status to Sown when the seeds are in.'},
+    {id:'v02', name:'Astilbe', variety:'', spot:'FD', type:'Perennial', status:'Wish list', from:11, to:1, colour:'#E9A8C4', sun:'Part shade to shade', water:'Keep moist; don’t let the pot dry out', picking:'Pick when about half the plume is open', vase:'About a week', notes:'Chosen for the shady pot by the front door. Change the status when it’s planted.'},
+    {id:'v03', name:'Rosemary', variety:'', spot:'BP', type:'Herb', status:'Growing', from:0, to:0, colour:'#7C9A86', sun:'Full sun', water:'Let it dry out between waterings',
+      care:{spring:'Trim after flowering to keep it bushy', summer:'Water in long hot spells', autumn:'A light trim', winter:'Little to do'}},
+    {id:'v04', name:'Lavender', variety:'', spot:'BP', type:'Herb', status:'Growing', from:10, to:2, colour:'#B39DDB', sun:'Full sun', water:'Let it dry out between waterings', picking:'Pick when a few flowers on the spike have opened', vase:'Lasts well, and dries beautifully',
+      care:{spring:'Light trim as new growth starts', summer:'Pick often; trim after the first flush', autumn:'Trim by about a third, never into old wood', winter:'Little to do'}},
+    {id:'v05', name:'Mint', variety:'', spot:'BP', type:'Herb', status:'Growing', from:0, to:0, colour:'#7FC08F', sun:'Sun or part shade', water:'Keep moist',
+      care:{spring:'Trim to encourage fresh leaves', summer:'Keep it in its own pot: it spreads', autumn:'Cut back tired stems', winter:'Dies back; regrows in spring'}},
+    {id:'v06', name:'Creeper', variety:'little one in a pot (name to find)', spot:'BP', type:'Climber / vine', status:'Growing', from:0, to:0, colour:'#8FAF7A', notes:'Add its name when you find it.'}
+  ],
+  notes: {P1:'Feverfew Golden Ball', P2:'Dahlia Sunny Reggae (the sunniest spot)', P3:'Fama scabiosa', P4:'Fama scabiosa', P5:'Chives'}
+};
+function updateBItems(){
+  const names = new Set(S.plants.map(p=>(p.name+'|'+(p.spot||'')).toLowerCase()));
+  return {
+    spots: UPDATE_B.spots.filter(sp=>!S.spots.some(x=>x.code===sp.code)),
+    plants: UPDATE_B.plants.filter(p=>!names.has((p.name+'|'+(p.spot||'')).toLowerCase())),
+    // pot notes only fill in blanks, so nothing Thea typed is replaced
+    spotNotes: S.spots.filter(sp=>sp.code in UPDATE_B.notes && !(sp.note||'').trim()).map(sp=>({...sp, note:UPDATE_B.notes[sp.code]}))
+  };
+}
+async function applyUpdateB(){
+  if(S.demo){ const u=updateBItems(); S.spots.push(...u.spots); S.plants.push(...u.plants); u.spotNotes.forEach(x=>{ const i=S.spots.findIndex(y=>y.id===x.id); S.spots[i]=x; }); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_B.id));
+  if(mark.exists()) return;
+  const u = updateBItems(), b = writeBatch(db);
+  u.spots.forEach(({id,...r})=>b.set(docRef('spots',id), r));
+  u.plants.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  u.spotNotes.forEach(({id,...r})=>b.set(docRef('spots',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_B.id), {at:Date.now()});
+  await b.commit();
+}
+/* ---------------- Third November 2026 update (from the Garden chat, 21 Nov) ----------------
+   Seedlings are up: statuses move on, the front bed seeds are added, the astilbe comes off
+   (it wasn't planted), and each sown plant gets thinning and pinching notes. Only changes
+   things still as the app left them, so anything Thea edited herself stays. */
+const THIN = {
+  zinnia:'Thin to about 25–30 cm apart (first to half that once they have 2 true leaves). Pinch out the growing tip above the 3rd or 4th pair of leaves when about 20–30 cm tall for a bushier plant with more, longer stems.',
+  scab:'Thin to about 25–30 cm apart. Pinch the tip when about 15–20 cm tall (3–4 pairs of leaves) to get more flowering stems.',
+  straw:'Thin to about 25–30 cm apart. Pinch the tip once about 20 cm tall to make it branch.',
+  gyp:'Thin to about 15–20 cm apart. No pinching needed: sow another batch in 3–4 weeks for a longer supply.',
+  dahliaSeed:'Thin to about 30–45 cm apart. Pinch the centre tip above the 3rd or 4th pair of leaves when about 30 cm tall for a bushier plant.',
+  dahliaPot:'In this pot, thin to the 1 strongest seedling (2 at most). Pinch the centre tip above the 3rd or 4th pair of leaves when about 30 cm tall.',
+  fever:'Thin to 3–5 strong seedlings in the pot (about 25 cm apart). Pinch the tips once about 15 cm tall for bushier plants.',
+  fama:'Thin to the 2–3 strongest seedlings per pot. A light pinch at about 15 cm helps it branch; it flowers mainly from its second season.',
+  chives:'Little thinning needed: chives grow happily in a clump. Just snip off any very crowded or weak bits, and keep cutting the leaves to use.',
+  snow:'Thin to the 1–2 strongest seedlings: it grows a long taproot and doesn’t like being moved later. Plants spread about 45–60 cm.'
+};
+const THIN_HOW = ' Thin by snipping extras at soil level with scissors rather than pulling, so the roots you keep aren’t disturbed.';
+const UPDATE_C = {
+  id:'update-2026-11c',
+  add: [
+    {id:'w01', name:'Zinnia', variety:'Benary’s Giant', spot:'FB', type:'Annual', status:'Seedlings', from:12, to:4, colour:'#F08A6A', planted:'About 5 November 2026 (direct-sown)', sun:'Full sun', picking:'Pick when the stem is stiff just below the flower (the “wiggle test”)', vase:'About 7–10 days', notes:THIN.zinnia+THIN_HOW},
+    {id:'w02', name:'Annual scabiosa', variety:'Snowmaiden, Summer Fruits, Salmon Rose', spot:'FB', type:'Annual', status:'Seedlings', from:12, to:4, colour:'#E7A3B6', planted:'About 5 November 2026 (direct-sown)', sun:'Full sun', picking:'Pick when the flowers are about a third open', vase:'About 5–7 days', notes:THIN.scab+THIN_HOW},
+    {id:'w03', name:'Strawflower', variety:'Silvery Rose', spot:'FB', type:'Annual', status:'Seedlings', from:12, to:4, colour:'#E9C3C3', planted:'About 5 November 2026 (direct-sown)', sun:'Full sun', picking:'Pick when the outer petals have opened but the centre is still closed (they also dry beautifully)', vase:'About 10 days, or dry them', notes:THIN.straw+THIN_HOW},
+    {id:'w04', name:'Baby’s breath', variety:'Covent Garden (annual)', spot:'FB', type:'Annual', status:'Seedlings', from:12, to:2, colour:'#F4F1EA', planted:'About 5 November 2026 (direct-sown)', sun:'Full sun', picking:'Pick when about half the tiny flowers are open', vase:'About 7 days', notes:THIN.gyp+THIN_HOW},
+    {id:'w05', name:'Dahlia', variety:'gifted seeds', spot:'FB', type:'Tuber', status:'Seedlings', from:1, to:4, colour:'#E7A15C', planted:'About 5 November 2026 (direct-sown)', sun:'Full sun', picking:'Pick when the flowers are almost fully open', vase:'About 5 days', notes:'Seed-grown dahlias can be any colour: a lovely surprise. '+THIN.dahliaSeed+THIN_HOW}
+  ],
+  // plants to move on: match by name and spot; only if the status is still what the app set
+  status: [['Gypsophila','MB'],['Scabiosa','P3'],['Scabiosa','P4'],['Feverfew','P1'],['Chives','P5'],['Dahlia','P2']],
+  notes: {'Gypsophila|MB':THIN.snow, 'Scabiosa|P3':THIN.fama, 'Scabiosa|P4':THIN.fama, 'Feverfew|P1':THIN.fever, 'Chives|P5':THIN.chives, 'Dahlia|P2':THIN.dahliaPot}
+};
+function updateCItems(){
+  const names = new Set(S.plants.map(p=>(p.name+'|'+(p.spot||'')+'|'+(p.variety||'')).toLowerCase()));
+  const add = UPDATE_C.add.filter(p => !names.has((p.name+'|'+p.spot+'|'+p.variety).toLowerCase()));
+  const change = [];
+  S.plants.forEach(p => {
+    const key = p.name+'|'+(p.spot||'');
+    const match = UPDATE_C.status.some(([n,sp]) => p.name===n && p.spot===sp);
+    if(!match) return;
+    const upd = {...p};
+    if(['Sown','Wish list'].includes(p.status)) upd.status = 'Seedlings';
+    if(p.name==='Dahlia' && p.spot==='P2' && /^Planned for this big pot/.test(p.notes||'')){ upd.notes = ''; upd.planted = '5 November 2026 (sown in the pot)'; }
+    const tip = UPDATE_C.notes[key];
+    if(tip && !(upd.notes||'').includes(tip.slice(0,30))) upd.notes = ((upd.notes||'').trim() ? upd.notes.trim()+' ' : '') + tip + THIN_HOW;
+    if(JSON.stringify(upd) !== JSON.stringify(p)) change.push(upd);
+  });
+  // the astilbe was never planted: remove it only if it's still the app's untouched wish-list entry
+  const drop = S.plants.filter(p => p.name==='Astilbe' && p.spot==='FD' && p.status==='Wish list');
+  return {add, change, drop};
+}
+async function applyUpdateC(){
+  if(S.demo){ const u=updateCItems(); S.plants.push(...u.add); u.change.forEach(x=>{ const i=S.plants.findIndex(y=>y.id===x.id); if(i>=0) S.plants[i]=x; }); S.plants = S.plants.filter(p=>!u.drop.includes(p)); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_C.id));
+  if(mark.exists()) return;
+  const u = updateCItems(), b = writeBatch(db);
+  u.add.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  u.change.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  u.drop.forEach(p=>b.delete(docRef('plants',p.id)));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_C.id), {at:Date.now()});
+  await b.commit();
+}
+/* ---------------- Fourth update (Garden chat, late Nov 2026): the 5 pre-ordered chrysanthemums ---------------- */
+const PREORDER = 'Pre-ordered from Eumundi Roses on 22 October 2026, going in the front garden. Change the status to Growing once it’s planted.';
+const UPDATE_D = { id:'update-2026-11d', add:[
+  {id:'x01', name:'Chrysanthemum', variety:'Kelvin Rose (pom-pom spray)', spot:'FB', type:'Perennial', status:'Wish list', from:3, to:5, colour:'#E9A3B8', sun:'Full sun', picking:'Cut when most flowers on the spray are open', vase:'About 2 weeks', notes:PREORDER},
+  {id:'x02', name:'Chrysanthemum', variety:'Falls Sulphure (pom-pom spray)', spot:'FB', type:'Perennial', status:'Wish list', from:3, to:5, colour:'#E9D45A', sun:'Full sun', picking:'Cut when most flowers on the spray are open', vase:'About 2 weeks', notes:PREORDER},
+  {id:'x03', name:'Chrysanthemum', variety:'Falls Daysend (pom-pom spray)', spot:'FB', type:'Perennial', status:'Wish list', from:3, to:5, colour:'#D98A55', sun:'Full sun', picking:'Cut when most flowers on the spray are open', vase:'About 2 weeks', notes:PREORDER},
+  {id:'x04', name:'Chrysanthemum', variety:'Seatons Lily (large decorative)', spot:'FB', type:'Perennial', status:'Wish list', from:3, to:5, colour:'#F2EBDD', sun:'Full sun', picking:'Cut when the bloom is almost fully open', vase:'About 2 weeks', notes:PREORDER},
+  {id:'x05', name:'Chrysanthemum', variety:'Seatons Flirtation (large decorative)', spot:'FB', type:'Perennial', status:'Wish list', from:3, to:5, colour:'#E7A1C0', sun:'Full sun', picking:'Cut when the bloom is almost fully open', vase:'About 2 weeks', notes:PREORDER}
+]};
+async function applyUpdateD(){
+  const have = new Set(S.plants.map(p => (p.name+'|'+(p.variety||'')).toLowerCase()));
+  const add = UPDATE_D.add.filter(p => !have.has((p.name+'|'+p.variety).toLowerCase()));
+  if(S.demo){ S.plants.push(...add); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_D.id)); if(mark.exists()) return;
+  const b = writeBatch(db); add.forEach(({id,...r}) => b.set(docRef('plants', id), r)); b.set(doc(db, ...base(), 'garden_meta', UPDATE_D.id), {at:Date.now()}); await b.commit();
+}
+/* ---------------- December 2026 update (from the Garden chat, 1 Dec) ----------------
+   The new garden plan: the front garden becomes all perennials, one raised bed out the
+   front holds the annuals, the troughs get perennials, and 2027 brings bare-root roses
+   and peonies, a Pierre de Ronsard over the shed and hydrangeas in place of the back box
+   hedge. Adds the plan’s dated jobs, a yearly care calendar, care notes for every plant,
+   and the herbs and dichondra. Only fills blanks, so nothing Thea edited is replaced. */
+const PLANNED = when => `Planned: ${when}. Tap “We’ve planted it!” once it’s in.`;
+const UPDATE_E = {
+  id:'update-2026-12',
+  spots: [
+    {id:'AB', code:'AB', name:'Annual bed', area:'front', kind:'planned', note:'Raised bed out the front: the only annual spot. Autumn: ranunculus, anemone, stock. Late spring: zinnias, cosmos, lisianthus. Size to be measured.', order:1.9},
+    {id:'SH', code:'SH', name:'Shed', area:'back', kind:'planned', note:'Pierre de Ronsard climbing rose to grow over it (plant June–August 2027, on wires or a trellis).', order:23}
+  ],
+  add: [
+    {id:'y01', name:'Billy buttons', variety:'fresh plant for the front garden', spot:'FB', type:'Perennial', status:'Wish list', wish:true, from:10, to:1, colour:'#E8B04B', sun:'Full sun', water:'Little once established; needs sharp drainage', picking:'Pick when the balls are fully coloured', vase:'Long lasting, and they dry well', notes:PLANNED('April–May 2027, in a sunny, well-drained spot')+' Short-lived: replace every 2–3 years.'},
+    {id:'y02', name:'Peonies', variety:'2 more, bare root', spot:'FB', type:'Perennial', status:'Wish list', wish:true, from:10, to:11, colour:'#F2B8C6', sun:'Full sun', water:'Deeply once a week in dry spells', picking:'Pick at the soft “marshmallow” bud stage', vase:'About a week', notes:PLANNED('order January–February, plant May–July 2027, eyes up and only 2–3 cm deep')+' Allow about 90 cm each. First flowers about 2029.'},
+    {id:'y03', name:'Rose', variety:'Per-Fyoom, 2 bare root', spot:'FB', type:'Shrub', status:'Wish list', wish:true, from:10, to:4, colour:'#E7A1C0', sun:'Full sun', water:'Deeply once a week, twice in heat', picking:'Pick when the buds are just starting to open', vase:'About 5 to 7 days', notes:PLANNED('order January–February, plant June–August 2027')+' Allow about 1 m each.'},
+    {id:'y04', name:'Lavender', variety:'for the front garden', spot:'FB', type:'Shrub', status:'Wish list', wish:true, from:10, to:2, colour:'#B39DDB', sun:'Full sun', water:'Little once established', picking:'Pick when a few flowers on the spike have opened', vase:'Lasts well, and dries beautifully', notes:PLANNED('April–May 2027')},
+    {id:'y05', name:'Scabiosa', variety:'Fama, for the front garden', spot:'FB', type:'Perennial', status:'Wish list', wish:true, from:11, to:4, colour:'#A9B8D6', sun:'Full sun', picking:'Pick when the flowers are just opening', vase:'About a week', notes:PLANNED('September–November 2027, from the leftover seed or as plants')},
+    {id:'y06', name:'Echinacea', variety:'potted plants', spot:'FB', type:'Perennial', status:'Wish list', wish:true, from:12, to:3, colour:'#D98AA0', sun:'Full sun', picking:'Pick when the petals are fully open', vase:'About a week', notes:PLANNED('buy potted plants September–November 2027 (much easier than seed)')},
+    {id:'y07', name:'Daffodils', variety:'tucked between the perennials', spot:'FB', type:'Bulb', status:'Wish list', wish:true, from:7, to:9, colour:'#F2D45C', sun:'Full sun to part shade', water:'Rain is usually enough', picking:'Pick when the buds are just colouring, and keep them in their own vase for a few hours first', vase:'About 5 to 7 days', notes:PLANNED('buy bulbs February, plant March–May 2027, 10–15 cm deep')+' They fill the winter gaps when the chrysanthemums are cut back.'},
+    {id:'y08', name:'Climbing rose', variety:'Pierre de Ronsard', spot:'SH', type:'Climber / vine', status:'Wish list', wish:true, from:10, to:4, colour:'#F4D7DE', sun:'Full sun', water:'Deeply 1–2 times a week for its first 2 summers', picking:'Pick when the buds are just starting to open', vase:'About 5 days', notes:PLANNED('put wires or a trellis on the shed, then plant June–August 2027, 30–45 cm out from the wall')+' Grows about 2.5–3.5 m.',
+      care:{spring:'Main flush of flowers; feed as new growth starts', summer:'Deadhead and water deeply; tie in new canes sideways', autumn:'A repeat flush; light feed early in autumn', winter:'First 2 winters remove only dead wood; after that shorten side shoots to 2–3 buds in July–August'}},
+    {id:'y09', name:'Hydrangeas', variety:'replacing the back box hedge', spot:'BG', type:'Shrub', status:'Wish list', wish:true, from:11, to:2, colour:'#A9B8D6', sun:'Morning sun, afternoon shade', water:'Deeply 2–3 times a week in heat', picking:'Pick mature heads that feel slightly papery', vase:'About a week', notes:PLANNED('remove the back box hedge and plant hydrangeas June–August 2027, while they’re dormant')},
+    {id:'y10', name:'Dichondra', variety:'groundcover', spot:'', type:'Perennial', status:'Growing', from:0, to:0, colour:'#9FBF8A', sun:'Sun or part shade', water:'Regularly: it likes moisture',
+      care:{spring:'Light feed', summer:'Water regularly in hot spells', autumn:'Trim the edges', winter:'Little to do'}},
+    {id:'y11', name:'Basil', variety:'', spot:'BP', type:'Herb', status:'Growing', from:0, to:0, colour:'#6FA35A', sun:'Full sun', water:'Often; don’t let it dry out',
+      care:{spring:'Re-sow or replant once frosts are over (October–November)', summer:'Pinch off flowers; liquid feed fortnightly', autumn:'Pick the last leaves before the cold', winter:'Frost kills it: replace in spring'}},
+    {id:'y12', name:'Thyme', variety:'', spot:'BP', type:'Herb', status:'Growing', from:0, to:0, colour:'#8FA47E', sun:'Full sun', water:'Little; let it dry out',
+      care:{spring:'Trim after flowering', summer:'Water only in long hot spells', autumn:'A light trim', winter:'Little to do'}},
+    {id:'y13', name:'Coriander', variety:'', spot:'BP', type:'Herb', status:'Growing', from:0, to:0, colour:'#7FB069', sun:'Sun or part shade', water:'Regularly',
+      care:{spring:'Sow in early spring', summer:'Bolts to seed in heat: let it go or pull it', autumn:'Best sowing time: sow every 3–4 weeks', winter:'Grows well in the cool'}},
+    {id:'y14', name:'Parsley', variety:'', spot:'BP', type:'Herb', status:'Growing', from:0, to:0, colour:'#5E9E4E', sun:'Sun or part shade', water:'Regularly',
+      care:{spring:'Liquid feed monthly', summer:'Pick outer stems often', autumn:'Keep picking', winter:'Replace every 1–2 years when it goes to seed'}}
+  ],
+  // move the two wish-list troughs plants into their troughs
+  troughs: {'Scabiosa Pink Mist':['T1','Going in the trough where the billy buttons are, autumn 2027.'], 'Alstroemeria':['T2','Going in the trough where the statice is, autumn 2027. Choose a compact type such as Inticancha. Harvest by pulling stems from the base.']},
+  // care for plants already in the app: fills empty fields only
+  care: [
+    {match:p=>p.name==='Roses', water:'Deeply once a week, twice in heat, at the base', care:{spring:'Rose fertiliser in September; watch for aphids', summer:'Deadhead constantly; feed in December and liquid feed while flowering', autumn:'Last feed in late February; enjoy the autumn flush', winter:'Main prune July–August: cut back about half, remove dead and crossing canes'}},
+    {match:p=>p.name==='Peonies', water:'Deeply once a week in dry spells', care:{spring:'Slow-release feed in September; flowers October–November once established', summer:'Water in dry spells', autumn:'Cut the foliage to the ground in May', winter:'Leave them be: the cold helps them flower'}},
+    {match:p=>p.name==='Carnations', water:'When the top 2 cm is dry; don’t overwater', care:{spring:'Slow-release feed; liquid feed monthly from October', summer:'Deadhead constantly; light trim after each flush', autumn:'Keep deadheading', winter:'Replace or divide every 3–4 years once woody'}},
+    {match:p=>p.name==='Hydrangeas' && p.spot==='FB', water:'Deeply 2–3 times a week in heat; mulch well', care:{spring:'Slow-release in September, then liquid feed every 2–4 weeks', summer:'Water deeply; shade cloth in heatwaves; remove only fully scorched leaves', autumn:'Let the flower heads age on the plant', winter:'Prune in August: flowered stems back to a pair of fat buds'}},
+    {match:p=>p.name==='Echinacea', water:'Weekly in its first summer, then dry-tolerant', care:{spring:'Light feed', summer:'Deadhead, or leave seed heads for the birds', autumn:'Leave the seed heads', winter:'Cut to the ground in late winter'}},
+    {match:p=>p.name==='Calla lilies', water:'Keep moist while growing; stop when the leaves yellow', care:{spring:'Liquid feed every 2–4 weeks', summer:'Pull spent stems from the base', autumn:'Let the leaves die back; reduce watering', winter:'Dormant: keep fairly dry'}},
+    {match:p=>p.name==='Chrysanthemum' || p.name==='Chrysanthemums', water:'Regularly spring to summer; keep moist', care:{spring:'Pinch the tips for bushier plants; divide every 3 years', summer:'Stop pinching by late December; liquid feed fortnightly; stake the tall ones', autumn:'Flowering time: cut often (disbud the Seatons for big blooms)', winter:'Cut back to about 15 cm once flowering finishes'}},
+    {match:p=>p.name==='Dahlia', water:'Deeply twice a week in summer', care:{spring:'Shoots appear: watch for snails', summer:'Liquid feed fortnightly from the first buds; stake and deadhead', autumn:'Keep cutting; flowering until the first frost', winter:'Cut down after frost; keep the pot dry, mulch tubers in the ground'}},
+    {match:p=>p.name==='Gypsophila', water:'To establish, then sparingly', care:{spring:'No feeding needed', summer:'Cut back by half after the first flush for a second one', autumn:'Cut to the ground in late autumn', winter:'Little to do'}},
+    {match:p=>p.name==='Scabiosa', water:'Regularly; keep on the dry side in winter', care:{spring:'Light feed', summer:'Deadhead constantly', autumn:'Keep deadheading', winter:'Tidy back in late winter'}},
+    {match:p=>p.name==='Feverfew', care:{spring:'No feeding needed', summer:'Deadhead to stop it self-seeding everywhere', autumn:'Cut back after flowering', winter:'Little to do'}},
+    {match:p=>p.name==='Box hedges', notes:'Front garden box hedges stay. The back garden box hedge is being replaced with hydrangeas in June–August 2027.', care:{spring:'Slow-release feed; first trim in November once new growth firms up', summer:'Second trim in late February–March; avoid trimming in heatwaves', autumn:'Little to do', winter:'Little to do'}},
+    {match:p=>p.name==='Billy buttons' && p.spot==='T1', notes:'Not thriving in the trough: Scabiosa Pink Mist replaces them here in autumn 2027, and a fresh billy button goes in the front garden.'},
+    {match:p=>p.name==='Statice', notes:'Annual type (Forever Happy). Let a few heads go to seed, then clear it in autumn 2027: the front garden is becoming all perennials.'},
+    {match:p=>['Lisianthus','Cosmos','Zinnia','Annual scabiosa','Strawflower','Baby’s breath'].includes(p.name) && p.spot==='FB', notes:'Annual: enjoy it this summer, then clear it in autumn 2027. From then on, annuals go in the annual bed (AB).'}
+  ],
+  plan: [
+    ['2026-12','Care','Thin the front-bed seedlings to their final spacing'],
+    ['2026-12','Care','Pinch zinnias at about 30 cm, scabiosa and strawflower at about 20 cm, dahlias at 3–4 leaf pairs'],
+    ['2026-12','Other','Email Eumundi Roses for a dispatch date if the chrysanthemums haven’t shipped by mid-December'],
+    ['2026-12','Plant','Plant the 5 chrysanthemums: Seatons Lily and Flirtation at the back with 1 m stakes (45–50 cm apart), the 3 pom-poms in front (40–45 cm apart)'],
+    ['2026-12','Other','Measure the space out the front for the annual bed'],
+    ['2027-01','Buy','Order 2 bare-root peonies (they sell out early)'],
+    ['2027-01','Buy','Order bare-root roses: 2 Per-Fyoom and 1 Pierre de Ronsard climber'],
+    ['2027-02','Buy','Order daffodil bulbs'],
+    ['2027-02','Buy','Choose or build the annual raised bed, and order raised-bed soil mix'],
+    ['2027-02','Buy','Order ranunculus and anemone corms for the annual bed'],
+    ['2027-03','Plant','Set up the annual bed and fill it with raised-bed soil mix'],
+    ['2027-03','Plant','Plant daffodils between the perennials, 10–15 cm deep (March–May)'],
+    ['2027-04','Care','Clear the finished annuals from the front garden and dig in compost'],
+    ['2027-04','Plant','Plant a fresh billy button in a sunny, well-drained front spot'],
+    ['2027-04','Plant','Plant lavender in the front garden'],
+    ['2027-04','Plant','Troughs: swap the billy buttons for Scabiosa Pink Mist and the statice for a compact alstroemeria'],
+    ['2027-04','Plant','Annual bed: plant ranunculus and anemone corms (soak 2–3 hours first) and sow stock'],
+    ['2027-05','Care','Decide whether the gifted dahlias stay; mulch over their tubers if they do'],
+    ['2027-06','Plant','Plant the 2 bare-root peonies, eyes up and only 2–3 cm deep'],
+    ['2027-06','Plant','Plant the 2 Per-Fyoom roses in the front garden'],
+    ['2027-06','Plant','Put wires or a trellis on the shed, then plant the Pierre de Ronsard 30–45 cm out from the wall'],
+    ['2027-07','Plant','Remove the back box hedge and plant hydrangeas while they’re dormant'],
+    ['2027-09','Buy','Buy and plant potted echinacea'],
+    ['2027-09','Plant','Sow or plant more Fama scabiosa in the front garden'],
+    ['2027-11','Plant','Annual bed: swap to zinnias, cosmos, lisianthus, annual scabiosa and strawflower']
+  ],
+  yearly: [
+    [1,'Feed','Liquid feed chrysanthemums, dahlias, alstroemeria and the annual bed fortnightly'],
+    [1,'Prune','Trim the star jasmine after flowering'],
+    [2,'Feed','Last summer rose feed (late February)'],
+    [2,'Prune','Second trim of the box hedges (late February–March)'],
+    [2,'Prune','Trim lavender by a third after flowering, never into bare wood'],
+    [2,'Care','Disbud the Seatons chrysanthemums as side buds appear'],
+    [2,'Buy','Order bare-root roses and peonies for winter planting'],
+    [3,'Feed','Autumn lawn feed (TifTuf)'],
+    [3,'Plant','Plant daffodil bulbs (March–May)'],
+    [4,'Care','Annual bed: dig in compost before the autumn planting'],
+    [4,'Sow','Sow coriander for winter'],
+    [5,'Prune','Cut the peony foliage to the ground'],
+    [6,'Plant','Plant bare-root peonies, eyes up and only 2–3 cm deep'],
+    [7,'Prune','Climbing rose: tie canes sideways and shorten side shoots to 2–3 buds'],
+    [7,'Prune','Ornamental grapevine back to its framework while it’s bare'],
+    [8,'Prune','Cut echinacea and scabiosa back for new growth'],
+    [9,'Feed','Spring feed: rose fertiliser, plus slow-release for peonies, carnations, hydrangeas and box hedges'],
+    [9,'Feed','Spring lawn feed as the TifTuf greens up'],
+    [9,'Sow','Sow coriander for spring'],
+    [10,'Feed','Start liquid feeding carnations monthly and hydrangeas every 2–4 weeks'],
+    [10,'Plant','Re-sow or replant basil once frosts are over'],
+    [10,'Care','Stake the tall chrysanthemums'],
+    [11,'Prune','First trim of the box hedges'],
+    [11,'Plant','Annual bed: swap to the summer annuals'],
+    [11,'Care','Mulch the beds before summer'],
+    [12,'Feed','December rose feed and summer lawn feed']
+  ],
+  tasks: [
+    {id:'t-e01', job:'Water the hydrangeas deeply in hot spells', where:'FB, back garden', often:'2–3× a week in heat', order:7},
+    {id:'t-e02', job:'Water the herb pots', where:'BP', often:'Every 2–3 days in summer', order:8},
+    {id:'t-e03', job:'Mow the lawn', where:'Back garden', often:'Weekly in summer', order:9}
+  ],
+  diary: [{id:'d-e01', date:'2026-12-01', spots:['FB','AB','T1','T2'], text:'New plan: the front garden becomes all perennials, with one raised annual bed out the front. Troughs get Scabiosa Pink Mist and alstroemeria. In 2027: bare-root peonies and Per-Fyoom roses, a Pierre de Ronsard over the shed, and hydrangeas replacing the back box hedge.'}]
+};
+function updateEItems(){
+  const have = new Set(S.plants.map(p=>(p.name+'|'+(p.variety||'')).toLowerCase()));
+  const add = UPDATE_E.add.filter(p => !have.has((p.name+'|'+p.variety).toLowerCase()) && !(p.spot==='BP' && S.plants.some(x=>x.name===p.name && x.spot==='BP')));
+  const change = [];
+  S.plants.forEach(p => {
+    let upd = {...p}, careNow = {...(p.care||{})};
+    UPDATE_E.care.forEach(c => {
+      if(!c.match(p)) return;
+      if(c.water && !(upd.water||'').trim()) upd.water = c.water;
+      if(c.care) Object.entries(c.care).forEach(([k,v]) => { if(!(careNow[k]||'').trim()) careNow[k] = v; });
+      if(c.notes && !(upd.notes||'').includes(c.notes.slice(0,30))) upd.notes = ((upd.notes||'').trim() ? upd.notes.trim()+' ' : '') + c.notes;
+    });
+    if(Object.keys(careNow).length) upd.care = careNow;
+    const tr = UPDATE_E.troughs[p.name];
+    if(tr && p.wish && !p.spot){ upd.spot = tr[0]; if(!(upd.notes||'').includes(tr[1].slice(0,30))) upd.notes = ((upd.notes||'').trim() ? upd.notes.trim()+' ' : '') + tr[1]; }
+    if(JSON.stringify(upd) !== JSON.stringify(p)) change.push(upd);
+  });
+  const yearlyHave = new Set((S.yearly||[]).map(y=>+y.month+'|'+String(y.text).toLowerCase()));
+  const planHave = new Set((S.plan||[]).map(x=>String(x.text).toLowerCase()));
+  const tasksHave = new Set(S.tasks.map(t=>String(t.job).toLowerCase()));
+  return {
+    spots: UPDATE_E.spots.filter(sp=>!S.spots.some(x=>x.code===sp.code)),
+    add, change,
+    plan: UPDATE_E.plan.map(([when,kind,text],i)=>({id:'pe'+String(i+1).padStart(2,'0'), when, kind, text})).filter(x=>!planHave.has(x.text.toLowerCase())),
+    yearly: UPDATE_E.yearly.map(([month,kind,text],i)=>({id:'ye'+String(i+1).padStart(2,'0'), month, kind, text})).filter(y=>!yearlyHave.has(y.month+'|'+y.text.toLowerCase())),
+    tasks: UPDATE_E.tasks.filter(t=>!tasksHave.has(t.job.toLowerCase())),
+    diary: UPDATE_E.diary.filter(d=>!S.diary.some(x=>x.id===d.id))
+  };
+}
+async function applyUpdateE(){
+  const u = updateEItems();
+  if(S.demo){ S.spots.push(...u.spots); S.plants.push(...u.add); u.change.forEach(x=>{ const i=S.plants.findIndex(y=>y.id===x.id); if(i>=0) S.plants[i]=x; });
+    S.plan.push(...u.plan); S.yearly.push(...u.yearly); S.tasks.push(...u.tasks); S.diary.push(...u.diary); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_E.id)); if(mark.exists()) return;
+  const b = writeBatch(db);
+  u.spots.forEach(({id,...r})=>b.set(docRef('spots',id), r));
+  u.add.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  u.change.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  u.plan.forEach(({id,...r})=>b.set(docRef('plan',id), r));
+  u.yearly.forEach(({id,...r})=>b.set(docRef('yearly',id), r));
+  u.tasks.forEach(({id,...r})=>b.set(docRef('tasks',id), r));
+  u.diary.forEach(({id,...r})=>b.set(docRef('diary',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_E.id), {at:Date.now()});
+  await b.commit();
+}
+
+
+/* ---------------- December 2026 update, part 2: the back hedge to hydrangeas ----------------
+   Buying and planting hydrangeas in place of the back box hedge, with the jobs around it.
+   Runs once; skips any job already in the plan. */
+const UPDATE_F = {
+  id:'update-2026-12b',
+  oldText:'Remove the back box hedge and plant hydrangeas while they’re dormant',
+  plan: [
+    ['2027-03','Plan','Back hedge: measure its length and work out how many hydrangeas fit (about 1 m apart); choose the variety and colour'],
+    ['2027-05','Buy','Buy or order the hydrangeas for the back hedge (dormant plants come into nurseries over winter)'],
+    ['2027-06','Care','Pull out the back box hedge, dig out as many roots as you can, and dig plenty of compost into the bed'],
+    ['2027-07','Plant','Plant the back hydrangeas about 1 m apart, water them in well and mulch, keeping mulch off the stems'],
+    ['2027-08','Care','New back hydrangeas: don’t prune them this first winter, just remove any dead wood'],
+    ['2027-09','Feed','New back hydrangeas: first slow-release feed as the leaves open'],
+    ['2027-11','Care','New back hydrangeas: water deeply 2–3 times a week through their first summer, and shade them on heatwave days']
+  ]
+};
+async function applyUpdateF(){
+  const have = new Set((S.plan||[]).map(x=>String(x.text).toLowerCase()));
+  const add = UPDATE_F.plan.map(([when,kind,text],i)=>({id:'pf'+String(i+1).padStart(2,'0'), when, kind, text})).filter(x=>!have.has(x.text.toLowerCase()));
+  const old = (S.plan||[]).filter(x=>x.text===UPDATE_F.oldText && !x.done);
+  if(S.demo){ S.plan = S.plan.filter(x=>!old.includes(x)); S.plan.push(...add); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_F.id)); if(mark.exists()) return;
+  const b = writeBatch(db);
+  add.forEach(({id,...r})=>b.set(docRef('plan',id), r));
+  old.forEach(x=>b.delete(docRef('plan',x.id)));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_F.id), {at:Date.now()});
+  await b.commit();
+}
+
+/* ---------------- December 2026 update, part 3: buying and early planting ----------------
+   Adds the buying jobs for the autumn perennials, an optional "plant now" job for the ones that
+   can go in this summer, and points the annual bed jobs at the raised bed plans. Runs once. */
+const UPDATE_G = {
+  id:'update-2026-12c',
+  replace: [
+    ['Choose or build the annual raised bed, and order raised-bed soil mix', ['2027-02','Plant','Build the annual raised bed (3 m × 0.6 m × 42 cm) from the Annual Raised Bed Plans, paint it white, and order about 0.7 m³ of raised-bed soil mix']],
+    ['Set up the annual bed and fill it with raised-bed soil mix', ['2027-03','Plant','Set the annual bed in place, line the inside walls, lay cardboard on the base, and fill it with the soil mix']]
+  ],
+  plan: [
+    ['2026-12','Plant','Optional, if you find them potted: plant echinacea, Fama scabiosa, and the trough Pink Mist and alstroemeria now (plant in the evening, water daily for 2–3 weeks)'],
+    ['2027-03','Buy','Buy lavender, a fresh billy button, Scabiosa Pink Mist and a compact alstroemeria for autumn planting (skip any already planted)']
+  ]
+};
+async function applyUpdateG(){
+  const have = new Set((S.plan||[]).map(x=>String(x.text).toLowerCase()));
+  const add = UPDATE_G.plan.map(([when,kind,text],i)=>({id:'pg'+String(i+1).padStart(2,'0'), when, kind, text})).filter(x=>!have.has(x.text.toLowerCase()));
+  const swaps = [];
+  UPDATE_G.replace.forEach(([oldText,[when,kind,text]])=>{
+    if(have.has(text.toLowerCase())) return;
+    const old = (S.plan||[]).find(x=>x.text===oldText && !x.done);
+    if(old) swaps.push({...old, when, kind, text});
+  });
+  if(S.demo){ swaps.forEach(x=>{ const i=S.plan.findIndex(y=>y.id===x.id); if(i>=0) S.plan[i]=x; }); S.plan.push(...add); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_G.id)); if(mark.exists()) return;
+  const b = writeBatch(db);
+  add.forEach(({id,...r})=>b.set(docRef('plan',id), r));
+  swaps.forEach(({id,...r})=>b.set(docRef('plan',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_G.id), {at:Date.now()});
+  await b.commit();
+}
+
+/* ---------------- December 2026 update, part 4: raised beds and the street tree ----------------
+   The annual bed sits on the tiles (slatted base on packers, no cardboard), a planned veggie bed spot
+   in the back garden, creeping thyme in the street tree square with steel edging to keep the TifTuf out.
+   Runs once. Matches the annual bed jobs by either their original or their part-3 wording. */
+const UPDATE_H = {
+  id:'update-2026-12d',
+  abNote:'Raised bed on the tiles in front of the bay window: 3 m × 0.6 m, about 48 cm high, slatted fabric-lined base on 20 mm packers, 10–15 cm out from the wall with the weep holes clear. The only annual spot. Autumn: ranunculus, anemone, stock. Late spring: zinnias, cosmos, lisianthus.',
+  spots: [
+    {id:'VB', code:'VB', name:'Veggie beds', area:'back', kind:'planned', note:'Raised veggie beds, open bottom straight onto the soil, posts set in the ground, no rocks. Size and timing to decide.', order:24},
+    {id:'ST', code:'ST', name:'Street tree', area:'front', kind:'bed', note:'Tree square around the council street tree on the front verge. Full sun. TifTuf lawn surrounds it: steel edging keeps the runners out.', order:1.95}
+  ],
+  replace: [
+    [['Build the annual raised bed (3 m × 0.6 m × 42 cm) from the Annual Raised Bed Plans, paint it white, and order about 0.7 m³ of raised-bed soil mix','Choose or build the annual raised bed, and order raised-bed soil mix'],
+      ['2027-02','Plant','Build the annual raised bed for the tiles (slatted base, packers) from the Annual Raised Bed Plans, paint it white, and order about 0.7 m³ of raised-bed soil mix']],
+    [['Set the annual bed in place, line the inside walls, lay cardboard on the base, and fill it with the soil mix','Set up the annual bed and fill it with raised-bed soil mix'],
+      ['2027-03','Plant','Set the annual bed on its packers 10–15 cm out from the wall with the weep holes clear, line the walls and base, and fill it with the soil mix']]
+  ],
+  plan: [
+    ['2026-12','Buy','Buy galvanised or Corten-look steel garden edging, 100–150 mm high, enough for the outside of the street tree square plus extra for corners and joins (not plastic roll edging)'],
+    ['2026-12','Plant','Street tree: put the steel edging in hard against the outside of the brick border. Slice a slot 12–15 cm deep with a flat spade, tap the edging in with a rubber mallet, leaving 1–2 cm above the soil. Don’t cut any root thicker than a thumb (set the edging shallower or notch it there), and don’t widen or dig into the square: it’s a council tree'],
+    ['2026-12','Care','Street tree: once the edging is in, pull out the TifTuf runners already inside the border'],
+    ['2027-08','Plan','Veggie beds: decide the size and number (no wider than about 1.2 m)'],
+    ['2027-08','Plant','Veggie beds: fork over the ground, add gypsum if it’s clay, then build the beds with an open bottom and posts set into the soil (see the Annual Raised Bed Plans)'],
+    ['2027-08','Plant','Veggie beds: fill with veggie mix and compost. No rocks in the beds: use them for the paths instead']
+  ],
+  plant: {id:'y15', name:'Creeping thyme', variety:'purple-flowering, around the street tree', spot:'ST', type:'Perennial', status:'Growing', from:10, to:1, colour:'#B39DDB',
+    sun:'Full sun', water:'Keep it watered through its first summer so it fills in thickly (bare gaps let the couch in); after that it needs little',
+    picking:'', vase:'',
+    notes:'Planted December 2026 in the tree square around the council street tree. TifTuf (a hybrid couch) surrounds the square and will out-compete the thyme if it’s left: it spreads by runners on top and rhizomes underneath. Steel edging keeps it out. The thyme gets a break in winter when the TifTuf goes dormant.',
+    care:{spring:'Pull any couch runners while they’re small', summer:'Water through its first summer; trim lightly after flowering', autumn:'Pull any couch runners that sneak in', winter:'Little to do: the TifTuf is dormant, so it’s easy to spot runners'}},
+  tasks: [{id:'t-h01', job:'Trim the TifTuf runners along the tree square edging (whipper snipper or shears)', where:'Street tree', often:'Monthly, October–April', order:10}],
+  diary: [{id:'d-h01', date:'2026-12-05', spots:['ST'], text:'Planted purple creeping thyme in the tree square around the street tree.'}]
+};
+function updateHItems(){
+  const planHave = new Set((S.plan||[]).map(x=>String(x.text).toLowerCase()));
+  const stSpot = S.spots.find(x=>x.code==='ST' || /street tree|verge/i.test(x.name||''));
+  const stCode = stSpot ? stSpot.code : 'ST';
+  const spots = UPDATE_H.spots.filter(sp=>!(sp.code==='ST' && stSpot) && !S.spots.some(x=>x.code===sp.code));
+  const ab = S.spots.find(x=>x.code==='AB'), spotChange = ab && ab.note !== UPDATE_H.abNote ? [{...ab, note:UPDATE_H.abNote}] : [];
+  const swaps = [];
+  UPDATE_H.replace.forEach(([olds,[when,kind,text]])=>{
+    if(planHave.has(text.toLowerCase())) return;
+    const old = (S.plan||[]).find(x=>olds.includes(x.text) && !x.done);
+    if(old) swaps.push({...old, when, kind, text});
+  });
+  const plan = UPDATE_H.plan.map(([when,kind,text],i)=>({id:'ph'+String(i+1).padStart(2,'0'), when, kind, text})).filter(x=>!planHave.has(x.text.toLowerCase()));
+  const plants = S.plants.some(x=>/creeping thyme/i.test(x.name||'')) ? [] : [{...UPDATE_H.plant, spot:stCode}];
+  const tasks = UPDATE_H.tasks.filter(t=>!S.tasks.some(x=>String(x.job).toLowerCase()===t.job.toLowerCase())).map(t=>({...t, where: stSpot ? stSpot.name : t.where}));
+  const diary = UPDATE_H.diary.filter(d=>!S.diary.some(x=>x.id===d.id)).map(d=>({...d, spots:[stCode]}));
+  return {spots, spotChange, swaps, plan, plants, tasks, diary};
+}
+async function applyUpdateH(){
+  const u = updateHItems();
+  if(S.demo){ S.spots.push(...u.spots); u.spotChange.forEach(x=>{ const i=S.spots.findIndex(y=>y.id===x.id); if(i>=0) S.spots[i]=x; });
+    u.swaps.forEach(x=>{ const i=S.plan.findIndex(y=>y.id===x.id); if(i>=0) S.plan[i]=x; });
+    S.plan.push(...u.plan); S.plants.push(...u.plants); S.tasks.push(...u.tasks); S.diary.push(...u.diary); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_H.id)); if(mark.exists()) return;
+  const b = writeBatch(db);
+  [...u.spots, ...u.spotChange].forEach(({id,...r})=>b.set(docRef('spots',id), r));
+  [...u.swaps, ...u.plan].forEach(({id,...r})=>b.set(docRef('plan',id), r));
+  u.plants.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  u.tasks.forEach(({id,...r})=>b.set(docRef('tasks',id), r));
+  u.diary.forEach(({id,...r})=>b.set(docRef('diary',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_H.id), {at:Date.now()});
+  await b.commit();
+}
+
+function updateItems(){
+  const names = new Set(S.plants.map(p=>(p.name+'|'+(p.spot||'')).toLowerCase()));
+  return {
+    spots: UPDATE.spots.filter(sp=>!S.spots.some(x=>x.code===sp.code)),
+    plants: UPDATE.plants.filter(p=>!names.has((p.name+'|'+(p.spot||'')).toLowerCase())),
+    seeds: UPDATE.sownSeeds.map(([n,d])=>{ const sd=S.seeds.find(x=>x.name===n && !x.sown); return sd ? {...sd, sown:d} : null; }).filter(Boolean),
+    spotNotes: S.spots.filter(sp=>sp.code in UPDATE.spotNotes && /perennials going in/i.test(sp.note||'')).map(sp=>({...sp, note:UPDATE.spotNotes[sp.code]})),
+    diary: UPDATE.diary.filter(d=>!S.diary.some(x=>x.id===d.id))
+  };
+}
+/* ---------------- December 2026 update, part 5: care jobs for every plant ----------------
+   Adds the yearly feeding and trimming jobs for the plants that only had care notes:
+   calla lilies, star jasmine, creeping fig, grapevine, dichondra, herbs, gypsophila and feverfew.
+   Runs once; skips any job already there. */
+const UPDATE_I = {
+  id:'update-2026-12e',
+  yearly: [
+    [1,'Prune','Ornamental grapevine: trim wayward summer growth and tie in the shoots you want to keep'],
+    [1,'Prune','Cut leggy mint back hard to the base for fresh leaves'],
+    [1,'Prune','Trim the creeping thyme around the street tree lightly after flowering'],
+    [2,'Prune','Creeping fig: second trim to keep the small, flat leaves (wear gloves: the sap irritates skin)'],
+    [2,'Prune','Snowflake gypsophila: cut back by half after the first flush for a second round of flowers'],
+    [3,'Prune','Cut the feverfew back after flowering'],
+    [4,'Care','Calla lilies: reduce watering as the leaves yellow, and cut the leaves off once fully yellow'],
+    [4,'Care','Star jasmine: tie in any long new shoots'],
+    [5,'Prune','Snowflake gypsophila: cut to the ground for winter'],
+    [9,'Feed','Calla lilies: start a liquid feed every 2–4 weeks while they grow and flower (until January)'],
+    [9,'Feed','Light spring feed for the star jasmine and dichondra'],
+    [9,'Care','Chives: divide any clump that’s 3 or more years old'],
+    [10,'Prune','Creeping fig: main trim, hard if it’s thick or woody; keep it off gutters and windows (gloves on)'],
+    [10,'Care','Parsley: replace any plant that’s going to seed'],
+    [11,'Prune','Trim the rosemary and thyme lightly after flowering'],
+    [11,'Prune','Trim the dichondra edges back off paths and beds'],
+    [12,'Care','Pinch the flower spikes off the basil as they appear, so it keeps making leaves']
+  ]
+};
+async function applyUpdateI(){
+  const have = new Set((S.yearly||[]).map(y=>+y.month+'|'+String(y.text).toLowerCase()));
+  const add = UPDATE_I.yearly.map(([month,kind,text],i)=>({id:'yi'+String(i+1).padStart(2,'0'), month, kind, text})).filter(y=>!have.has(y.month+'|'+y.text.toLowerCase()));
+  // Carnations don't divide well: fix the app's old winter note, only if it's still the app's own text
+  const CARN_OLD = 'Replace or divide every 3–4 years once woody', CARN_NEW = 'Every 3–4 years, once woody, take cuttings or layer a shoot, then replace the old plant';
+  const carn = S.plants.filter(p=>p.name==='Carnations' && p.care && p.care.winter===CARN_OLD).map(p=>({...p, care:{...p.care, winter:CARN_NEW}}));
+  if(S.demo){ S.yearly.push(...add); carn.forEach(x=>{ const i=S.plants.findIndex(y=>y.id===x.id); if(i>=0) S.plants[i]=x; }); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_I.id)); if(mark.exists()) return;
+  const b = writeBatch(db);
+  add.forEach(({id,...r})=>b.set(docRef('yearly',id), r));
+  carn.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_I.id), {at:Date.now()});
+  await b.commit();
+}
+
+/* ---------------- December 2026 update, part 6: the two pots that didn't come up ----------------
+   The feverfew (P1) and chives (P5) never sprouted. Both pots moved to a bright-shade corner (white walls).
+   P1 is getting a blue mophead hydrangea and P5 an astilbe: added as planned (Wish list) until they're in.
+   Runs once; never overwrites a plant Thea has already changed. */
+const UPDATE_J = {
+  id:'update-2026-12f',
+  spotNote:'Bright shade corner (white walls)',
+  plants: [
+    {id:'uj01', name:'Hydrangea', variety:'blue mophead, in a pot', spot:'P1', type:'Shrub', status:'Wish list', from:11, to:2, colour:'#7F9BD1',
+      sun:'Bright shade; some morning sun helps it flower', water:'Keep moist; pots dry out fast', picking:'Pick mature heads that feel slightly papery', vase:'About a week',
+      notes:'Blue needs acidic soil plus aluminium. Adelaide tap water and phosphorus-heavy fertiliser push it pink. Toxic to dogs if eaten. Change it to Growing once it’s planted.',
+      care:{spring:'Azalea/camellia potting mix stays acidic; apply blueing tonic (aluminium sulphate) from September and water with rainwater where possible', summer:'Water deeply, often daily in heatwaves; mulch the top', autumn:'Let the flower heads age on the plant', winter:'Prune in August: flowered stems back to a pair of fat buds'}},
+    {id:'uj02', name:'Astilbe', variety:'', spot:'P5', type:'Perennial', status:'Wish list', from:11, to:1, colour:'#E9A6C0',
+      sun:'Part shade to bright shade', water:'Keep constantly moist; never let the pot dry out', picking:'Pick when about half the plume is open', vase:'About a week',
+      notes:'Generally listed as non-toxic to dogs. Change it to Growing once it’s planted.',
+      care:{spring:'New shoots appear; liquid feed monthly', summer:'Water daily in heat; flowers late spring–summer', autumn:'Leave the dried plumes or cut them off', winter:'Dies back; cut old stems to the ground'}}
+  ],
+  finished: [['Feverfew','P1','Didn’t germinate; pot replanted with a hydrangea'],['Chives','P5','Didn’t germinate; pot replanted with astilbe']],
+  yearly: [[9,'Feed','Blue hydrangea pot: start blueing tonic (aluminium sulphate) and a low-phosphorus feed']]
+};
+function updateJItems(){
+  const has = (n,sp) => S.plants.some(p=>p.name===n && p.spot===sp);
+  const plants = UPDATE_J.plants.filter(p=>!has(p.name,p.spot));
+  const done = UPDATE_J.finished.map(([n,sp,note])=>{ const p=S.plants.find(x=>x.name===n && x.spot===sp && ['Sown','Seedlings','Wish list'].includes(x.status)); return p ? {...p, status:'Finished for now', notes:[p.notes,note].filter(Boolean).join(' · ')} : null; }).filter(Boolean);
+  const spots = S.spots.filter(sp=>['P1','P5'].includes(sp.code) && (!sp.note || /perennials going in|^feverfew golden ball$|^chives$/i.test(sp.note))).map(sp=>({...sp, note:UPDATE_J.spotNote}));
+  const haveY = new Set((S.yearly||[]).map(y=>+y.month+'|'+String(y.text).toLowerCase()));
+  const yearly = UPDATE_J.yearly.map(([month,kind,text],i)=>({id:'yj'+String(i+1).padStart(2,'0'), month, kind, text})).filter(y=>!haveY.has(y.month+'|'+y.text.toLowerCase()));
+  return {plants, done, spots, yearly};
+}
+async function applyUpdateJ(){
+  const u = updateJItems();
+  if(S.demo){ S.plants.push(...u.plants); [...u.done].forEach(x=>{ const i=S.plants.findIndex(y=>y.id===x.id); if(i>=0) S.plants[i]=x; });
+    u.spots.forEach(x=>{ const i=S.spots.findIndex(y=>y.id===x.id); if(i>=0) S.spots[i]=x; }); S.yearly.push(...u.yearly); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_J.id)); if(mark.exists()) return;
+  const b = writeBatch(db);
+  [...u.plants, ...u.done].forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  u.spots.forEach(({id,...r})=>b.set(docRef('spots',id), r));
+  u.yearly.forEach(({id,...r})=>b.set(docRef('yearly',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_J.id), {at:Date.now()});
+  await b.commit();
+}
+/* ---------------- December 2026 update, part 7: front garden is long-lived perennials only ----------------
+   Thea's rule (13 Dec): the front garden only gets true long-lived perennials (about 3+ years).
+   No billy buttons in the front garden after all. The hydrangea, astilbe, trough swaps and the fairy-garden
+   herbs all wait until autumn (April 2027). Runs once; skips jobs already in the plan and never touches done jobs. */
+const UPDATE_K = {
+  id:'update-2026-12g',
+  plan: [
+    ['2027-04','Plant','Plant the blue mophead hydrangea in big pot P1: azalea/camellia potting mix, water in well (the pot stays empty until then)'],
+    ['2027-04','Plant','Plant the astilbe in pot P5 (Bunnings 140 mm assorted astilbe, about $14.95); keep the mix evenly moist'],
+    ['2027-04','Plant','Fairy garden (front, mostly afternoon sun): pull out the English daisies and plant long-lived herbs instead, such as thyme, sage and rosemary']
+  ],
+  troughOld:'Troughs: swap the billy buttons for Scabiosa Pink Mist and the statice for a compact alstroemeria',
+  troughNew:['2027-04','Plant','Troughs: pick and hang-dry the best billy button and statice flowers, then pull both out and replant (T1 Scabiosa Pink Mist, T2 a compact alstroemeria)'],
+  removeJobs:['Plant a fresh billy button in a sunny, well-drained front spot'],
+  buyOld:'Buy lavender, a fresh billy button, Scabiosa Pink Mist and a compact alstroemeria for autumn planting (skip any already planted)',
+  buyNew:'Buy lavender, Scabiosa Pink Mist and a compact alstroemeria for autumn planting (skip any already planted)',
+  billyNoteOld:'Not thriving in the trough: Scabiosa Pink Mist replaces them here in autumn 2027, and a fresh billy button goes in the front garden.',
+  billyNoteNew:'Not thriving in the trough: in autumn 2027, pick and dry the best flowers, then Scabiosa Pink Mist replaces them. No billy buttons in the front garden (long-lived perennials only there).'
+};
+function updateKItems(){
+  const plan = S.plan || [], lower = new Set(plan.map(x=>String(x.text).toLowerCase()));
+  const add = UPDATE_K.plan.map(([when,kind,text],i)=>({id:'pk'+String(i+1).padStart(2,'0'), when, kind, text})).filter(x=>!lower.has(x.text.toLowerCase()));
+  const change = [], remove = [];
+  plan.forEach(x=>{ if(x.done) return;
+    if(x.text===UPDATE_K.troughOld){ const [when,kind,text]=UPDATE_K.troughNew; change.push({...x, when, kind, text}); }
+    else if(x.text===UPDATE_K.buyOld) change.push({...x, text:UPDATE_K.buyNew});
+    else if(UPDATE_K.removeJobs.includes(x.text)) remove.push(x); });
+  if(!plan.some(x=>x.text===UPDATE_K.troughOld) && !lower.has(UPDATE_K.troughNew[2].toLowerCase())){ const [when,kind,text]=UPDATE_K.troughNew; add.push({id:'pk04', when, kind, text}); }
+  // The wish-list "fresh billy button for the front garden" comes off; the trough billy buttons get a new note
+  const wishGone = S.plants.filter(p=>p.name==='Billy buttons' && p.spot==='FB' && p.status==='Wish list');
+  const plants = S.plants.filter(p=>p.name==='Billy buttons' && p.spot==='T1' && p.notes===UPDATE_K.billyNoteOld).map(p=>({...p, notes:UPDATE_K.billyNoteNew}));
+  // English daisies (if they're in the app): note that they come out in April
+  S.plants.filter(p=>/english dais/i.test(p.name) && !/April 2027/.test(p.notes||'') && p.status!=='Finished for now').forEach(p=>plants.push({...p, notes:[p.notes,'Not keeping: pulling out in April 2027 for herbs'].filter(Boolean).join(' · ')}));
+  return {add, change, remove, wishGone, plants};
+}
+async function applyUpdateK(){
+  const u = updateKItems();
+  if(S.demo){ S.plan = S.plan.filter(x=>!u.remove.includes(x)); u.change.forEach(x=>{ const i=S.plan.findIndex(y=>y.id===x.id); if(i>=0) S.plan[i]=x; }); S.plan.push(...u.add);
+    S.plants = S.plants.filter(p=>!u.wishGone.includes(p)); u.plants.forEach(x=>{ const i=S.plants.findIndex(y=>y.id===x.id); if(i>=0) S.plants[i]=x; }); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_K.id)); if(mark.exists()) return;
+  const b = writeBatch(db);
+  [...u.add, ...u.change].forEach(({id,...r})=>b.set(docRef('plan',id), r));
+  u.remove.forEach(x=>b.delete(docRef('plan',x.id)));
+  u.wishGone.forEach(p=>b.delete(docRef('plants',p.id)));
+  u.plants.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_K.id), {at:Date.now()});
+  await b.commit();
+}
+async function applyUpdate(){
+  if(S.demo){ const u=updateItems(); S.spots.push(...u.spots); S.plants.push(...u.plants);
+    u.seeds.forEach(x=>{ const i=S.seeds.findIndex(y=>y.id===x.id); S.seeds[i]=x; }); u.spotNotes.forEach(x=>{ const i=S.spots.findIndex(y=>y.id===x.id); S.spots[i]=x; }); S.diary.push(...u.diary); return; }
+  const mark = await getDoc(doc(db, ...base(), 'garden_meta', UPDATE_ID));
+  if(mark.exists()) return;
+  const u = updateItems();
+  const b = writeBatch(db);
+  u.spots.forEach(({id,...r})=>b.set(docRef('spots',id), r));
+  u.plants.forEach(({id,...r})=>b.set(docRef('plants',id), r));
+  [...u.seeds].forEach(({id,...r})=>b.set(docRef('seeds',id), r));
+  u.spotNotes.forEach(({id,...r})=>b.set(docRef('spots',id), r));
+  u.diary.forEach(({id,...r})=>b.set(docRef('diary',id), r));
+  b.set(doc(db, ...base(), 'garden_meta', UPDATE_ID), {at:Date.now()});
+  await b.commit();
+}
+
+function startDemo(){
+  S.demo=true; S.status='ready'; S.user={email:'demo'};
+  S.spots=withIds('s',DEFAULTS.spots); S.plants=withIds('pl',DEFAULTS.plants); S.seeds=withIds('sd',DEFAULTS.seeds); S.diary=withIds('d',DEFAULTS.diary); S.tasks=withIds('t',DEFAULTS.tasks); S.yearly=[]; S.plan=[];
+  Object.keys(COLS).forEach(k=>S.loaded[k]=true); applyUpdate(); applyUpdateB(); applyUpdateC(); applyUpdateD(); applyUpdateE(); applyUpdateF(); applyUpdateG(); applyUpdateH(); applyUpdateI(); applyUpdateJ(); applyUpdateK(); importFromHash(); render();
+}
+
+/* ---------------- Rendering ---------------- */
+function route(){ const h = location.hash.replace(/^#\/?/,''); const [page, id] = h.split('/'); return {page: page || 'home', id: id ? decodeURIComponent(id) : ''}; }
+// While you're typing, updates from the other phone wait until you leave the box.
+function liveRender(){ const a=document.activeElement; if(a && a.closest && a.closest('[data-keep]')){ S.pending=true; return; } render(); }
+document.addEventListener('focusout', ()=>setTimeout(()=>{ if(S.pending){ const a=document.activeElement; if(!(a && a.closest && a.closest('[data-keep]'))){ S.pending=false; render(); } } }, 150));
+window.addEventListener('hashchange', ()=>{ S.ui={}; S.error=''; render(); const r=route(); const t = r.page==='plants' && r.id==='wish' ? $('wish') : null; if(t) t.scrollIntoView({block:'start'}); else window.scrollTo(0,0); });
+
+const NAV = [['home','Home'],['map','Garden map'],['plants','Plants'],['seeds','Seed box'],['bloom','Bloom calendar'],['diary','Diary']];
+const isGreen = () => document.documentElement.dataset.style==='green';
+function header(active){
+  if(isGreen()){
+    const now=new Date(), m=now.getMonth()+1;
+    return `<header class="g-mast">
+      <div class="g-top"><a href="../">← The Johnston Home</a><span>The Johnston Garden · ${MONTHS[m-1]} · ${esc(SEASON[m-1][0])}</span></div>
+      <div class="g-row"><p class="t">The<br>Garden</p><p class="g-dek">A small cutting garden, kept season by season.</p></div>
+      <nav class="main" aria-label="Garden sections">${NAV.map(([k,l])=>`<a href="#${k}"${k===active?' aria-current="page"':''}>${l}</a>`).join('')}</nav>
+    </header>
+    ${S.demo?`<div class="notice">This is a demo. Nothing is saved.</div>`:''}
+    ${S.error?`<div class="notice err" role="alert"><span>${esc(S.error)}</span><button class="link" onclick="G.clearMsg()">Dismiss</button></div>`:''}
+    ${S.info?`<div class="notice" role="status"><span>${esc(S.info)}</span><button class="link" onclick="G.clearMsg()">OK</button></div>`:''}`;
+  }
+  return `<header class="top">
+    <div class="brand">
+      <svg width="50" height="62" viewBox="0 0 64 78" aria-hidden="true"><ellipse cx="32" cy="39" rx="30" ry="37" fill="#5E4440"/><ellipse cx="32" cy="39" rx="25" ry="32" fill="none" stroke="#EBC6CC" stroke-width="1.5" stroke-dasharray="1.5 4" stroke-linecap="round"/><text x="32" y="36" text-anchor="middle" font-family="Italiana, serif" font-size="26" fill="#EBC6CC">j</text><text x="32" y="58" text-anchor="middle" font-family="Italiana, serif" font-size="26" fill="#EBC6CC">g</text></svg>
+      <div><a class="back" href="../">← Johnston Dashboard</a><p class="name">Johnston Garden</p></div>
+    </div>
+    <nav class="main" aria-label="Garden sections">${NAV.map(([k,l])=>`<a href="#${k}"${k===active?' aria-current="page"':''}>${l}</a>`).join('')}</nav>
+  </header>
+  ${S.demo?`<div class="notice">This is a demo. Nothing is saved.</div>`:''}
+  ${S.error?`<div class="notice err" role="alert"><span>${esc(S.error)}</span><button class="link" onclick="G.clearMsg()">Dismiss</button></div>`:''}
+  ${S.info?`<div class="notice" role="status"><span>${esc(S.info)}</span><button class="link" onclick="G.clearMsg()">OK</button></div>`:''}`;
+}
+function ptitle(t, sub, actions=''){ return `<div class="ptitle"><div><p class="s">${sub}</p><h1>${t}</h1></div><div style="display:flex;gap:10px;flex-wrap:wrap">${actions}</div></div>`; }
+const spotByCode = c => S.spots.find(s=>s.code===c);
+const spotsSorted = () => S.spots.slice().sort((a,b)=>(a.order||99)-(b.order||99) || a.code.localeCompare(b.code));
+const chip = code => { const s=spotByCode(code); return `<span class="chip${s&&s.area==='front'?' front':''}">${esc(code||'?')}</span>`; };
+const realPlants = () => S.plants.filter(p=>!p.wish);
+// Garden plan: one-off jobs for a set month. A job shows on This month from its month until it’s ticked.
+function planDue(){ const mk=monthKey(new Date()); return (S.plan||[]).filter(x=>x.when && x.when<=mk && (!x.done || x.doneMonth===mk)).sort((a,b)=>a.when.localeCompare(b.when)); }
+function planMonthText(w){ const [y,m]=String(w).split('-'); return `${MONTHS[(+m||1)-1]} ${y}`; }
+function planLabel(x){ return x.when<monthKey(new Date()) ? `planned for ${planMonthText(x.when)}` : 'garden plan'; }
+function jobOn(j, monthMeta){ return j.plan ? !!j.plan.done : !!(monthMeta.done||{})[j.key]; }
+function plantArt(p, size=54){
+  const ph = p.photos && p.photos[0] ? photoSrc(p.photos[0]) : '';
+  return ph ? `<img src="${ph}" alt="">` : `<svg width="${size}" height="${size}" aria-hidden="true" style="fill:${esc(p.colour||'#EBC6CC')}"><use href="#bloom"/></svg>`;
+}
+
+function render(){
+  const app = $('app');
+  if(S.status==='loading'){ app.innerHTML = `<p class="muted">Loading the garden…</p>`; return; }
+  if(S.status==='signedOut' || S.status==='denied' || S.status==='noConfig'){
+    app.innerHTML = `<div class="gate"><svg width="70" height="82" aria-hidden="true"><use href="#magnolia"/></svg>
+      <h1 style="font-family:var(--display);font-weight:400;font-size:46px;margin:6px 0">Johnston Garden</h1>
+      ${S.status==='denied' ? `<p>${esc(S.user&&S.user.email)} doesn’t have access to the family garden. Sign out and use your family Google account.</p><button class="btn line" onclick="G.signOut()">Sign out</button>`
+        : S.status==='noConfig' ? `<p>The Firebase settings file wasn’t found. The garden folder needs to sit inside the dashboard site (see the setup guide).</p>`
+        : `<p class="script" style="font-size:24px;margin:0 0 16px">our little cutting garden</p><button class="btn" onclick="G.signIn()">Sign in with Google</button>${S.error?`<p class="small" style="margin-top:12px">${esc(S.error)}</p>`:''}`}
+      <p style="margin-top:22px"><button class="link small" onclick="G.demo()">Or look around a demo</button></p></div>`;
+    return;
+  }
+  const r = route();
+  const pages = {home:pageHome, map:pageMap, plants:pagePlants, plant:pagePlant, seeds:pageSeeds, bloom:pageBloom, diary:pageDiary, add:pageAdd, yearly:pageYearly, plan:pagePlan};
+  const fn = pages[r.page] || pageHome;
+  const active = (r.page==='yearly' || r.page==='plan') ? 'home' : r.page==='plant' || r.page==='add' ? 'plants' : (pages[r.page] ? r.page : 'home');
+  const cur = isGreen() ? 'green' : 'default';
+  app.innerHTML = header(active) + fn(r.id) + `<footer class="small muted" style="text-align:center;margin-top:20px">${S.demo?'Demo':esc(S.user.email)} · <button class="link small" onclick="G.signOut()">Sign out</button>
+    <span class="style-pick" style="display:block;margin-top:6px">My style: <button class="link small" aria-pressed="${cur==='default'}" onclick="G.setStyle('default')">Original</button> · <button class="link small" aria-pressed="${cur==='green'}" onclick="G.setStyle('green')">Classic green</button></span></footer>` + (S.ui.modal ? S.ui.modal() : '');
+}
+
+/* Ticked jobs tidy themselves away (after a moment, so you see the tick); "Show ticked" brings them back. */
+function shownTick(on, key){ return !on || S.ui.showTicked || S.ui.justTicked===key; }
+function tickToggle(n){ return n ? `<button class="link small" style="margin-top:8px" onclick="G.ui('showTicked',${!S.ui.showTicked})">${S.ui.showTicked ? 'Hide ticked jobs' : `Show ticked jobs (${n})`}</button>` : ''; }
+function justTicked(key){ S.ui.justTicked = key; setTimeout(()=>{ if(S.ui.justTicked===key){ S.ui.justTicked = null; render(); } }, 900); }
+/* ---------------- Home ---------------- */
+function pageHomeGreen(){
+  const now = new Date(), m = now.getMonth()+1, [season, blurb, jobs] = SEASON[m-1];
+  const wk = mondayOf(now), weekTicks = (S.meta.week && S.meta.week.week===wk) ? S.meta.week.done||{} : {};
+  const mk = monthKey(now), monthMeta = (S.meta.month && S.meta.month.month===mk) ? S.meta.month : {done:{}, extra:[]};
+  const allJobs = [...jobs.map((j,i)=>({kind:j[0], text:j[1], key:'j'+i})), ...(S.yearly||[]).filter(y=>+y.month===m).map(y=>({kind:y.kind||'Also', text:y.text, key:'y'+y.id, yearly:true})), ...(monthMeta.extra||[]).map((t,i)=>({kind:'Also', text:t, key:'x'+i, extra:i})), ...planDue().map(x=>({kind:x.kind||'Plan', text:x.text, key:'p'+x.id, plan:x}))];
+  const tasks = S.tasks.slice().sort((a,b)=>(a.order||0)-(b.order||0));
+  const flowering = realPlants().filter(p=>span(p.from,p.to)[m-1] && p.status!=='Finished for now' && p.status!=='Establishing').map(p=>p.name);
+  const toSow = S.seeds.filter(s=>!s.sown && (s.group==='now'||s.group==='either')).length;
+  const editTasks = S.ui.editTasks;
+  const idx = [['map','Garden map',`Front and side gardens, ${S.spots.length} spots`],['plants','Plants',`${realPlants().length} plants`],['seeds','Seed box',`${toSow} packet${toSow===1?'':'s'} to sow now`],['bloom','Bloom calendar','What flowers each month'],['diary','Garden diary',`${S.diary.length} entries`],['plants/wish','Wish list',`${S.plants.filter(p=>p.wish).length} plants for one day`]];
+  return `<div class="g-two">
+    <section aria-label="This month"><p class="g-label"><span>01</span>This month</p>
+      <div class="g-month"><p class="m">${MONTHS[m-1]}</p><p class="b">${esc(blurb)}</p>
+        ${allJobs.filter(j=>shownTick(jobOn(j,monthMeta), j.key)).map(j=>{ const on=jobOn(j,monthMeta); return `<div class="g-job"><span class="k">${esc(j.kind)}</span><span style="${on?'text-decoration:line-through;color:#A9AE9E':''}">${esc(j.text)}${j.yearly?` <span class="yr">↻ every year</span>`:''}${j.plan?` <span class="yr">${esc(planLabel(j.plan))}</span>`:''}${j.extra!=null?` <button class="link small" style="color:#C9CFBF" onclick="G.delMonthJob(${j.extra})">Remove</button>`:''}</span><button class="tick${on?' on':''}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick'} ${esc(j.text)}" onclick="${j.plan?`G.tickPlan('${j.plan.id}')`:`G.tickMonth('${j.key}')`}">${on?'✓':''}</button></div>`; }).join('')}
+        <div data-keep style="display:flex;gap:8px;margin-top:12px"><input id="nm-job" class="field" placeholder="Add a job, e.g. buy corms"><select id="nm-rep" class="field" style="max-width:150px" aria-label="How often"><option value="once">This month</option><option value="year">Every year</option></select><button class="btn small blush" onclick="G.addMonthJob()">Add</button></div><span style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px"><a class="link small" href="#yearly" style="color:inherit">All yearly jobs</a><a class="link small" href="#plan" style="color:inherit">Garden plan</a></span>
+      </div></section>
+    <section aria-label="This week" class="checklist"><p class="g-label"><span>02</span>This week</p>
+      ${tasks.filter(t=>shownTick(!!weekTicks[t.id], t.id)).map(t=>{ const on=!!weekTicks[t.id]; return `<div class="it">
+        <button class="tick${on?' on':''}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick'} ${esc(t.job)}" onclick="G.tickWeek('${t.id}')">${on?'✓':''}</button>
+        <span style="font-size:15px;line-height:1.35"><span class="${on?'done-text':''}">${esc(t.job)}</span>${t.where?`<span class="small muted" style="display:block">${esc(t.where)}</span>`:''}${editTasks?`<button class="link small danger" onclick="G.delTask('${t.id}')">Remove</button>`:''}</span>
+        <span class="small muted" style="text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700">${esc(t.often||'')}</span></div>`; }).join('')}${tickToggle(tasks.filter(t=>weekTicks[t.id]).length + allJobs.filter(j=>jobOn(j,monthMeta)).length)}
+      ${editTasks ? `<div data-keep style="display:grid;gap:8px;margin-top:12px"><input id="nt-job" class="field" placeholder="New job, e.g. feed the roses"><div style="display:flex;gap:8px"><input id="nt-where" class="field" placeholder="Where (e.g. FB)"><input id="nt-often" class="field" placeholder="How often"></div><div style="display:flex;gap:8px"><button class="btn small" onclick="G.addTask()">Add job</button><button class="btn small line" onclick="G.ui('editTasks',false)">Done</button></div></div>`
+        : `<p class="small muted" style="margin:10px 0 0">${esc(WATER_TIP(m))} <button class="link small" onclick="G.ui('editTasks',true)">Edit jobs</button></p>`}
+      <p class="g-label" style="margin-top:26px"><span>03</span>In flower now</p>
+      <p style="margin:0;font-family:var(--serif);font-size:22px;line-height:1.5">${flowering.length?esc(andList(flowering)):'Nothing marked as flowering this month.'}</p>
+    </section></div>
+  <section aria-label="Contents"><p class="g-label"><span>04</span>Contents</p>
+    <div class="g-idx">${idx.map(([h,t,d],i)=>`<a href="#${h}"><span class="n">0${i+1}</span><span class="t">${t}</span><span class="d">${esc(d)}</span></a>`).join('')}</div></section>`;
+}
+function pageHome(){
+  if(isGreen()) return pageHomeGreen();
+  const now = new Date(), m = now.getMonth()+1, [season, blurb, jobs] = SEASON[m-1];
+  const wk = mondayOf(now), weekTicks = (S.meta.week && S.meta.week.week===wk) ? S.meta.week.done||{} : {};
+  const mk = monthKey(now), monthMeta = (S.meta.month && S.meta.month.month===mk) ? S.meta.month : {done:{}, extra:[]};
+  const allJobs = [...jobs.map((j,i)=>({kind:j[0], text:j[1], key:'j'+i})), ...(S.yearly||[]).filter(y=>+y.month===m).map(y=>({kind:y.kind||'Also', text:y.text, key:'y'+y.id, yearly:true})), ...(monthMeta.extra||[]).map((t,i)=>({kind:'Also', text:t, key:'x'+i, extra:i})), ...planDue().map(x=>({kind:x.kind||'Plan', text:x.text, key:'p'+x.id, plan:x}))];
+  const tasks = S.tasks.slice().sort((a,b)=>(a.order||0)-(b.order||0));
+  const flowering = realPlants().filter(p=>span(p.from,p.to)[m-1] && p.status!=='Finished for now' && p.status!=='Establishing').map(p=>p.name);
+  const next = realPlants().filter(p=>{ const n=m%12; return p.status!=='Establishing' && span(p.from,p.to)[n] && !span(p.from,p.to)[m-1]; }).map(p=>p.name);
+  const toSow = S.seeds.filter(s=>!s.sown && (s.group==='now'||s.group==='either')).length;
+  const front = spotsSorted().filter(s=>s.area==='front'), side = spotsSorted().filter(s=>s.area==='side'), back = spotsSorted().filter(s=>s.area==='back');
+  const editTasks = S.ui.editTasks;
+  return `
+  <div class="row">
+    <section class="hero" aria-labelledby="month-h"><svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#leaves)"/></svg>
+      <div class="oval"><svg width="58" height="68" aria-hidden="true"><use href="#magnolia"/></svg>
+        <p class="script" style="margin:6px 0 0;font-size:26px;font-family:var(--script)">${esc(season)}</p>
+        <h2 id="month-h">${MONTHS[m-1]}</h2><p>${esc(blurb)}</p></div>
+    </section>
+    <section class="card checklist" style="flex:1 1 380px" aria-labelledby="week-h">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 class="h2" id="week-h">This week</h2><span class="script" style="font-size:20px">resets each Monday</span></div>
+      ${tasks.filter(t=>shownTick(!!weekTicks[t.id], t.id)).map(t=>{ const on=!!weekTicks[t.id]; return `<div class="it">
+        <button class="tick${on?' on':''}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick'} ${esc(t.job)}" onclick="G.tickWeek('${t.id}')">${on?'✓':''}</button>
+        <span style="font-size:15px;line-height:1.35"><span class="${on?'done-text':''}">${esc(t.job)}</span>${t.where?`<span class="small muted" style="display:block">${esc(t.where)}</span>`:''}${editTasks?`<button class="link small danger" onclick="G.delTask('${t.id}')">Remove</button>`:''}</span>
+        <span class="often">${esc(t.often||'')}</span></div>`; }).join('')}${tickToggle(tasks.filter(t=>weekTicks[t.id]).length + allJobs.filter(j=>jobOn(j,monthMeta)).length)}
+      ${editTasks ? `<div data-keep style="display:grid;gap:8px;margin-top:12px"><input id="nt-job" class="field" placeholder="New job, e.g. feed the roses"><div style="display:flex;gap:8px"><input id="nt-where" class="field" placeholder="Where (e.g. FB)"><input id="nt-often" class="field" placeholder="How often"></div><div style="display:flex;gap:8px"><button class="btn small" onclick="G.addTask()">Add job</button><button class="btn small line" onclick="G.ui('editTasks',false)">Done</button></div></div>`
+        : `<p class="small muted" style="margin:10px 0 0">${esc(WATER_TIP(m))} <button class="link small" onclick="G.ui('editTasks',true)">Edit jobs</button></p>`}
+    </section>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+    <section class="dark jobs" aria-labelledby="jobs-h"><h2 class="h2" id="jobs-h" style="margin-bottom:10px">This month</h2>
+      ${allJobs.filter(j=>shownTick(jobOn(j,monthMeta), j.key)).map(j=>{ const on=jobOn(j,monthMeta); return `<div class="j"><span class="k">${esc(j.kind)}</span><span class="${on?'done-text':''}" style="${on?'color:#C9B6AC':''}">${esc(j.text)}${j.yearly?` <span class="yr">↻ every year</span>`:''}${j.plan?` <span class="yr">${esc(planLabel(j.plan))}</span>`:''}${j.extra!=null?` <button class="link small" style="color:#EBC6CC" onclick="G.delMonthJob(${j.extra})">Remove</button>`:''}</span><button class="tick${on?' on':''}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick'} ${esc(j.text)}" onclick="${j.plan?`G.tickPlan('${j.plan.id}')`:`G.tickMonth('${j.key}')`}">${on?'✓':''}</button></div>`; }).join('')}
+      <div data-keep style="display:flex;gap:8px;margin-top:12px"><input id="nm-job" class="field" placeholder="Add a job, e.g. buy corms"><select id="nm-rep" class="field" style="max-width:150px" aria-label="How often"><option value="once">This month</option><option value="year">Every year</option></select><button class="btn small blush" onclick="G.addMonthJob()">Add</button></div><span style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px"><a class="link small" href="#yearly" style="color:inherit">All yearly jobs</a><a class="link small" href="#plan" style="color:inherit">Garden plan</a></span>
+    </section>
+    <section class="card" style="background:var(--blush);display:flex;flex-direction:column;gap:12px" aria-labelledby="fl-h"><h2 class="h2" id="fl-h">In flower now</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:7px">${flowering.length?flowering.map(f=>`<span class="pill" style="background:var(--cream)">${esc(f)}</span>`).join(''):'<span class="muted">Nothing marked as flowering this month.</span>'}</div>
+      ${next.length?`<p style="margin:auto 0 0;font-family:var(--serif);font-style:italic;font-size:17px">Next month: ${esc(andList(next))}.</p>`:''}
+    </section>
+    <section class="card" style="display:flex;flex-direction:column;gap:10px" aria-labelledby="sp-h"><h2 class="h2" id="sp-h">Spot codes</h2>
+      ${[['Front garden',front,true],['Side garden',side,false],['Back garden and deck',back,false]].filter(x=>x[1].length).map(([n,list,isF])=>`<div><span class="script" style="font-size:22px">${n}</span><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${list.map(s=>`<a href="#map/${encodeURIComponent(s.code)}" class="chip${isF?' front':''}" style="text-decoration:none;min-height:30px">${esc(s.code)}</a>`).join('')}</div></div>`).join('')}
+    </section>
+  </div>
+  <div style="display:flex;align-items:baseline;gap:12px;margin-top:6px;flex-wrap:wrap"><h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:38px">In the garden</h2><span class="script" style="font-size:22px">everything in one place</span></div>
+  <div class="tiles">
+    ${[['map','Garden map',`Front and side gardens, ${S.spots.length} spots`,'where everything is','#AFB380'],['plants','Plants',`${realPlants().length} plants`,'what we grow','#EBC6CC'],['seeds','Seed box',`${toSow} packet${toSow===1?'':'s'} to sow now`,'sow now','#E8B04B'],['bloom','Bloom calendar','What flowers each month','flowers all year','#F6CBAE'],['diary','Garden diary',`${S.diary.length} entries`,'what happened','#FAF5EA'],['plants/wish','Wish list',`${S.plants.filter(p=>p.wish).length} plants for one day`,'one day','#E5944F']]
+      .map(([h,n,d,note,bg])=>`<a class="tile" href="#${h}" style="background:${bg}"><span class="n">${note}</span><span><strong>${n}</strong><span class="d" style="font-size:14px">${esc(d)}</span></span></a>`).join('')}
+  </div>`;
+}
+
+/* ---------------- Map ---------------- */
+function pageMap(code){
+  const sel = spotByCode(code) || spotByCode('FB') || spotsSorted()[0];
+  const tok = s => `<a href="#map/${encodeURIComponent(s.code)}" class="tok k-${esc(s.kind||'patch')}" aria-current="${sel&&s.id===sel.id}" style="text-decoration:none;color:var(--ink)">${esc(s.code)}${s.kind==='planned'||s.kind==='bed'?`<small>${esc(s.name)}</small>`:''}</a>`;
+  const area = (k, label) => `<div class="area ${k}"><h2>${label}</h2><div class="toks">${spotsSorted().filter(s=>s.area===k).map(tok).join('') || '<span class="muted">No spots yet</span>'}</div></div>`;
+  const here = sel ? realPlants().filter(p=>p.spot===sel.code) : [];
+  return ptitle('Garden map','where everything is', `<button class="btn line" onclick="G.spotForm()">+ Add a spot</button>`) + `
+  <div class="row" style="align-items:flex-start">
+    <section class="card" style="flex:1.6 1 520px" aria-label="Garden plan">
+      <div class="areas">${area('front','Front garden')}${area('side','Side garden')}${area('back','Back garden and deck')}</div>
+      <p class="small muted" style="margin:12px 0 0">Not to scale. Tap a spot to see what’s growing there. Dashed outlines are plans for later.</p>
+    </section>
+    <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:20px;min-width:0">
+      ${sel ? `<section class="dark" aria-labelledby="sel-h">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="chip" style="background:var(--blush);color:var(--ink)">${esc(sel.code)}</span><h2 class="h2" id="sel-h" style="font-size:22px;color:#F3EBD3">${esc(sel.name)}</h2></div>
+        <p class="small" style="color:#EBC6CC;margin:8px 0 12px">${esc([sel.area==='front'?'Front garden':sel.area==='back'?'Back garden and deck':'Side garden', sel.note, `${here.length} plant${here.length===1?'':'s'}`].filter(Boolean).join(' · '))}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${here.map(p=>`<a class="pill" href="#plant/${p.id}" style="background:var(--cream);color:var(--ink);text-decoration:none">${esc(p.name)}</a>`).join('') || '<span style="color:#EBC6CC">Nothing here yet.</span>'}</div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn blush" href="#plant/new?spot=${encodeURIComponent(sel.code)}">+ Add a plant</a><button class="btn line" style="color:#F3EBD3;border-color:#EBC6CC" onclick="G.spotForm('${sel.id}')">Edit spot</button></div>
+      </section>` : ''}
+      <section class="card spotlist" aria-labelledby="all-h"><h2 class="h2" id="all-h" style="font-size:21px;margin-bottom:6px">All spots</h2>
+        ${spotsSorted().map(s=>{ const n=realPlants().filter(p=>p.spot===s.code).length; return `<a class="r" href="#map/${encodeURIComponent(s.code)}" style="text-decoration:none">${chip(s.code)}<span>${esc(s.name)}</span><span class="small muted">${n?`${n} plant${n===1?'':'s'}`:esc(s.note||'empty')}</span></a>`; }).join('')}
+      </section>
+    </div>
+  </div>`;
+}
+function spotForm(id){
+  const s = S.spots.find(x=>x.id===id) || {code:'', name:'', area:'side', kind:'pot', note:''};
+  S.ui.modal = () => `<div class="modal-bg" onclick="G.closeModal()"></div><div class="modal" role="dialog" aria-modal="true" aria-labelledby="sf-h" data-keep>
+    <h2 class="h2" id="sf-h">${id?'Edit spot':'Add a spot'}</h2>
+    <div class="grid2"><label class="f">Code<input id="sf-code" class="field" maxlength="4" value="${esc(s.code)}" placeholder="e.g. P6"></label>
+      <label class="f">Name<input id="sf-name" class="field" value="${esc(s.name)}" placeholder="e.g. Blue pot by the gate"></label></div>
+    <div class="grid2"><label class="f">Garden<select id="sf-area" class="field"><option value="front" ${s.area==='front'?'selected':''}>Front garden</option><option value="side" ${s.area==='side'?'selected':''}>Side garden</option><option value="back" ${s.area==='back'?'selected':''}>Back garden and deck</option></select></label>
+      <label class="f">Kind<select id="sf-kind" class="field">${KINDS.map(([k,l])=>`<option value="${k}" ${s.kind===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
+    <label class="f">Note<input id="sf-note" class="field" value="${esc(s.note||'')}" placeholder="e.g. Full sun, afternoon shade"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between">
+      ${id?`<button class="link danger" onclick="G.delSpot('${id}')">Remove spot</button>`:'<span></span>'}
+      <span style="display:flex;gap:10px"><button class="btn line" onclick="G.closeModal()">Cancel</button><button class="btn" onclick="G.saveSpot('${id||''}')">Save</button></span></div>
+  </div>`;
+  render(); setTimeout(()=>{ const el=$('sf-code'); if(el) el.focus(); },50);
+}
+
+/* ---------------- Plants ---------------- */
+function pagePlants(id){
+  const f = S.ui.filter || (id==='wish' ? 'wish' : 'All'), q = (S.ui.q||'').toLowerCase().trim();
+  const m = new Date().getMonth()+1;
+  const tests = {'All':p=>true, 'In flower now':p=>span(p.from,p.to)[m-1] && p.status!=='Finished for now' && p.status!=='Establishing', 'Perennials':p=>p.type==='Perennial', 'Annuals':p=>p.type==='Annual', 'Bulbs and corms':p=>p.type==='Bulb'||p.type==='Corm', 'Front garden':p=>(spotByCode(p.spot)||{}).area==='front', 'Side garden':p=>(spotByCode(p.spot)||{}).area==='side', 'Back garden':p=>(spotByCode(p.spot)||{}).area==='back', 'No spot':p=>!p.spot};
+  const list = realPlants().filter(tests[f]||tests.All).filter(p=>!q || [p.name,p.variety,p.spot,p.type,p.status].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  const wish = S.plants.filter(p=>p.wish);
+  const tones = ['#EBC6CC','#D9DCB8','#F6CBAE'];
+  return ptitle('Plants','what we grow', `<a class="btn line" href="#add">+ From a website</a><a class="btn" href="#plant/new">+ Add a plant</a>`) + `
+  <div class="filters"><input type="search" class="search" placeholder="Search plants" aria-label="Search plants" value="${esc(S.ui.q||'')}" data-keep oninput="G.search(this.value)">
+    ${Object.keys(tests).map(k=>`<a href="#plants" aria-current="${k===f}" onclick="event.preventDefault();G.filter('${k}')">${k}</a>`).join('')}</div>
+  <div class="pgrid" id="pgrid">${list.map((p,i)=>`<a class="pcard" href="#plant/${p.id}">
+      <div class="ph" style="background:${tones[i%3]}">${plantArt(p)}</div>
+      <div class="b"><h3>${esc(p.name)}</h3>${p.variety?`<span class="v">${esc(p.variety)}</span>`:''}
+      <div class="tags">${chip(p.spot)}<span class="pill">${esc(p.type||'')}</span><span class="pill" style="background:${STATUS_BG[p.status]||'#EFE6D6'}">${esc(p.status||'')}</span></div>
+      ${p.from?`<span class="small muted">Flowers ${bloomText(p.from,p.to)}</span>`:''}</div></a>`).join('') || `<p class="muted">No plants match.</p>`}</div>
+  <section id="wish" style="background:var(--oat);border-radius:22px;padding:22px 26px" aria-labelledby="wish-h">
+    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap"><h2 class="h2" id="wish-h">Wish list</h2><span class="script" style="font-size:22px">one day, when there’s room</span><a class="link small" href="#plant/new?wish=1" style="margin-left:auto">+ Add to wish list</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">${wish.map(p=>`<a class="wish" href="#plant/${p.id}"><strong>${esc(p.name)}</strong><span class="script" style="font-size:18px">${esc(p.variety||'')}</span></a>`).join('') || '<span class="muted">Nothing on the wish list.</span>'}</div>
+  </section>`;
+}
+
+/* ---------------- One plant ---------------- */
+function pagePlant(idRaw){
+  const [id, qs] = String(idRaw).split('?');
+  const params = new URLSearchParams(qs||'');
+  const isNew = id==='new';
+  const imp = isNew && params.get('import') && S.importData ? {...S.importData.plant, ...(S.importKind==='wish' ? {status:'Wish list', wish:true, spot:''} : {})} : {};
+  const p = isNew ? {id:'', name:'', variety:'', spot:params.get('spot')||'', type:'Perennial', status:params.get('wish')?'Wish list':'Growing', wish:!!params.get('wish'), from:0, to:0, colour:'#EBC6CC', care:{}, ...imp} : S.plants.find(x=>x.id===id);
+  if(!p) return `<p>That plant couldn’t be found. <a href="#plants">Back to plants</a></p>`;
+  if(isNew || S.ui.edit) return plantForm(p, isNew);
+  const sp = spotByCode(p.spot), photos = p.photos||[];
+  const care = p.care||{};
+  const facts = [['Spot', sp?`${sp.code} · ${sp.name}`:(p.wish?'Not planted yet':'')],['Type',p.type],['Flowers',bloomText(p.from,p.to)],['Planted',p.planted],['Sun',p.sun],['Water',p.water],['Picking',p.picking],['Vase life',p.vase]].filter(([,v])=>v);
+  const diary = S.diary.filter(d=>(d.plants||[]).includes(p.id) || (d.text||'').toLowerCase().includes(p.name.toLowerCase().replace(/s$/,''))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return `<a href="#plants" class="small" style="text-decoration:none">← All plants</a>
+  <div class="row" style="align-items:flex-start">
+    <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px">
+      <div class="photo-main" style="background:${esc(p.colour||'#EBC6CC')}33">${photos[0]&&photoSrc(photos[0])?`<img src="${photoSrc(photos[0])}" alt="${esc(p.name)}">`:`<svg width="170" height="170" aria-hidden="true" style="fill:${esc(p.colour||'#EBC6CC')}"><use href="#bloom"/></svg>`}</div>
+      <div class="thumbs">${photos.slice(0,3).map((ph,i)=>`<button onclick="G.mainPhoto('${p.id}',${i})" aria-label="Show photo ${i+1}">${photoSrc(ph)?`<img src="${photoSrc(ph)}" alt="">`:''}</button>`).join('')}
+        <label>+ Add photo<input type="file" accept="image/*" class="hidden" onchange="G.addPlantPhoto('${p.id}',this)"></label></div>
+      <p class="small muted" id="photo-status" style="margin:0"></p>
+      ${Object.values(care).some(Boolean)?`<section class="dark year" aria-labelledby="yr-h"><h2 class="h2" id="yr-h" style="font-size:22px;margin-bottom:6px">Through the year</h2>${['spring','summer','autumn','winter'].filter(k=>care[k]).map(k=>`<div class="r"><span>${k[0].toUpperCase()+k.slice(1)}</span><span>${esc(care[k])}</span></div>`).join('')}</section>`:''}
+    </div>
+    <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:18px">
+      <div>${p.variety?`<p class="script" style="margin:0;font-size:28px">${esc(p.variety)}</p>`:''}
+        <h1 style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,54px);line-height:1">${esc(p.name)}</h1>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${p.spot?`<span class="chip dk">${esc(p.spot)}</span>`:''}${p.type?`<span class="pill" style="background:#D9DCB8">${esc(p.type)}</span>`:''}<span class="pill" style="background:${STATUS_BG[p.status]||'#EFE6D6'}">${esc(p.status||'')}</span></div></div>
+      ${facts.length?`<section class="card facts" aria-label="Plant details">${facts.map(([a,b])=>`<div class="r"><b>${a}</b><span>${esc(b)}</span></div>`).join('')}</section>`:''}
+      <section class="card" aria-labelledby="pd-h"><h2 class="h2" id="pd-h" style="font-size:21px;margin-bottom:8px">From the diary</h2>
+        ${diary.length?diary.map(d=>`<div style="font-size:14.5px;line-height:1.45;padding:4px 0"><strong>${esc(dateText(d.date))}</strong> · ${esc(d.text)}</div>`).join(''):'<p class="muted small" style="margin:0">No diary entries mention this plant yet.</p>'}</section>
+      <section style="background:var(--oat);border-radius:22px;padding:20px 24px" aria-labelledby="nt-h"><h2 class="h2" id="nt-h" style="font-size:21px;margin-bottom:8px">Our notes</h2>
+        <p style="margin:0;font-size:15px;white-space:pre-wrap">${p.notes?esc(p.notes):'<span class="muted">Nothing yet. Tap Edit to add colour, where you bought it, what worked.</span>'}</p></section>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="G.ui('edit',true)">Edit plant</button>
+        ${p.wish?`<button class="btn line" onclick="G.plantIt('${p.id}')">We’ve planted it!</button>`:''}</div>
+    </div>
+  </div>`;
+}
+function plantForm(p, isNew){
+  const care = p.care||{};
+  const monthOpts = v => `<option value="0">Not set</option>`+MONTHS.map((n,i)=>`<option value="${i+1}" ${+v===i+1?'selected':''}>${n}</option>`).join('');
+  return `<a href="#${isNew?'plants':'plant/'+p.id}" class="small" style="text-decoration:none" onclick="G.ui('edit',false)">← Cancel</a>
+  ${ptitle(isNew?(p.wish?'Add to wish list':'Add a plant'):'Edit plant', isNew?'something new':esc(p.name))}
+  <section class="card" data-keep style="display:flex;flex-direction:column;gap:14px">
+    <div class="grid2"><label class="f">Name<input id="pf-name" class="field" value="${esc(p.name)}" placeholder="e.g. Sweet peas"></label>
+      <label class="f">Variety or note<input id="pf-variety" class="field" value="${esc(p.variety||'')}" placeholder="e.g. Pink Mist, or ‘from Mum’"></label></div>
+    <div class="grid2">
+      <label class="f">Spot<select id="pf-spot" class="field"><option value="">No spot (wish list or not planted)</option>${spotsSorted().map(s=>`<option value="${esc(s.code)}" ${s.code===p.spot?'selected':''}>${esc(s.code)} · ${esc(s.name)}</option>`).join('')}</select></label>
+      <label class="f">Type<select id="pf-type" class="field">${TYPES.map(t=>`<option ${t===p.type?'selected':''}>${t}</option>`).join('')}</select></label>
+      <label class="f">Status<select id="pf-status" class="field">${[...STATUSES,'Wish list'].map(t=>`<option ${t===p.status?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="grid2"><label class="f">Flowers from<select id="pf-from" class="field">${monthOpts(p.from)}</select></label>
+      <label class="f">Flowers until<select id="pf-to" class="field">${monthOpts(p.to)}</select></label>
+      <label class="f">Flower colour<input id="pf-colour" type="color" class="field" style="padding:4px" value="${esc(p.colour||'#EBC6CC')}"></label></div>
+    <div class="grid2"><label class="f">Planted<input id="pf-planted" class="field" value="${esc(p.planted||'')}" placeholder="e.g. October 2026"></label>
+      <label class="f">Sun<input id="pf-sun" class="field" value="${esc(p.sun||'')}" placeholder="e.g. Full sun"></label>
+      <label class="f">Water<input id="pf-water" class="field" value="${esc(p.water||'')}" placeholder="e.g. Twice a week"></label></div>
+    <div class="grid2"><label class="f">When to pick<input id="pf-picking" class="field" value="${esc(p.picking||'')}"></label>
+      <label class="f">Vase life<input id="pf-vase" class="field" value="${esc(p.vase||'')}"></label></div>
+    <div class="grid2">${['spring','summer','autumn','winter'].map(k=>`<label class="f">${k[0].toUpperCase()+k.slice(1)} care<textarea id="pf-${k}" class="field" style="min-height:70px">${esc(care[k]||'')}</textarea></label>`).join('')}</div>
+    <label class="f">Our notes<textarea id="pf-notes" class="field">${esc(p.notes||'')}</textarea></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      ${isNew?'<span></span>':(S.ui.confirmDel?`<span><button class="btn small" style="background:#9B3B2E" onclick="G.delPlant('${p.id}')">Yes, remove ${esc(p.name)}</button> <button class="link small" onclick="G.ui('confirmDel',false)">Keep it</button></span>`:`<button class="link danger" onclick="G.ui('confirmDel',true)">Remove this plant</button>`)}
+      <span style="display:flex;gap:10px"><button class="btn" onclick="G.savePlant('${p.id||''}')">Save</button></span></div>
+  </section>`;
+}
+
+/* ---------------- Seed box ---------------- */
+function pageSeeds(){
+  const packet = s => { const [ml, mbg] = METHOD[s.method]||METHOD.direct; return `<article class="packet">
+    <h3>${esc(s.name)}</h3>${s.variety?`<span class="script" style="font-size:19px;line-height:1.1">${esc(s.variety)}</span>`:''}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"><span class="pill" style="background:${mbg}">${ml}</span><span class="pill" style="background:${s.sown?'#D9DCB8':'#EFE6D6'}">${s.sown?`Sown ${esc(dateText(s.sown))}`:'Not sown yet'}</span></div>
+    ${s.note?`<span class="small muted">${esc(s.note)}</span>`:''}
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px"><button class="link small" onclick="G.sow('${s.id}')">${s.sown?'Mark as not sown':(s.method==='plant'?'Mark as planted':'Mark as sown')}</button><button class="link small" onclick="G.seedForm('${s.id}')">Edit</button></div>
+  </article>`; };
+  return ptitle('Seed box','sow, grow, repeat', `<a class="btn line" href="#add">+ From a website</a><button class="btn" onclick="G.seedForm()">+ Add a packet</button>`) + `
+  <div class="dark" style="padding:14px 20px;font-size:15px;line-height:1.45">You like to keep seed-raising to one or two rounds a year, so packets you can <strong>sow straight into the garden</strong> are marked “Direct sow”. Only those marked “Start in trays” need a seed-raising session.</div>
+  ${GROUPS.map(([k,t,sub,bg])=>{ const list=S.seeds.filter(s=>(s.group||'later')===k); if(!list.length) return ''; return `<section class="group" style="background:${bg}" aria-label="${t}">
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 class="h2">${t}</h2><span class="script" style="font-size:22px">${sub}</span></div>
+    <div class="packets">${list.sort((a,b)=>a.name.localeCompare(b.name)).map(packet).join('')}</div></section>`; }).join('')}
+  <p class="small muted" style="margin:0">Sowing times are a general guide for the Adelaide Hills; check each packet too.</p>`;
+}
+function seedForm(id, pre){
+  const s = S.seeds.find(x=>x.id===id) || {name:'', variety:'', group:'now', method:'direct', note:'', from:0, to:0, ...(pre||{})};
+  const monthOpts = v => `<option value="0">Not set</option>`+MONTHS.map((n,i)=>`<option value="${i+1}" ${+v===i+1?'selected':''}>${n}</option>`).join('');
+  S.ui.modal = () => `<div class="modal-bg" onclick="G.closeModal()"></div><div class="modal" role="dialog" aria-modal="true" aria-labelledby="sd-h" data-keep>
+    <h2 class="h2" id="sd-h">${id?'Edit packet':'Add a packet'}</h2>
+    <div class="grid2"><label class="f">Flower<input id="sd-name" class="field" value="${esc(s.name)}" placeholder="e.g. Cosmos"></label><label class="f">Variety<input id="sd-variety" class="field" value="${esc(s.variety||'')}"></label></div>
+    <div class="grid2"><label class="f">When<select id="sd-group" class="field">${GROUPS.map(([k,t])=>`<option value="${k}" ${s.group===k?'selected':''}>${t}</option>`).join('')}</select></label>
+      <label class="f">How<select id="sd-method" class="field">${Object.entries(METHOD).map(([k,[l]])=>`<option value="${k}" ${s.method===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
+    <div class="grid2"><label class="f">Flowers from<select id="sd-from" class="field">${monthOpts(s.from)}</select></label><label class="f">Flowers until<select id="sd-to" class="field">${monthOpts(s.to)}</select></label></div>
+    <label class="f">Note<input id="sd-note" class="field" value="${esc(s.note||'')}" placeholder="e.g. Needs light to sprout"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between">${id?`<button class="link danger" onclick="G.delSeed('${id}')">Remove packet</button>`:'<span></span>'}
+      <span style="display:flex;gap:10px"><button class="btn line" onclick="G.closeModal()">Cancel</button><button class="btn" onclick="G.saveSeed('${id||''}')">Save</button></span></div></div>`;
+  render(); setTimeout(()=>{ const el=$('sd-name'); if(el) el.focus(); },50);
+}
+
+/* ---------------- Bloom calendar ---------------- */
+function pageBloom(){
+  const now = new Date().getMonth()+1;
+  const growing = realPlants().filter(p=>p.from && p.status!=='Establishing').sort((a,b)=>a.from-b.from || a.name.localeCompare(b.name));
+  const seeds = S.seeds.filter(s=>s.from && s.group!=='aprmay').sort((a,b)=>a.from-b.from);
+  const wish = S.plants.filter(p=>p.wish && p.from);
+  const row = (name, a, b, cls, href) => `${href?`<a class="nm" href="${href}">${esc(name)}</a>`:`<span class="nm">${esc(name)}</span>`}${span(a,b).map((on,i)=>`<span class="c${on?' '+cls:''}${i+1===now?' now':''}"></span>`).join('')}`;
+  const counts = MON.map((_,i)=>[...growing,...seeds].filter(p=>span(p.from,p.to)[i]).length);
+  const zero = counts.map((n,i)=>n===0?MONTHS[i]:null).filter(Boolean);
+  const low = counts.map((n,i)=>n>0&&n<3?MONTHS[i]:null).filter(Boolean);
+  const busiest = counts.indexOf(Math.max(...counts));
+  return ptitle('Bloom calendar','flowers all year round') + `
+  <div class="legend"><span><span class="sw" style="background:#E89496"></span>Growing now</span><span><span class="sw" style="background:#CFD3A2"></span>From the seed box</span><span><span class="sw" style="background:repeating-linear-gradient(45deg,#E3C9B3 0 3px,transparent 3px 6px);border:1px dashed #B79B87"></span>Wish list</span><span><span class="sw" style="background:#5E4440"></span>This month</span></div>
+  <section class="card" style="overflow-x:auto" aria-label="Bloom calendar"><div class="cal">
+    <span></span>${MON.map((m,i)=>`<span class="m${i+1===now?' now':''}">${m}</span>`).join('')}
+    <span class="gh">growing now</span>${growing.map(p=>row(p.name,p.from,p.to,'g','#plant/'+p.id)).join('')}
+    ${seeds.length?`<span class="gh">from the seed box</span>${seeds.map(s=>row(s.name,s.from,s.to,'s')).join('')}`:''}
+    ${wish.length?`<span class="gh">wish list</span>${wish.map(p=>row(p.name,p.from,p.to,'w','#plant/'+p.id)).join('')}`:''}
+    <span class="nm" style="font-weight:700;padding-top:12px">Flowers in bloom</span>${counts.map(n=>`<span class="cnt${n===0?' zero':n<3?' low':''}" style="margin-top:12px">${n}</span>`).join('')}
+  </div></section>
+  <div class="row">
+    <section class="dark" style="flex:1 1 380px" aria-labelledby="gap-h"><h2 class="h2" id="gap-h" style="font-size:22px;margin-bottom:8px">The quiet months</h2>
+      <p style="margin:0;font-size:15px;line-height:1.5">${zero.length?`${esc(andList(zero))} ${zero.length===1?'has':'have'} nothing in flower yet${low.length?`, and ${esc(andList(low))} ${low.length===1?'is':'are'} thin`:''}.`:low.length?`${esc(andList(low))} ${low.length===1?'is':'are'} a little thin.`:'Something is flowering every month. Lovely!'}${zero.includes('June')&&wish.some(w=>/hellebore/i.test(w.name))?' Hellebores from your wish list flower from about June to September and would fill the gap nicely.':''}</p></section>
+    <section class="card" style="flex:1 1 380px;background:var(--blush)" aria-labelledby="pk-h"><h2 class="h2" id="pk-h" style="font-size:22px;margin-bottom:8px">The busiest month</h2>
+      <p style="margin:0;font-size:15px;line-height:1.5">${MONTHS[busiest]}, with ${counts[busiest]} kinds of flowers once the seed box is sown. Plenty for the table and for gifts.</p></section>
+  </div>
+  <p class="small muted" style="margin:0">Flowering times are approximate for the Adelaide Hills and you can change them on each plant. Plants still establishing (like the peonies) aren’t counted yet.</p>`;
+}
+
+/* ---------------- Diary ---------------- */
+function pageDiary(){
+  const f = S.ui.dspot || 'All';
+  const list = S.diary.filter(d=>f==='All' || (d.spots||[]).includes(f)).sort((a,b)=>String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
+  const codes = spotsSorted().filter(s=>s.kind!=='planned').map(s=>s.code);
+  return ptitle('Garden diary','what happened, and when') + `
+  <div class="row" style="align-items:flex-start">
+    <div style="flex:1.5 1 520px">
+      <div class="filters" style="margin-bottom:16px"><span class="small">Show:</span>${['All',...codes].map(c=>`<a href="#diary" aria-current="${c===f}" onclick="event.preventDefault();G.dspot('${c}')" style="border-radius:8px;font-weight:600;font-size:13px">${esc(c)}</a>`).join('')}</div>
+      ${list.map(d=>`<article class="entry"><div class="dot"><span></span><span></span></div><div class="card">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong style="font-family:var(--serif);font-weight:600;font-size:20px">${esc(dateText(d.date))}</strong>${(d.spots||[]).map(chip).join('')}
+          <button class="link small muted" style="margin-left:auto" onclick="G.delDiary('${d.id}')" aria-label="Delete this entry">Delete</button></div>
+        <p style="margin:6px 0 0;font-size:15px;line-height:1.5;white-space:pre-wrap">${esc(d.text)}</p>
+        ${(d.photos||[]).length?`<div class="ephotos">${d.photos.map(ph=>photoSrc(ph)?`<img src="${photoSrc(ph)}" alt="">`:'').join('')}</div>`:''}
+      </div></article>`).join('') || '<p class="muted">No entries yet.</p>'}
+    </div>
+    <section class="dark" data-keep style="flex:1 1 340px;display:flex;flex-direction:column;gap:14px" aria-labelledby="new-h">
+      <h2 class="h2" id="new-h">New entry</h2>
+      <label class="f">Date<input id="de-date" type="date" class="field" value="${isoDate(new Date())}"></label>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-size:14px;font-weight:500;margin-bottom:6px">Spots</legend><div class="spotpick">${codes.map(c=>`<label><input type="checkbox" value="${esc(c)}" class="de-spot"> ${esc(c)}</label>`).join('')}</div></fieldset>
+      <label class="f">What happened?<textarea id="de-text" class="field" placeholder="e.g. first zinnias sown, roses fed, aphids on the lisianthus…"></textarea></label>
+      <label class="f">Photos<input id="de-photos" type="file" accept="image/*" multiple class="field" style="padding:8px"></label>
+      <p class="small" id="de-status" style="margin:0;color:#EBC6CC"></p>
+      <button class="btn blush" onclick="G.addDiary()">Save entry</button>
+    </section>
+  </div>`;
+}
+
+
+/* ---------------- "+ Garden" bookmark: add a plant or seed packet from a shop's page ---------------- */
+// It reads what the page shows (name, description and labelled details like "Position:" or
+// "Flowering:") and opens the garden with a filled-in form to check before saving.
+const GARDEN_BM = `(function(){var A='__APP__';var p=null;function f(o,d){if(!o||p||d>8||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(function(x){f(x,d+1)});return}var t=o['@type'];if(t==='Product'||(Array.isArray(t)&&t.indexOf('Product')>-1)){p=o;return}for(var k in o){if(o[k]&&typeof o[k]==='object')f(o[k],d+1)}}document.querySelectorAll('script[type="application/ld+json"]').forEach(function(s){try{f(JSON.parse(s.textContent),0)}catch(e){}});var m=function(n){var e=document.querySelector('meta[property="'+n+'"],meta[name="'+n+'"]');return e?e.content:''};var h1=document.querySelector('h1');var L=[];document.querySelectorAll('dl').forEach(function(dl){dl.querySelectorAll('dt').forEach(function(dt){var dd=dt.nextElementSibling;if(dd)L.push(dt.innerText.trim()+': '+dd.innerText.trim())})});document.querySelectorAll('tr').forEach(function(tr){var c=tr.querySelectorAll('th,td');if(c.length===2)L.push(c[0].innerText.trim()+': '+c[1].innerText.trim())});var root=document.querySelector('main')||document.querySelector('article')||document.body;var x=root.innerText||'';var ls=x.split('\\n').map(function(l){return l.trim()}).filter(Boolean);var K=/^(position|aspect|sun|sunlight|light|flowering|flowering time|flowering season|flower colour|height|mature height|width|spread|spacing|plant spacing|sow|sowing|sow direct|when to sow|sowing time|sowing season|best time to sow|planting time|harvest|days to harvest|days to maturity|water|watering|plant type|type|life cycle|climate|germination|frost tolerant)$/i;ls.forEach(function(l,i){if(/^[A-Za-z][A-Za-z \\/()]{1,32}\\s*:\\s*\\S/.test(l)&&l.length<200)L.push(l);else if(K.test(l)&&ls[i+1]&&ls[i+1].length<120)L.push(l+': '+ls[i+1])});var d={n:(p&&p.name)||(h1&&h1.innerText)||m('og:title')||document.title,t:document.title,desc:(p&&p.description)||m('og:description')||m('description'),l:L.slice(0,90),x:x.slice(0,4000),u:location.href};var url=A+'#import='+encodeURIComponent(JSON.stringify(d));var w=window.open(url,'_blank');if(!w)location.href=url})();`;
+function gardenBookmark(){ return 'javascript:' + encodeURI(GARDEN_BM.replace('__APP__', location.origin + location.pathname)); }
+const hostOf = u => { try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return ''; } };
+const MON_RE = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b/gi;
+const MON_IX = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+function monthsFrom(str){
+  str = String(str||'');
+  const ms = [...str.matchAll(MON_RE)].map(m=>MON_IX[m[1].toLowerCase()]).filter(Boolean);
+  if(ms.length) return [ms[0], ms[ms.length-1]];
+  const SEA = {spring:[9,11], summer:[12,2], autumn:[3,5], fall:[3,5], winter:[6,8]};
+  const ss = [...str.matchAll(/\b(early |late |mid[- ]?)?(spring|summer|autumn|fall|winter)\b/gi)].map(m=>{ const [a,b]=SEA[m[2].toLowerCase()]; const q=(m[1]||'').toLowerCase(); return q.startsWith('early') ? [a,a] : q.startsWith('late') ? [b,b] : q.startsWith('mid') ? [a%12+1,a%12+1] : [a,b]; });
+  return ss.length ? [ss[0][0], ss[ss.length-1][1]] : [0,0];
+}
+function parseGardenImport(d){
+  const clean = v => String(v||'').replace(/\s+/g,' ').trim();
+  const host = hostOf(d.u);
+  const name = clean(d.n || d.t).split(/\s[|–—]\s|\s-\s/)[0].replace(/\b(seeds?|seed packet|plants?)\s*$/i,'').trim() || 'New plant';
+  const lines = (d.l||[]).map(clean);
+  const find = re => { const r = new RegExp('^(' + re + ')\\s*[:\\-–]\\s*(.+)$','i'); for(const l of lines){ const m = l.match(r); if(m) return m[2].trim().slice(0,160); } return ''; };
+  const sun = find('position|aspect|sun(?: requirements?)?|sunlight|light|location');
+  const water = find('water(?:ing)?(?: needs?| requirements?)?');
+  const sow = find('sow(?:ing)?(?: time| season| period)?|when to sow|best time to sow|sow direct|planting time|plant(?:ing)? season');
+  const flower = find('flower(?:ing)?(?: time| season| period)?|blooms?|bloom time');
+  const height = find('(?:mature )?height'), spread = find('width|spread|(?:plant )?spacing');
+  const harvest = find('harvest(?: time)?|days to (?:maturity|harvest)|maturity');
+  const all = [name, d.desc, ...lines, d.x].join('\n').toLowerCase();
+  const t = (find('(?:plant )?type|life ?cycle|habit') + ' ' + all);
+  const type = /climb|climber|vine|creeper/.test(t) ? 'Climber / vine' : /perennial/.test(t) ? 'Perennial' : /\bannual\b/.test(t) ? 'Annual' : /\bbulbs?\b/.test(t) ? 'Bulb' : /\bcorms?\b/.test(t) ? 'Corm' : /hedge/.test(t) ? 'Hedge' : /shrub/.test(t) ? 'Shrub' : /\bherb\b/.test(t) ? 'Herb' : 'Check type';
+  const [from, to] = monthsFrom(flower);
+  const sowM = monthsFrom(sow), now = new Date().getMonth()+1;
+  const group = sowM[0] && span(sowM[0], sowM[1])[now-1] ? 'now' : sowM[0] && [3,4,5].some(x=>span(sowM[0], sowM[1])[x-1]) ? 'autumn' : 'later';
+  const method = /seed raising|seed-raising|punnet|trays?\b|transplant/.test(all) && !/direct/.test(all) ? 'trays' : 'direct';
+  const extra = [sow && 'Sow: '+sow, height && 'Height: '+height, spread && 'Spacing: '+spread, harvest && 'Harvest: '+harvest].filter(Boolean);
+  const desc = clean(d.desc).slice(0, 320);
+  return { host, url: d.u, northern: !!host && !/\.(au|nz)$/.test(host), found: [sun,water,sow,flower,height,spread,harvest].filter(Boolean).length,
+    plant: {name, variety:'', type, status:'Growing', from, to, sun, water, colour:'#EBC6CC', notes: [host && 'From '+host+(d.u?' ('+d.u+')':''), desc, ...extra].filter(Boolean).join('\n')},
+    seed: {name, variety:'', group, method, from, to, note: [extra.join(' · '), host && 'from '+host].filter(Boolean).join(' · ')} };
+}
+function importFromHash(){
+  const h = location.hash;
+  if(!h.startsWith('#import=')) return;
+  try{ S.importData = parseGardenImport(JSON.parse(decodeURIComponent(h.slice(8)))); }catch(e){ S.error = "Couldn't read that page. Try the bookmark again."; }
+  history.replaceState(null, '', location.pathname + location.search + '#add');
+  S.ui = {}; render(); window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', ()=>{ if(location.hash.startsWith('#import=')) importFromHash(); });
+function pageAdd(){
+  const d = S.importData;
+  const row = (k,v) => v ? `<div class="r"><b>${k}</b><span>${esc(v)}</span></div>` : '';
+  return ptitle('Add from a website','seeds, bulbs and plants', '') + (d ? `
+  <section class="card" style="display:flex;flex-direction:column;gap:14px">
+    <p style="margin:0">From <b>${esc(d.host||'the page')}</b>. ${d.found ? `Found ${d.found} growing detail${d.found===1?'':'s'}; check them before saving.` : 'This page doesn’t list its growing details in a way the bookmark can read, so you’ll fill those in.'}</p>
+    ${d.northern ? `<div class="notice err">This looks like an overseas website, so its timings may be for the northern hemisphere (their spring is our autumn). Double-check the months.</div>` : ''}
+    <div class="facts">${row('Name', d.plant.name)}${row('Type', d.plant.type)}${row('Sun', d.plant.sun)}${row('Water', d.plant.water)}${row('Flowers', bloomText(d.plant.from, d.plant.to))}${row('Notes', d.plant.notes)}</div>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:8px">Save it as</legend>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">${[['plant','A plant'],['seed','A seed packet'],['wish','A wish list plant']].map(([k,l],i)=>`<label style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="radio" name="imp-kind" value="${k}" ${i===0?'checked':''}> ${l}</label>`).join('')}</div></fieldset>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="G.importContinue()">Continue</button><button class="btn line" onclick="G.importCancel()">Cancel</button></div>
+  </section>` : `
+  <section class="card" style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <p style="margin:0">Save this button as a bookmark. On a plant or seed page (Bunnings, Mr Fothergill’s, Tesselaar, Veggie Garden Seeds or most other shops), tap it: the garden opens with the details filled in for you to check and save, as a plant, a seed packet or a wish list plant.</p>
+    <p style="margin:0"><a class="btn" href="${esc(gardenBookmark())}" onclick="event.preventDefault();alert('Drag this button to your bookmarks bar, or use Copy bookmark code below.')">+ Garden</a></p>
+    <p class="small muted" style="margin:0"><b>On a computer:</b> drag the + Garden button to your bookmarks bar.<br><b>On an iPhone:</b> tap Copy bookmark code, bookmark any page in Safari, then edit that bookmark and paste the code over its address.</p>
+    <p style="margin:0"><button class="btn line" onclick="G.copyBookmark(this)">Copy bookmark code</button></p>
+    <p class="small muted" style="margin:0">Honest note: every shop lays out its growing details differently, so sometimes you’ll get just the name, description and link, and add the rest yourself.</p>
+  </section>`);
+}
+
+
+/* ---------------- Yearly jobs: your own jobs that come back every year ---------------- */
+const YEAR_KINDS = ['Buy','Sow','Plant','Care','Feed','Prune','Cut','Other'];
+function pageYearly(){
+  const now = new Date().getMonth()+1;
+  return ptitle('Yearly jobs','every year, right on time') + `
+  <section class="card" data-keep style="display:flex;flex-direction:column;gap:12px;max-width:820px">
+    <p style="margin:0">Jobs here come back every year in their month. They show on the garden’s This month card and on your dashboard’s To do list, alongside the built-in monthly guide.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="yj-m" class="field" style="max-width:150px" aria-label="Month">${MONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===now?'selected':''}>${n}</option>`).join('')}</select>
+      <select id="yj-k" class="field" style="max-width:120px" aria-label="Kind of job">${YEAR_KINDS.map(k=>`<option>${k}</option>`).join('')}</select>
+      <input id="yj-t" class="field" style="flex:1 1 220px" placeholder="e.g. Buy ranunculus corms from Tesselaar" onkeydown="if(event.key==='Enter')G.addYearly()">
+      <button class="btn" onclick="G.addYearly()">Add</button>
+    </div>
+  </section>
+  <section class="card" style="max-width:820px">
+    ${MONTHS.map((n,i)=>{ const list=(S.yearly||[]).filter(y=>+y.month===i+1); return `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;align-items:baseline;gap:10px"><b style="font-family:var(--serif);font-size:20px;min-width:110px">${n}</b>${i+1===now?'<span class="pill">this month</span>':''}</div>
+      ${list.length?list.map(y=>`<div style="display:flex;gap:10px;align-items:center;padding:4px 0 4px 2px;font-size:15px"><span class="chip">${esc(y.kind||'Other')}</span><span style="flex:1">${esc(y.text)}</span><button class="link small danger" onclick="G.delYearly('${y.id}')" aria-label="Delete ${esc(y.text)}">Delete</button></div>`).join(''):'<span class="small muted">Nothing yet</span>'}
+    </div>`; }).join('')}
+  </section>`;
+}
+
+function pagePlan(){
+  const mk = monthKey(new Date());
+  const list = (S.plan||[]).slice().sort((a,b)=>String(a.when).localeCompare(String(b.when)) || String(a.id).localeCompare(String(b.id)));
+  const months = [...new Set(list.map(x=>x.when))];
+  const left = list.filter(x=>!x.done).length;
+  return ptitle('Garden plan','one-off jobs, month by month') + `
+  <section class="card" data-keep style="display:flex;flex-direction:column;gap:12px;max-width:820px">
+    <p style="margin:0">Jobs for changing the garden, each set for a month. A job shows on This month (and on your dashboard’s To do list) from its month until you tick it. ${left} to do.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="pj-m" type="month" class="field" style="max-width:170px" value="${mk}" aria-label="Month">
+      <select id="pj-k" class="field" style="max-width:120px" aria-label="Kind of job">${YEAR_KINDS.map(k=>`<option>${k}</option>`).join('')}</select>
+      <input id="pj-t" class="field" style="flex:1 1 220px" placeholder="e.g. Plant the bare-root roses" onkeydown="if(event.key==='Enter')G.addPlan()">
+      <button class="btn" onclick="G.addPlan()">Add</button>
+    </div>
+  </section>
+  <section class="card" style="max-width:820px">
+    ${months.length ? months.map(w=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;align-items:baseline;gap:10px"><b style="font-family:var(--serif);font-size:20px;min-width:150px">${esc(planMonthText(w))}</b>${w===mk?'<span class="pill">this month</span>':''}</div>
+      ${list.filter(x=>x.when===w).map(x=>`<div style="display:flex;gap:10px;align-items:center;padding:5px 0 5px 2px;font-size:15px">
+        <button class="tick${x.done?' on':''}" aria-pressed="${!!x.done}" aria-label="${x.done?'Untick':'Tick'} ${esc(x.text)}" onclick="G.tickPlan('${x.id}')">${x.done?'✓':''}</button>
+        <span class="chip">${esc(x.kind||'Other')}</span><span style="flex:1;${x.done?'text-decoration:line-through;opacity:.6':''}">${esc(x.text)}</span>
+        <button class="link small danger" onclick="G.delPlan('${x.id}')" aria-label="Delete ${esc(x.text)}">Delete</button></div>`).join('')}
+    </div>`).join('') : '<span class="small muted">No planned jobs yet. Add one above.</span>'}
+  </section>`;
+}
+
+/* ---------------- Photos ---------------- */
+const PHOTO_MAX = 700000;
+async function loadBitmap(file){ try{ return await createImageBitmap(file); }catch(e){ return await new Promise((res,rej)=>{ const img=new Image(); img.onload=()=>res(img); img.onerror=rej; img.src=URL.createObjectURL(file); }); } }
+async function compress(file){
+  const bmp = await loadBitmap(file), w0 = bmp.width||bmp.naturalWidth, h0 = bmp.height||bmp.naturalHeight;
+  for(const [max,q] of [[1400,0.8],[1200,0.72],[1000,0.65],[800,0.6]]){
+    const s = Math.min(1, max/Math.max(w0,h0)), c = document.createElement('canvas');
+    c.width=Math.round(w0*s); c.height=Math.round(h0*s); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const url = c.toDataURL('image/jpeg', q); if(url.length<=PHOTO_MAX) return url;
+  }
+  throw new Error('too_large');
+}
+
+/* ---------------- Actions ---------------- */
+const val = id => ($(id)||{}).value ?? '';
+window.G = {
+  signIn: async ()=>{ try{ await signInWithPopup(auth, new GoogleAuthProvider()); }catch(e){ if(e && (e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')) await signInWithRedirect(auth, new GoogleAuthProvider()); else if(e && e.code!=='auth/popup-closed-by-user'){ S.error=`Sign-in didn't work (${e.code}).`; render(); } } },
+  signOut: ()=>{ if(S.demo){ location.reload(); return; } signOut(auth); },
+  demo: startDemo,
+  setStyle: async st=>{
+    applyStyle(st); render();
+    if(!S.demo && S.user && db){ try{ await setDoc(doc(db, ...base(), 'prefs', String(S.user.email).toLowerCase()), {style:st}, {merge:true}); }catch(e){} }
+  },
+  clearMsg: ()=>{ S.error=''; S.info=''; render(); },
+  ui: (k,v)=>{ S.ui[k]=v; render(); },
+  closeModal: ()=>{ S.ui.modal=null; render(); },
+  search: v=>{ S.ui.q=v; const el=$('pgrid'); const keep=document.activeElement; render(); const s=document.querySelector('.search'); if(s && keep && keep.classList.contains('search')){ s.focus(); s.setSelectionRange(v.length,v.length); } },
+  filter: k=>{ S.ui.filter=k; render(); },
+  dspot: k=>{ S.ui.dspot=k; render(); },
+  tickWeek: id=>{ justTicked(id); const wk=mondayOf(new Date()); const cur=(S.meta.week&&S.meta.week.week===wk)?{...S.meta.week.done}:{}; if(cur[id]) delete cur[id]; else cur[id]=true; putMeta('week',{week:wk, done:cur}); },
+  tickMonth: key=>{ justTicked(key); const mk=monthKey(new Date()); const m=(S.meta.month&&S.meta.month.month===mk)?S.meta.month:{month:mk,done:{},extra:[]}; const done={...(m.done||{})}; if(done[key]) delete done[key]; else done[key]=true; putMeta('month',{month:mk, done, extra:m.extra||[]}); },
+  addMonthJob: ()=>{ const t=val('nm-job').trim(); if(!t) return; if(val('nm-rep')==='year'){ put('yearly',{id:uid('y'), month:new Date().getMonth()+1, kind:'Also', text:t}); return; } const mk=monthKey(new Date()); const m=(S.meta.month&&S.meta.month.month===mk)?S.meta.month:{month:mk,done:{},extra:[]}; putMeta('month',{month:mk, done:m.done||{}, extra:[...(m.extra||[]), t]}); },
+  delMonthJob: i=>{ const mk=monthKey(new Date()); const m=S.meta.month; if(!m||m.month!==mk) return; const extra=(m.extra||[]).filter((_,j)=>j!==i); const done={}; Object.entries(m.done||{}).forEach(([k,v])=>{ if(k[0]==='j') done[k]=v; else { const n=+k.slice(1); if(n<i) done[k]=v; else if(n>i) done['x'+(n-1)]=v; } }); putMeta('month',{month:mk, done, extra}); },
+  addTask: ()=>{ const job=val('nt-job').trim(); if(!job) return; put('tasks',{id:uid('t'), job, where:val('nt-where').trim(), often:val('nt-often').trim()||'Weekly', order:Date.now()}); },
+  delTask: id=>remove('tasks',id),
+  spotForm,
+  saveSpot: id=>{
+    const code=val('sf-code').trim().toUpperCase(), name=val('sf-name').trim();
+    if(!code || !name){ alert('Please give the spot a code and a name.'); return; }
+    if(S.spots.some(s=>s.code===code && s.id!==id)){ alert(`There's already a spot called ${code}.`); return; }
+    const old = S.spots.find(s=>s.id===id);
+    const item = {id: id||code, code, name, area:val('sf-area'), kind:val('sf-kind'), note:val('sf-note').trim(), order: old?old.order:(Math.max(0,...S.spots.map(s=>s.order||0))+1)};
+    put('spots', item);
+    if(old && old.code!==code) S.plants.filter(p=>p.spot===old.code).forEach(p=>put('plants',{...p, spot:code}));  // keep plants with their renamed spot
+    S.ui.modal=null; location.hash = '#map/'+encodeURIComponent(code); render();
+  },
+  delSpot: id=>{ const s=S.spots.find(x=>x.id===id); if(!s) return; const n=realPlants().filter(p=>p.spot===s.code).length; if(!confirm(n?`${s.code} has ${n} plant${n===1?'':'s'}. Remove the spot anyway? The plants will be kept, without a spot.`:`Remove ${s.code}?`)) return; S.plants.filter(p=>p.spot===s.code).forEach(p=>put('plants',{...p, spot:''})); remove('spots',id); S.ui.modal=null; location.hash='#map'; },
+  savePlant: id=>{
+    const name=val('pf-name').trim(); if(!name){ alert('Please give the plant a name.'); return; }
+    const old = S.plants.find(p=>p.id===id) || {};
+    const status = val('pf-status');
+    const item = {...old, id: id||uid('pl'), name, variety:val('pf-variety').trim(), spot:val('pf-spot'), type:val('pf-type'), status, wish: status==='Wish list',
+      from:+val('pf-from'), to:+val('pf-to'), colour:val('pf-colour'), planted:val('pf-planted').trim(), sun:val('pf-sun').trim(), water:val('pf-water').trim(),
+      picking:val('pf-picking').trim(), vase:val('pf-vase').trim(), notes:val('pf-notes').trim(),
+      care:{spring:val('pf-spring').trim(), summer:val('pf-summer').trim(), autumn:val('pf-autumn').trim(), winter:val('pf-winter').trim()}};
+    if(item.from && !item.to) item.to = item.from;
+    put('plants', item); S.ui.edit=false; S.ui.confirmDel=false; S.importData=null; S.importKind=null;
+    if(location.hash !== '#plant/'+item.id) location.hash = '#plant/'+item.id; else render();
+  },
+  delPlant: id=>{ const p=S.plants.find(x=>x.id===id); (p&&p.photos||[]).forEach(dropPhoto); remove('plants',id); S.ui={}; location.hash='#plants'; },
+  plantIt: id=>{ const p=S.plants.find(x=>x.id===id); if(!p) return; S.ui.edit=true; render(); setTimeout(()=>{ const st=$('pf-status'); if(st) st.value='Growing'; const sp=$('pf-spot'); if(sp) sp.focus(); },50); },
+  mainPhoto: (id,i)=>{ const p=S.plants.find(x=>x.id===id); if(!p||!p.photos) return; const ph=[...p.photos]; const [x]=ph.splice(i,1); ph.unshift(x); put('plants',{...p, photos:ph}); },
+  addPlantPhoto: async (id,input)=>{
+    const file=input.files&&input.files[0]; input.value=''; if(!file) return;
+    const st=$('photo-status'); if(st) st.textContent='Saving photo…';
+    try{ const data=await compress(file); const pid=await putPhoto(data); const p=S.plants.find(x=>x.id===id); await put('plants',{...p, photos:[pid, ...(p.photos||[])]}); if(st) st.textContent=''; render(); }
+    catch(e){ if(st) st.textContent = e.message==='too_large' ? "That photo is too big even after shrinking. Try another." : "Couldn't save the photo. Try again."; }
+  },
+  seedForm,
+  addYearly: ()=>{ const text=val('yj-t').trim(); if(!text) return; put('yearly',{id:uid('y'), month:+val('yj-m'), kind:val('yj-k'), text}); const e=$('yj-t'); if(e) e.value=''; },
+  delYearly: id=>{ if(confirm('Delete this yearly job?')) remove('yearly', id); },
+  addPlan: ()=>{ const text=val('pj-t').trim(), when=val('pj-m'); if(!text || !/^\d{4}-\d{2}$/.test(when)) return; put('plan',{id:uid('p'), when, kind:val('pj-k'), text}); const e=$('pj-t'); if(e) e.value=''; },
+  delPlan: id=>{ if(confirm('Delete this planned job?')) remove('plan', id); },
+  tickPlan: id=>{ const x=(S.plan||[]).find(y=>y.id===id); if(!x) return; justTicked('p'+id); put('plan', x.done ? {...x, done:false, doneMonth:''} : {...x, done:true, doneMonth:monthKey(new Date())}); },
+  importContinue: ()=>{ const k = (document.querySelector('input[name="imp-kind"]:checked')||{}).value || 'plant';
+    if(k==='seed'){ const pre = S.importData.seed; location.hash = '#seeds'; setTimeout(()=>{ seedForm(null, pre); S.importData = null; }, 60); }
+    else { S.importKind = k; location.hash = '#plant/new?import=1'; } },
+  importCancel: ()=>{ S.importData = null; render(); },
+  copyBookmark: async btn=>{ try{ await navigator.clipboard.writeText(gardenBookmark()); btn.textContent='Copied!'; }catch(e){ prompt('Copy this bookmark code:', gardenBookmark()); } },
+  saveSeed: id=>{ const name=val('sd-name').trim(); if(!name){ alert('Please give the packet a name.'); return; } const old=S.seeds.find(s=>s.id===id)||{};
+    put('seeds',{...old, id:id||uid('sd'), name, variety:val('sd-variety').trim(), group:val('sd-group'), method:val('sd-method'), note:val('sd-note').trim(), from:+val('sd-from'), to:+val('sd-to')}); S.ui.modal=null; render(); },
+  delSeed: id=>{ if(!confirm('Remove this seed packet?')) return; remove('seeds',id); S.ui.modal=null; render(); },
+  sow: id=>{ const s=S.seeds.find(x=>x.id===id); if(!s) return; put('seeds',{...s, sown: s.sown ? '' : isoDate(new Date())}); },
+  addDiary: async ()=>{
+    const text=val('de-text').trim(); const files=[...(($('de-photos')||{}).files||[])];
+    if(!text && !files.length){ $('de-status').textContent='Write a note or add a photo first.'; return; }
+    const spots=[...document.querySelectorAll('.de-spot')].filter(b=>b.checked).map(b=>b.value);
+    $('de-status').textContent = files.length ? 'Saving photos…' : 'Saving…';
+    const photos=[];
+    try{ for(const f of files.slice(0,6)){ photos.push(await putPhoto(await compress(f))); } }
+    catch(e){ $('de-status').textContent="One of the photos couldn't be saved; the entry was saved without it."; }
+    await put('diary',{id:uid('d'), date:val('de-date')||isoDate(new Date()), spots, text, photos});
+    S.info='Diary entry saved.'; render();
+  },
+  delDiary: id=>{ if(!confirm('Delete this diary entry?')) return; const d=S.diary.find(x=>x.id===id); (d&&d.photos||[]).forEach(dropPhoto); remove('diary',id); }
+};
+
+/* ---------------- Each person's style ---------------- */
+function applyStyle(st){
+  const s = st==='green' ? 'green' : 'default';
+  document.documentElement.dataset.style = s;
+  try{ localStorage.setItem('johnston-style', s); }catch(e){}
+  const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = '#F7F5F1';
+}
+async function loadStyle(email){
+  try{
+    const d = await getDoc(doc(db, ...base(), 'prefs', String(email).toLowerCase()));
+    const fallback = (window.STYLE_BY_EMAIL||{})[String(email).toLowerCase()];
+    const st = (d.exists() && d.data().style) || fallback || 'default';
+    if(st !== (isGreen()?'green':'default')){ applyStyle(st); render(); }
+  }catch(e){}
+}
+
+/* ---------------- Start ---------------- */
+const cfg = window.FIREBASE_CONFIG;
+if(new URLSearchParams(location.search).has('demo')) startDemo();
+else if(!cfg || !cfg.apiKey){ S.status='noConfig'; render(); }
+else {
+  const app = initializeApp(cfg);
+  auth = getAuth(app);
+  try{ db = initializeFirestore(app, {localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})}); }
+  catch(e){ db = initializeFirestore(app, {localCache: memoryLocalCache()}); }
+  getRedirectResult(auth).catch(()=>{});
+  onAuthStateChanged(auth, async u=>{
+    S.user = u;
+    if(!u){ S.status='signedOut'; unsubs.forEach(x=>x()); unsubs=[]; render(); return; }
+    S.status='ready'; render();
+    loadStyle(u.email);
+    try{ await seedDefaults(); }catch(e){ if(e.code==='permission-denied'){ S.status='denied'; render(); return; } }
+    listen();
+  });
+}
+render();
+</script>
+</body>
+</html>

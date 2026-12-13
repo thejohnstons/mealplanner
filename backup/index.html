@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Back up everything</title><meta name="theme-color" content="#2F4A3A">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{--bg:#F1F3EE;--card:#FFFFFF;--ink:#1F2A24;--muted:#5F6B64;--line:#DCE2DA;--accent:#2F4A3A;--ok:#2E7D4F;--warn:#B3541E;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root{--bg:#161C18;--card:#1F2722;--ink:#E9EFE9;--muted:#A7B3AB;--line:#2F3A33;--accent:#9CC4A8;--ok:#7FD39B;--warn:#F0A372;color-scheme:dark}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 18px 60px}
+a{color:var(--accent)} h1{font-size:28px;margin:8px 0 4px} h2{font-size:19px;margin:28px 0 8px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.repos{display:grid;gap:8px} .repos a{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--card)}
+.repos small{color:var(--muted)}
+#log{font-size:14px;color:var(--muted);white-space:pre-wrap;margin:10px 0 0;max-height:220px;overflow:auto}
+.ok{color:var(--ok);font-weight:700} .warn{color:var(--warn)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<script src="../firebase-config.js"></script>
+</head><body><main>
+<a href="../">← Dashboard</a>
+<h1>🛟 Back up everything</h1>
+<p class="sub">A safety copy of all your information and all the app code, so nothing is lost if something ever goes wrong.</p>
+
+<h2>1. Your information</h2>
+<div class="card">
+  <p style="margin-top:0">Downloads one file with everything you can see: the family’s shared things (meal plans, recipes, freezer, shopping lists, garden, cleaning, kids’ corner, Swap well, Folio’s shared boards) and your private things (workouts and progress, cycle tracking, body measurements, fitness tests, your secret lists and gifts, your to-dos and their photos, Be Still journal, private Folio boards).</p>
+  <p class="sub" style="margin:0 0 12px">Each of you backs up your own private things, so Nathan should do this on his account too.</p>
+  <div id="who" class="sub" style="margin:0 0 10px">Checking who’s signed in…</div>
+  <div class="row"><button class="btn" id="go" disabled>Download my backup</button><button class="btn line" id="signin" hidden>Sign in with Google</button></div>
+  <div id="log" role="status" aria-live="polite"></div>
+</div>
+
+<h2>2. The app code</h2>
+<div class="card">
+  <p style="margin-top:0">Each link downloads a complete copy of one app from GitHub, exactly as it is now.</p>
+  <div class="repos" id="repos"></div>
+  <p class="sub" style="margin:12px 0 0">The zips Claude made for each update are also full copies, so keep them somewhere safe too (iCloud Drive is perfect).</p>
+</div>
+
+<h2>3. Google Calendar and Tasks</h2>
+<div class="card">
+  <p style="margin:0">These live in your Google account, not in these apps. Google’s own export covers them: <a href="https://takeout.google.com" target="_blank" rel="noopener">Google Takeout ↗</a> (choose Calendar and Tasks).</p>
+</div>
+
+<h2>How often?</h2>
+<p class="sub">Every month or two is plenty, and before any big change. Save the file to iCloud Drive or Google Drive. If you ever need it, give the file to Claude and everything can be put back.</p>
+</main>
+<script type="module">
+import { watchUser, signIn, hasConfig } from '../family.js';
+import { getApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const HOUSEHOLD = window.HOUSEHOLD_ID || 'johnston';
+// Every place the apps keep information. Add new collections here when a new app is built.
+const SHARED = ['recipes','plan','checks','extras','freezer','prefs','photos','dinners_meals','dinners_guests','shop_items','shop_meta','shop_sizes',
+  'garden_spots','garden_plants','garden_seeds','garden_diary','garden_tasks','garden_yearly','garden_plan','garden_meta','clean_jobs','clean_rooms','clean_today',
+  'kids_children','kids_dates','kids_links','kids_reminders','todo_items','dashboard','calendar_cache','routines','swap_catalogue','swap_meta','goals','goals_meta'];
+const PRIVATE = ['move_logs','move_meta','move_cycle','move_metrics','move_tests','move_symptoms','move_periodweek','shop_items','shop_meta','todo_items','todo_categories','todo_photos',
+  'bestill_journal','folio_meta','folio_bin','style','prefs','goals','goals_meta'];
+const REPOS = [['thejohnstons.github.io','Dashboard, garden, kids, to-do, cleaning, calendar'],['mealplanner','Meal planner'],['workout','Move well'],['list','Our List (shopping)'],
+  ['swap','Swap well'],['folio','Folio'],['bestill','Be Still']];
+document.getElementById('repos').innerHTML = REPOS.map(([r, d]) => `<a href="https://github.com/thejohnstons/${r}/archive/refs/heads/main.zip"><span><b>${r}</b><br><small>${d}</small></span><span>⬇︎</span></a>`).join('');
+
+const $ = id => document.getElementById(id), log = t => { $('log').textContent += t + '\n'; $('log').scrollTop = 1e9; };
+const plain = v => { if(v && typeof v === 'object'){ if(typeof v.toDate === 'function') return v.toDate().toISOString(); if(Array.isArray(v)) return v.map(plain); const o = {}; for(const k in v) o[k] = plain(v[k]); return o; } return v; };
+let user = null;
+if(!hasConfig()){ $('who').textContent = 'The family settings file is missing on this site.'; }
+watchUser(u => { user = u; $('who').innerHTML = u ? `Signed in as <b>${u.email}</b>` : 'Sign in to back up your information.'; $('go').disabled = !u; $('signin').hidden = !!u; });
+$('signin').onclick = () => signIn().catch(e => log('Sign-in didn’t work: ' + (e.message||e)));
+
+async function readCol(db, path){
+  try{ const snap = await getDocs(collection(db, ...path)); return snap.docs.map(d => ({id:d.id, ...plain(d.data())})); }
+  catch(e){ return {error: e.code || String(e)}; }
+}
+async function readFolio(db, root){
+  const boards = await readCol(db, [...root, 'folio_boards']); if(!Array.isArray(boards)) return boards;
+  for(const b of boards){ b.cards = await readCol(db, [...root, 'folio_boards', b.id, 'cards']); b.connections = await readCol(db, [...root, 'folio_boards', b.id, 'connections']); }
+  return boards;
+}
+$('go').onclick = async () => {
+  if(!user) return; $('go').disabled = true; $('log').textContent = '';
+  const db = getFirestore(getApp()), email = String(user.email).toLowerCase();
+  const out = {about:'Johnston family apps backup', exportedAt:new Date().toISOString(), by:email, household:HOUSEHOLD, shared:{}, private:{}};
+  let n = 0;
+  for(const c of SHARED){ const rows = await readCol(db, ['households', HOUSEHOLD, c]); if(Array.isArray(rows) && rows.length){ out.shared[c] = rows; n += rows.length; log(`✓ ${c}: ${rows.length}`); } }
+  out.shared.folio_boards = await readFolio(db, ['households', HOUSEHOLD]); log(`✓ shared Folio boards: ${Array.isArray(out.shared.folio_boards) ? out.shared.folio_boards.length : 0}`);
+  for(const c of PRIVATE){ const rows = await readCol(db, ['private', email, c]); if(Array.isArray(rows) && rows.length){ out.private[c] = rows; n += rows.length; log(`✓ private ${c}: ${rows.length}`); } }
+  out.private.folio_boards = await readFolio(db, ['private', email]); log(`✓ private Folio boards: ${Array.isArray(out.private.folio_boards) ? out.private.folio_boards.length : 0}`);
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type:'application/json'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `johnston-backup-${email.split('@')[0]}-${out.exportedAt.slice(0,10)}.json`; document.body.appendChild(a); a.click(); a.remove();
+  log(''); log(`Done: ${n} items saved (${(blob.size/1e6).toFixed(1)} MB). Save the file to iCloud Drive or Google Drive.`);
+  $('log').insertAdjacentHTML('beforeend', '<span class="ok">Backup downloaded ✓</span>'); $('go').disabled = false;
+};
+</script></body></html>

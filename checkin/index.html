@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F4A35">
+<title>Check-in</title>
+<link rel="icon" href="../favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Playfair+Display:ital,wght@1,500;1,700&family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+  :root{--bg:#FBF6E6;--card:#FFFDF6;--ink:#1F2A22;--muted:#56605A;--line:#DCE3D2;--forest:#2F4A35;--sage:#A9B89A;--spring:#A8C97F;--butter:#F5E6A8;--blue:#4F6AA8;--rose:#E9A3B0;
+    --serif:'Instrument Serif',Georgia,serif;--ital:'Playfair Display',Georgia,serif;--hand:'Caveat',cursive;--sans:'DM Sans','Helvetica Neue',Arial,sans-serif}
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+  button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  a{color:var(--forest)}
+  .band{background:var(--forest);color:var(--bg)}
+  .band .in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+  .band a{color:var(--bg);text-decoration:none;font-size:13.5px}
+  .logo{font-family:var(--serif);font-size:38px;line-height:1;color:var(--butter);margin:0}
+  .tabs{display:flex;gap:4px} .tabs button{background:none;border:0;color:var(--bg);padding:9px 16px;font-weight:700}
+  .tabs button[aria-pressed="true"]{background:var(--butter);color:var(--ink)}
+  .ging{background-color:var(--bg);background-image:repeating-linear-gradient(0deg,rgba(79,106,168,.16) 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,rgba(79,106,168,.16) 0 12px,transparent 12px 24px);border-bottom:2px solid var(--forest)}
+  .ging .in{max-width:1100px;margin:0 auto;padding:22px 20px}
+  .verse{background:var(--bg);border:2px solid var(--forest);padding:14px 18px;max-width:680px}
+  .verse p{margin:0;font-family:var(--ital);font-style:italic;font-size:21px;color:var(--forest)} .verse small{color:var(--muted)}
+  main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+  h2{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 14px}
+  .hand{font-family:var(--hand);font-size:22px;color:#9C3A52}
+  .card{background:var(--card);border:2px solid var(--forest);padding:16px 18px;margin:0 0 16px}
+  .grid{display:grid;gap:16px} @media(min-width:860px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+  .wk{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+  .wk b{font-family:var(--serif);font-size:24px;font-weight:400}
+  .ghost{background:none;border:2px solid var(--forest);padding:8px 12px;font-weight:700;min-height:44px}
+  .btn{background:var(--forest);color:var(--bg);border:0;padding:11px 18px;font-weight:700;min-height:44px}
+  .habit{padding:12px 0;border-top:1px dashed var(--sage)} .habit:first-child{border-top:0}
+  .hrow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .hrow b{font-size:17px} .count{font-family:var(--serif);font-size:24px;color:var(--forest)}
+  .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+  .day{border:2px solid var(--sage);background:var(--bg);min-height:52px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted)}
+  .day[aria-pressed="true"]{background:var(--spring);border-color:var(--forest);color:var(--ink)}
+  .day.today{outline:2px solid var(--blue);outline-offset:1px}
+  .day .v{font-size:15px;color:var(--ink)} .day[disabled]{opacity:.45;cursor:default}
+  .nudge{margin:8px 0 0;font-family:var(--hand);font-size:21px;color:var(--blue)}
+  .pick{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--forest);background:var(--card);padding:8px 12px;font-weight:600;min-height:44px}
+  .chip[aria-pressed="true"]{background:var(--forest);color:var(--bg)}
+  .q{padding:12px 0;border-top:1px solid var(--line)} .q:first-of-type{border-top:0}
+  .q > b{display:block;margin-bottom:6px}
+  .tri{display:flex;flex-wrap:wrap;gap:6px} .tri button{border:2px solid var(--sage);background:var(--bg);padding:7px 12px;font-weight:700;font-size:14px;min-height:40px}
+  .tri button[aria-pressed="true"]{background:var(--butter);border-color:var(--forest)}
+  textarea,input.f{width:100%;border:2px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px}
+  textarea{min-height:84px;resize:vertical}
+  label.l{display:block;font-weight:700;margin:10px 0 4px}
+  .summary{font-variant-numeric:tabular-nums} .summary div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+  .past button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;text-align:left}
+  .note{font-size:13.5px;color:var(--muted)}
+  .gate{text-align:center;margin-top:14vh}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--forest);color:var(--bg);padding:10px 18px;font-weight:700;opacity:0;transition:.25s;pointer-events:none}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="gate" class="gate" hidden><p class="logo" style="color:var(--forest)">Check-in</p><p>Sign in with your family Google account.</p><button class="btn" id="signin" type="button">Sign in with Google</button></div>
+<div id="shell" hidden>
+  <header class="band"><div class="in">
+    <div><a href="../">← Dashboard</a><p class="logo">Check-in</p></div>
+    <nav class="tabs" aria-label="Check-in"><button type="button" data-tab="week">This week</button><button type="button" data-tab="month">Monthly check-in</button></nav>
+  </div></header>
+  <section class="ging"><div class="in"><div class="verse"><p>“I have learned to be content regardless of my circumstances.”</p><small>Philippians 4:11 (BSB)</small></div></div></section>
+  <main id="app"></main>
+</div>
+<div id="toast" role="status"></div>
+<script src="../firebase-config.js"></script>
+<script type="module">
+import * as F from '../family.js';
+/* A gentle monthly check-in and a weekly habit tick, just for you (private collections, never Nathan's).
+   Asked for 11 Dec 2026. Weekly counts only: no streaks, no percentages, no red marks, nothing that resets. */
+const $ = s => document.querySelector(s), esc = F.esc;
+const SUGGEST = [
+  {id:'light', e:'☀️', label:'Morning light outside (5–10 min soon after waking)'},
+  {id:'social', e:'📵', label:'Social media 30 min or less'},
+  {id:'phone', e:'📱', label:'No phone first and last 30 min of the day'},
+  {id:'outside', e:'🌿', label:'Time outside', kind:'minutes', goal:120},
+  {id:'grateful', e:'🙏', label:'3 things I’m grateful for'},
+  {id:'connect', e:'🫶', label:'Real connection (a call, a coffee, screen-free time with Nathan)'},
+  {id:'make', e:'🎨', label:'Make something instead of scrolling'},
+  {id:'bed', e:'😴', label:'Consistent bedtime'}
+];
+const PROCESS = ['Lift 3 times a week','1 run and 1 extra walk a week','A veg with lunch'];
+let user = null, tab = 'week', weekStart = null, month = null;
+let setup = {id:'setup', habits:[], process:PROCESS.slice()}, weeks = {}, checks = {};
+
+const iso = d => F.isoDate(d), parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
+const monday = s => { const d = parse(s), k = (d.getDay()+6)%7; d.setDate(d.getDate()-k); return iso(d); };
+const today = () => iso(new Date());
+const nice = s => { const d = parse(s); return d.getDate()+' '+F.MONTHS[d.getMonth()].slice(0,3); };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.className = 'show'; clearTimeout(t._h); t._h = setTimeout(()=>t.className='', 2200); };
+const save = (c, it) => F.put(c, it).catch(()=>toast('Saved on this device; it’ll sync when you’re online'));
+
+/* ---------- This week ---------- */
+const val = (wk, h, i) => ((weeks[wk]||{}).ticks||{})[h.id]?.[i] || 0;
+function weekCount(wk, h){ let n = 0; for(let i=0;i<7;i++){ const v = val(wk,h,i); n += h.kind==='minutes' ? (+v||0) : (v ? 1 : 0); } return n; }
+function missedTwice(h){ // only a gentle nudge: yesterday and the day before both empty, today not yet ticked
+  const t = today(), got = d => { const wk = monday(d), i = (parse(d).getDay()+6)%7; return !!val(wk,h,i); };
+  const before = [3,4,5,6,7,8,9].some(k=>got(addDays(t,-k)));   // only once it's been going, so a brand-new habit never nags
+  return before && !got(t) && !got(addDays(t,-1)) && !got(addDays(t,-2));
+}
+function renderWeek(){
+  const t = today(), wk = weekStart, end = addDays(wk, 6), isThis = wk === monday(t);
+  const head = `<div class="wk"><button class="ghost" type="button" data-wk="-7" aria-label="Previous week">‹</button><b>${isThis ? 'This week' : 'Week of'} · ${nice(wk)}–${nice(end)}</b><button class="ghost" type="button" data-wk="7" aria-label="Next week" ${isThis?'disabled':''}>›</button></div>`;
+  const hs = setup.habits;
+  const rows = hs.map(h => { const n = weekCount(wk,h);
+    const days = [...Array(7)].map((_,i) => { const d = addDays(wk,i), v = val(wk,h,i), future = d > t;
+      const lab = 'MTWTFSS'[i];
+      return `<button type="button" class="day ${d===t?'today':''}" data-tick="${h.id}|${i}" aria-pressed="${!!v}" ${future?'disabled':''} aria-label="${esc(h.label)}, ${F.DAYS[parse(d).getDay()]}${h.kind==='minutes' ? ': '+(v||0)+' minutes' : ''}">${lab}${h.kind==='minutes' && v ? `<span class="v">${v}m</span>` : v ? '<span class="v">✓</span>' : ''}</button>`; }).join('');
+    return `<div class="habit"><div class="hrow"><b>${h.e} ${esc(h.label)}</b><span class="count">${h.kind==='minutes' ? `${n} <small style="font-size:15px">of ${h.goal||120} min</small>` : `${n} <small style="font-size:15px">of 7</small>`}</span></div>
+      <div class="days">${days}</div>${isThis && missedTwice(h) ? '<p class="nudge">Fresh start today? 🌱</p>' : ''}</div>`; }).join('');
+  const chosen = new Set(hs.map(h=>h.id));
+  return `<div class="grid"><section class="card" aria-labelledby="hh"><h2 id="hh">My habits</h2><p class="sub">Aim for most days, not every day. Just a count each week, nothing to keep up.</p>${head}
+      ${hs.length ? rows : '<p class="note">Pick 2 or 3 habits to start.</p>'}${hs.some(h=>h.kind==='minutes') ? '<p class="note">Time outside: tap a day to add minutes (15, 30, 60). About 2 hours a week, split any way, is the goal.</p>' : ''}</section>
+    <section class="card" aria-labelledby="ph"><h2 id="ph">Pick 2 or 3</h2><p class="sub">Swap them any time, ideally at your monthly check-in.</p>
+      <div class="pick">${SUGGEST.map(s=>`<button type="button" class="chip" data-habit="${s.id}" aria-pressed="${chosen.has(s.id)}">${s.e} ${esc(s.label)}</button>`).join('')}
+      ${hs.filter(h=>h.custom).map(h=>`<button type="button" class="chip" data-habit="${h.id}" aria-pressed="true">${h.e} ${esc(h.label)} ✕</button>`).join('')}</div>
+      <label class="l" for="own">Or write your own</label><div style="display:flex;gap:8px"><input class="f" id="own" maxlength="60" placeholder="e.g. Read 10 pages"><button class="btn" type="button" id="addOwn">Add</button></div>
+      <p class="note" style="margin-top:12px">Why these: about 30 minutes of social media a day cut loneliness and low mood over 3 weeks in one study (Hunt et al., 2018); around 2 hours a week in nature, in any split, is linked with better wellbeing (White et al., 2019). Exercise and sleep have the strongest evidence of all.</p></section></div>`;
+}
+function toggleHabit(id){
+  const on = setup.habits.find(h=>h.id===id);
+  if(on){ setup.habits = setup.habits.filter(h=>h.id!==id); }
+  else { if(setup.habits.length >= 3) return toast('Three at a time is plenty 💛 Untick one first');
+    const s = SUGGEST.find(x=>x.id===id); if(s) setup.habits.push({...s}); }
+  save('~checkin_meta', setup); render();
+}
+function tick(hid, i){
+  const h = setup.habits.find(x=>x.id===hid); if(!h) return;
+  const wk = weekStart, w = weeks[wk] || {id:wk, ticks:{}}, row = {...(w.ticks[hid]||{})}, cur = row[i] || 0;
+  if(h.kind==='minutes'){ const steps = [0,15,30,60,90]; row[i] = steps[(steps.indexOf(+cur)+1) % steps.length] || 0; }
+  else row[i] = cur ? 0 : 1;
+  w.ticks = {...w.ticks, [hid]:row}; weeks[wk] = w; save('~checkin_weeks', w); render();
+}
+
+/* ---------- Monthly check-in ---------- */
+const TRI = [['yes','✓ Yes'],['partly','Partly'],['no','Not this month']];
+function monthWeeks(m){ const [y,mm] = m.split('-').map(Number), out = []; let d = monday(iso(new Date(y, mm-1, 1)));
+  while(parse(d) <= new Date(y, mm, 0)){ out.push(d); d = addDays(d, 7); } return out; }
+function renderMonth(){
+  const c = checks[month] || {id:month}, [y,mm] = month.split('-').map(Number), label = F.MONTHS[mm-1]+' '+y;
+  const tri = (key, cur) => `<div class="tri" role="group">${TRI.map(([v,t])=>`<button type="button" data-tri="${esc(key)}|${v}" aria-pressed="${cur===v}">${t}</button>`).join('')}</div>`;
+  const wks = monthWeeks(month);
+  const summary = setup.habits.length ? setup.habits.map(h=>`<div><span>${h.e} ${esc(h.label)}</span><span>${wks.map(w=>weekCount(w,h)+(h.kind==='minutes'?'m':'/7')).join(', ')}</span></div>`).join('') : '<p class="note">No habits picked yet.</p>';
+  const past = Object.keys(checks).filter(k=>k!==month).sort().reverse();
+  const curM = today().slice(0,7);
+  return `<div class="wk"><button class="ghost" type="button" data-mo="-1" aria-label="Previous month">‹</button><b>${label}</b><button class="ghost" type="button" data-mo="1" aria-label="Next month" ${month>=curM?'disabled':''}>›</button></div>
+  <div class="grid"><div>
+    <section class="card"><h2>Did I do what I said?</h2><p class="sub">The things I do, not how I look.</p>
+      ${setup.process.map((p,i)=>`<div class="q"><b>${esc(p)}</b>${tri('p'+i, (c.process||{})['p'+i])}</div>`).join('')}
+      <details style="margin-top:8px"><summary class="note" style="cursor:pointer">Change these goals</summary>
+        <label class="l" for="proc">One per line</label><textarea id="proc">${esc(setup.process.join('\n'))}</textarea><button class="ghost" type="button" id="saveProc" style="margin-top:8px">Save goals</button></details></section>
+    <section class="card"><h2>Strength check</h2><p class="sub">Are my lifts creeping up? <a href="../workout/#progress">Open my lift history in Move well →</a></p>
+      <label class="l" for="run">Run pace or distance, and my energy</label><textarea id="run" data-field="run" placeholder="e.g. 5 km felt easier, more energy in the mornings">${esc(c.run||'')}</textarea></section>
+    <section class="card"><h2>Less comparison</h2><div class="q"><b>Did I cut back on Facebook and Instagram this month?</b>${tri('social', c.social)}</div></section>
+  </div><div>
+    <section class="card"><h2>What my body did</h2><p class="sub">Lifted, ran, carried the kids, got through a big week…</p>
+      <textarea id="body" data-field="body" aria-label="What my body did this month">${esc(c.body||'')}</textarea>
+      <label class="l" for="pray">Prayer and thanks</label><textarea id="pray" data-field="pray">${esc(c.pray||'')}</textarea></section>
+    <section class="card"><h2>Next month</h2>
+      <label class="l" for="keep">One thing to keep</label><input class="f" id="keep" data-field="keep" value="${esc(c.keep||'')}">
+      <label class="l" for="adjust">One thing to adjust</label><input class="f" id="adjust" data-field="adjust" value="${esc(c.adjust||'')}"></section>
+    <section class="card summary"><h2>My habits this month</h2><p class="sub">Week by week. Swap them on the This week tab.</p>${summary}</section>
+    ${past.length ? `<section class="card past"><h2>Looking back</h2>${past.map(k=>{ const [py,pm]=k.split('-').map(Number); return `<button type="button" data-goto="${k}"><span>${F.MONTHS[pm-1]} ${py}</span><span class="hand" style="font-size:18px">${esc((checks[k].keep||'').slice(0,40))}</span></button>`; }).join('')}</section>` : ''}
+  </div></div>`;
+}
+function setCheck(patch){ const c = {...(checks[month]||{id:month}), ...patch, at:Date.now()}; checks[month] = c; save('~checkins', c); }
+
+/* ---------- Render + events ---------- */
+function render(){
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab===tab)));
+  const y = scrollY; $('#app').innerHTML = tab==='week' ? renderWeek() : renderMonth(); scrollTo(0, y);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if(!t || t.disabled) return; const d = t.dataset;
+  if(d.tab){ tab = d.tab; location.hash = tab; return render(); }
+  if(d.wk){ weekStart = addDays(weekStart, +d.wk); return render(); }
+  if(d.mo){ const [y,m] = month.split('-').map(Number), n = new Date(y, m-1 + +d.mo, 1); month = iso(n).slice(0,7); return render(); }
+  if(d.goto){ month = d.goto; scrollTo(0,0); return render(); }
+  if(d.habit){ const h = setup.habits.find(x=>x.id===d.habit); if(h && h.custom){ setup.habits = setup.habits.filter(x=>x.id!==h.id); save('~checkin_meta', setup); return render(); } return toggleHabit(d.habit); }
+  if(d.tick){ const [h,i] = d.tick.split('|'); return tick(h, +i); }
+  if(d.tri){ const [k,v] = d.tri.split('|'), c = checks[month]||{};
+    if(k==='social') setCheck({social: c.social===v ? '' : v}); else setCheck({process:{...(c.process||{}), [k]: (c.process||{})[k]===v ? '' : v}}); return render(); }
+  if(t.id==='addOwn'){ const v = $('#own').value.trim(); if(!v) return; if(setup.habits.length >= 3) return toast('Three at a time is plenty 💛 Untick one first');
+    setup.habits.push({id:F.uid('h'), e:'⭐', label:v, custom:true}); save('~checkin_meta', setup); return render(); }
+  if(t.id==='saveProc'){ setup.process = $('#proc').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8); save('~checkin_meta', setup); toast('Goals saved ✓'); return render(); }
+  if(t.id==='signin') F.signIn().catch(()=>toast('Sign-in didn’t work. Try again.'));
+});
+document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.field; if(f){ setCheck({[f]: e.target.value}); toast('Saved ✓'); } });
+
+F.watchUser(u => {
+  user = u;
+  if(!u){ $('#gate').hidden = false; $('#shell').hidden = true; return; }
+  $('#gate').hidden = true; $('#shell').hidden = false; F.setOwner(u.email); F.loadStyle && F.loadStyle(u.email);
+  weekStart = monday(today()); month = today().slice(0,7); tab = location.hash.slice(1)==='month' ? 'month' : 'week';
+  F.listen('~checkin_meta', rows => { const s = rows.find(r=>r.id==='setup'); if(s) setup = {...setup, ...s, habits:s.habits||[], process:(s.process&&s.process.length)?s.process:PROCESS.slice()}; render(); }, ()=>{});
+  F.listen('~checkin_weeks', rows => { weeks = Object.fromEntries(rows.map(r=>[r.id, r])); if(!document.activeElement || !document.activeElement.matches('textarea,input')) render(); }, ()=>{});
+  F.listen('~checkins', rows => { checks = Object.fromEntries(rows.map(r=>[r.id, r])); if(!document.activeElement || !document.activeElement.matches('textarea,input')) render(); }, ()=>{});
+  render();
+  // First visit only: a monthly reminder in your own Someday list, due the 1st of each month
+  const n = new Date(), first = iso(new Date(n.getFullYear(), n.getMonth()+1, 1));
+  F.seedOnce('todo-checkin-monthly-'+String(u.email).toLowerCase().replace(/[^a-z0-9]/g,'-'), [['~todo_items', [{id:'checkin-monthly', text:'🌸 Monthly check-in', priority:'sometime', category:'me', time:'30min',
+    due:first, repeat:'monthly', added:Date.now(), done:0, links:[{url:'https://thejohnstons.github.io/checkin/#month', label:'Open my check-in'}], photos:[],
+    notes:'A calm 20 minutes, just for you: did I do what I said, are my lifts creeping up, did I cut back on Facebook and Instagram, what did my body do, and one thing to keep and one to adjust. Then pick or swap your 2–3 habits for next month.'}]]]).catch(()=>{});
+});
+</script>
+</body>
+</html>
